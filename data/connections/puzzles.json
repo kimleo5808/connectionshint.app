@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T14:41:01.632Z",
+  "lastUpdated": "2026-11-29T14:41:34.948Z",
   "puzzles": [
     {
       "id": 1,
@@ -58239,6 +58239,52 @@
             "MATE",
             "MUSIC",
             "PATCH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1267,
+      "date": "2026-11-29",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BODYWEIGHT EXERCISES",
+          "members": [
+            "BEAR CRAWL",
+            "BURPEE",
+            "CRUNCH",
+            "MOUNTAIN CLIMBER"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WHIT",
+          "members": [
+            "CENT",
+            "FARTHING",
+            "PITTANCE",
+            "SOU"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "CARTOON FAMILY SURNAMES",
+          "members": [
+            "BELCHER",
+            "GRIFFIN",
+            "HILL",
+            "SIMPSON"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ENDING IN WORDS FOR THE MAIN IDEA",
+          "members": [
+            "DEMEANING",
+            "DISAPPOINT",
+            "MANTICORE",
+            "ZOOLOGIST"
           ]
         }
       ]

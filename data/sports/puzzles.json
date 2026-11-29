@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-28T14:41:04.201Z",
+  "lastUpdated": "2026-11-29T14:41:37.164Z",
   "puzzles": [
     {
       "id": 111,
@@ -36245,6 +36245,52 @@
             "JERSEY",
             "BIB",
             "RETIRED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1217,
+      "date": "2026-11-29",
+      "answers": [
+        {
+          "level": 0,
+          "group": "OUT OF PRACTICE",
+          "members": [
+            "COLD",
+            "OFF",
+            "SLUGGISH",
+            "RUSTY"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WORDS USED TO DESCRIBE CROWD FEEL",
+          "members": [
+            "ATMOSPHERE",
+            "VIBE",
+            "ENERGY",
+            "AMBIENCE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "SUPPORTERS AT A COLLEGE GAME",
+          "members": [
+            "BAND",
+            "CHEERLEADERS",
+            "DANCE TEAM",
+            "STUDENT SECTION"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "NFL MASCOTS",
+          "members": [
+            "TORO",
+            "CAPTAIN FEAR",
+            "ROWDY",
+            "BIG RED"
           ]
         }
       ]
