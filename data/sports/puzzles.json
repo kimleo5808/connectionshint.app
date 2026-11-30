@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T14:41:37.164Z",
+  "lastUpdated": "2026-11-30T17:39:33.412Z",
   "puzzles": [
     {
       "id": 111,
@@ -36291,6 +36291,52 @@
             "CAPTAIN FEAR",
             "ROWDY",
             "BIG RED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1218,
+      "date": "2026-11-30",
+      "answers": [
+        {
+          "level": 0,
+          "group": "3-POINTER",
+          "members": [
+            "3",
+            "TREY",
+            "BEYOND THE ARC",
+            "DOWNTOWN"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "MULTI-TIME OLYMPIC HOSTS",
+          "members": [
+            "LAKE PLACID",
+            "ATHENS",
+            "PARIS",
+            "LONDON"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "ASSOCIATED WITH ALBERT PUJOLS",
+          "members": [
+            "ST. LOUIS",
+            "THE MACHINE",
+            "5",
+            "DOMINICAN REPUBLIC"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "NFL TEAMS WITH AVIAN NICKNAMES",
+          "members": [
+            "BALTIMORE",
+            "ATLANTA",
+            "SEATTLE",
+            "PHILADELPHIA"
           ]
         }
       ]
