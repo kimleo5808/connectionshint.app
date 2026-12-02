@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T17:39:33.412Z",
+  "lastUpdated": "2026-12-02T00:37:25.562Z",
   "puzzles": [
     {
       "id": 111,
@@ -36337,6 +36337,52 @@
             "ATLANTA",
             "SEATTLE",
             "PHILADELPHIA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1219,
+      "date": "2026-12-01",
+      "answers": [
+        {
+          "level": 0,
+          "group": "LAST FOUR TEAMS TO WIN WORLD SERIES",
+          "members": [
+            "MILWAUKEE BREWERS",
+            "LOS ANGELES DODGERS",
+            "TEXAS RANGERS",
+            "HOUSTON ASTROS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "ASSOCIATED WITH THE PACKERS",
+          "members": [
+            "CHEESEHEAD",
+            "TITLETOWN",
+            "VINCE LOMBARDI",
+            "LAMBEAU FIELD"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "SOCCER TEAMS THAT PLAY IN WORLD CAPITALS",
+          "members": [
+            "DC UNITED",
+            "TOTTENHAM",
+            "AJAX",
+            "ATLÉTICO MADRID"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTS WITH A U.S. PRESIDENT",
+          "members": [
+            "LINCOLN RILEY",
+            "FORD FIELD",
+            "WASHINGTON NATIONALS",
+            "ARTHUR ASHE"
           ]
         }
       ]
