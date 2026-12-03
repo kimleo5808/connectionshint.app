@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T00:37:23.097Z",
+  "lastUpdated": "2026-12-03T05:48:27.309Z",
   "puzzles": [
     {
       "id": 1,
@@ -58377,6 +58377,98 @@
             "CHI",
             "MO",
             "TINSEL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1270,
+      "date": "2026-12-02",
+      "answers": [
+        {
+          "level": 0,
+          "group": "FROM THE TOP",
+          "members": [
+            "AGAIN",
+            "ANEW",
+            "ONCE MORE",
+            "OVER"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "THINGS SEEN IN A YARD",
+          "members": [
+            "BIRDBATH",
+            "HAMMOCK",
+            "HOSE",
+            "SHED"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "BALLOONING EQUIPMENT",
+          "members": [
+            "BALLOON",
+            "BASKET",
+            "BURNER",
+            "SANDBAGS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTING WITH PIECES OF LAND",
+          "members": [
+            "LOTION",
+            "PARCELLS",
+            "PLOTZ",
+            "TRACTOR"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1271,
+      "date": "2026-12-03",
+      "answers": [
+        {
+          "level": 0,
+          "group": "WAYS TO PREPARE AN EGG",
+          "members": [
+            "BOIL",
+            "DEVIL",
+            "FRY",
+            "SCRAMBLE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "KINDS OF DOGS, INFORMALLY",
+          "members": [
+            "CHOW",
+            "DOODLE",
+            "LAB",
+            "PIT"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "SEEN ON A U.S. DOLLAR BILL",
+          "members": [
+            "EAGLE",
+            "EYE",
+            "PYRAMID",
+            "WASHINGTON"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STATE ANAGRAMS",
+          "members": [
+            "ANIME",
+            "RAN MADLY",
+            "SAW NOTHING",
+            "TAXES"
           ]
         }
       ]

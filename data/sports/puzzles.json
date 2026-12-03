@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T00:37:25.562Z",
+  "lastUpdated": "2026-12-03T05:48:29.399Z",
   "puzzles": [
     {
       "id": 111,
@@ -36383,6 +36383,98 @@
             "FORD FIELD",
             "WASHINGTON NATIONALS",
             "ARTHUR ASHE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1220,
+      "date": "2026-12-02",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BASEBALL DEFENSIVE TERMS",
+          "members": [
+            "SHIFT",
+            "CUTOFF",
+            "RELAY",
+            "PITCHOUT"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "OLYMPIC WOMEN'S HEPTATHLON EVENTS",
+          "members": [
+            "800 METERS",
+            "SHOT PUT",
+            "JAVELIN",
+            "LONG JUMP"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "MEMPHIS GRIZZLIES",
+          "members": [
+            "BOOZER",
+            "JEROME",
+            "COWARD",
+            "EDEY"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "NASCAR CUP SERIES SPONSORS, OVER TIME",
+          "members": [
+            "WINSTON",
+            "NEXTEL",
+            "SPRINT",
+            "MONSTER ENERGY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1222,
+      "date": "2026-12-03",
+      "answers": [
+        {
+          "level": 0,
+          "group": "CALIFORNIA SCHOOLS",
+          "members": [
+            "STANFORD",
+            "PEPPERDINE",
+            "USC",
+            "SANTA CLARA"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "LOCATIONS OF NFC EAST STADIUMS",
+          "members": [
+            "ARLINGTON",
+            "EAST RUTHERFORD",
+            "PHILADELPHIA",
+            "LANDOVER"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "CAVALIERS NO. 1 DRAFT PICKS",
+          "members": [
+            "JAMES",
+            "IRVING",
+            "BENNETT",
+            "WIGGINS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "NFL QBS, WITH THE LAST LETTER REMOVED",
+          "members": [
+            "COUSIN",
+            "DANIEL",
+            "MAY",
+            "BURRO"
           ]
         }
       ]
