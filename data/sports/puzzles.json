@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T05:48:29.399Z",
+  "lastUpdated": "2026-12-04T06:29:56.521Z",
   "puzzles": [
     {
       "id": 111,
@@ -36475,6 +36475,52 @@
             "DANIEL",
             "MAY",
             "BURRO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1224,
+      "date": "2026-12-04",
+      "answers": [
+        {
+          "level": 0,
+          "group": "INFO ON A TICKET",
+          "members": [
+            "DATE",
+            "SECTION",
+            "ROW",
+            "SEAT NUMBER"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "BENCHES-CLEARING BRAWL",
+          "members": [
+            "RHUBARB",
+            "FRACAS",
+            "BROUHAHA",
+            "SKIRMISH"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "BALLON D'OR WINNERS",
+          "members": [
+            "KANE",
+            "MESSI",
+            "RODRI",
+            "BAGGIO"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTS WITH A FARM ANIMAL",
+          "members": [
+            "HENRY",
+            "HORSESHOES",
+            "COWHER",
+            "PIGSKIN"
           ]
         }
       ]
