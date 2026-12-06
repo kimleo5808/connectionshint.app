@@ -45,7 +45,7 @@ export default async function WordFinder({ searchParams }: {
         </div>
       </form>
       <div className={styles.examples}>Try a word
-        {examples.map(example => <Link key={example} prefetch={false} scroll={false} href={path + "?word=" + example}>{example}</Link>)}
+        {examples.map(example => <Link key={example} prefetch={false} scroll={false} rel="nofollow" href={path + "?word=" + example}>{example}</Link>)}
       </div>
       <div className={styles.results}>
         <h2 className="break-words">{term} · {matches.length} {matches.length === 1 ? "appearance" : "appearances"}</h2>

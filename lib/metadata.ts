@@ -13,6 +13,7 @@ type MetadataProps = {
   locale: Locale
   path?: string
   canonicalUrl?: string
+  exactTitle?: boolean
 }
 
 export async function constructMetadata({
@@ -25,15 +26,18 @@ export async function constructMetadata({
   locale,
   path,
   canonicalUrl,
+  exactTitle = false,
 }: MetadataProps): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Home' })
 
   const pageTitle = title || t(`title`)
   const pageDescription = description || t(`description`)
 
-  const finalTitle = page === 'Home'
-    ? `${pageTitle} - ${t('tagLine')}`
-    : `${pageTitle} | ${t('title')}`
+  const finalTitle = exactTitle
+    ? pageTitle
+    : page === 'Home'
+      ? `${pageTitle} - ${t('tagLine')}`
+      : `${pageTitle} | ${t('title')}`
 
   const imageUrls = images.length > 0
     ? images.map(img => ({

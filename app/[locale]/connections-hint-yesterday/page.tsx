@@ -1,6 +1,7 @@
 import { AnswerReveal } from "@/components/connections/AnswerReveal";
 import { HintCardList } from "@/components/connections/HintCard";
 import { PuzzleCardCompact } from "@/components/connections/PuzzleCard";
+import { SpoilerSafeSummary } from "@/components/connections/SpoilerSafeSummary";
 import { BASE_URL } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
 import {
@@ -54,11 +55,13 @@ export async function generateMetadata({
   }
 
   const formattedDate = dayjs(puzzle.date).format("MMMM D, YYYY");
+  const shortDate = dayjs(puzzle.date).format("MMM D, YYYY");
 
   return constructMetadata({
     page: "Daily",
-    title: `Yesterday's Connections Hint and Answers for ${formattedDate}`,
-    description: `Review yesterday's Connections board from ${formattedDate} with progressive hints, full answers, and a short recap of what made the puzzle tricky.`,
+    title: `Yesterday's NYT Connections Hints & Answers (#${puzzle.id} – ${shortDate})`,
+    exactTitle: true,
+    description: `Review yesterday's NYT Connections #${puzzle.id} (${formattedDate}) with spoiler-free progressive hints, category clues, and full answers.`,
     keywords: [
       "connections yesterday",
       "yesterday's connections answers",
@@ -142,10 +145,10 @@ export default async function ConnectionsHintYesterdayPage({
             Open Today&apos;s Puzzle
           </Link>
           <Link
-            href={`/connections-number/${puzzle.id}`}
+            href={`/connections-hint/${puzzle.date}`}
             className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
           >
-            Puzzle #{puzzle.id} Lookup
+            Puzzle #{puzzle.id} Full Analysis
           </Link>
           <Link
             href={monthPath}
@@ -204,6 +207,13 @@ export default async function ConnectionsHintYesterdayPage({
             <AnswerReveal puzzle={puzzle} />
           </section>
 
+          <SpoilerSafeSummary
+            puzzle={puzzle}
+            heading={`Yesterday's Connections #${puzzle.id} Answers (${formattedDate})`}
+            introText="Collapsed by default to keep the board spoiler-free. Open when you want a compact breakdown of all four categories and their words."
+            summaryText={`Expand all 4 groups and answers for Puzzle #${puzzle.id}`}
+          />
+
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
             <h2 className="font-heading text-xl font-bold text-foreground">
               What Made Yesterday&apos;s Puzzle Difficult
@@ -250,11 +260,11 @@ export default async function ConnectionsHintYesterdayPage({
                   <ArrowRight className="h-3 w-3 text-muted-foreground" />
                 </Link>
                 <Link
-                  href={`/connections-number/${puzzle.id}`}
+                  href={`/connections-hint/${puzzle.date}`}
                   className="flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-blue-50 dark:hover:bg-blue-950/20"
                 >
                   <span className="font-medium text-foreground">
-                    Puzzle #{puzzle.id} Page
+                    Puzzle #{puzzle.id} Full Review
                   </span>
                   <ArrowRight className="h-3 w-3 text-muted-foreground" />
                 </Link>

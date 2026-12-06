@@ -12,6 +12,11 @@ export default function robots(): MetadataRoute.Robots {
         '/api/',
         '/error',
         '/cdn-cgi/',
+        '/*?date=',
+        '/*?month=',
+        '/*?word=',
+        '/*?board=',
+        '/*?number=',
       ],
     },
     sitemap: `${siteUrl}/sitemap.xml`

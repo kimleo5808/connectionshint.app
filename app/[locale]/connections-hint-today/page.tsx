@@ -1,9 +1,10 @@
 import { reviewedTrap } from "@/data/connections/editorial";
-﻿import { AnswerReveal } from "@/components/connections/AnswerReveal";
+import { AnswerReveal } from "@/components/connections/AnswerReveal";
 import ConnectionsGame from "@/components/connections/ConnectionsGame";
 import { CountdownTimer } from "@/components/connections/CountdownTimer";
 import { HintCardList } from "@/components/connections/HintCard";
 import { ShareResult } from "@/components/connections/ShareResult";
+import { SpoilerSafeSummary } from "@/components/connections/SpoilerSafeSummary";
 import { BASE_URL } from "@/config/site";
 import { GUIDES } from "@/data/guides";
 import { Locale, LOCALES } from "@/i18n/routing";
@@ -109,14 +110,21 @@ export async function generateMetadata({
     namespace: "ConnectionsHintToday",
   });
   const puzzle = await getTodayPuzzle();
-  const dateStr = puzzle
-    ? dayjs(puzzle.date).format("MMMM D, YYYY")
+  const shortDate = puzzle
+    ? dayjs(puzzle.date).format("MMM D, YYYY")
     : "Today";
+  const pageTitle = puzzle
+    ? `NYT Connections Hints & Answers Today (#${puzzle.id} – ${shortDate})`
+    : `${t("title")} – Hints & Answers Today`;
+  const pageDescription = puzzle
+    ? `Spoiler-free progressive hints, category clues, and full answers for today's NYT Connections #${puzzle.id} (${dayjs(puzzle.date).format("MMMM D, YYYY")}). Play or reveal one group at a time.`
+    : t("description");
 
   return constructMetadata({
     page: "ConnectionsHintToday",
-    title: `${t("title")} - ${dateStr}`,
-    description: t("description"),
+    title: pageTitle,
+    exactTitle: true,
+    description: pageDescription,
     keywords: [
       "connections hint today",
       "nyt connections hint",
@@ -196,7 +204,7 @@ export default async function ConnectionsHintTodayPage({
           </span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections Hint Today
+          NYT Connections Hints &amp; Answers Today
         </h1>
         <p className="mt-2 text-muted-foreground">
           Start with light clues, reveal more only when needed, and use the full
@@ -224,10 +232,10 @@ export default async function ConnectionsHintTodayPage({
             </Link>
           ) : null}
           <Link
-            href={`/connections-number/${puzzle.id}`}
+            href={`/connections-hint/${puzzle.date}`}
             className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
           >
-            Puzzle #{puzzle.id} Lookup
+            Puzzle #{puzzle.id} Full Analysis
           </Link>
           <Link
             href={currentMonthPath}
@@ -306,6 +314,14 @@ export default async function ConnectionsHintTodayPage({
             <AnswerReveal puzzle={puzzle} />
           </section>
 
+          {/* Server-rendered collapsible text summary (spoiler-free for players, readable for crawlers) */}
+          <SpoilerSafeSummary
+            puzzle={puzzle}
+            heading={`Connections #${puzzle.id} Categories & Answers (${formattedDate})`}
+            introText="Collapsed by default so you will not spoil the board. Expand below to read all four category names, clues, and grouped words in one place."
+            summaryText={`Expand all 4 groups and answers for Puzzle #${puzzle.id}`}
+          />
+
           {/* Share (no-spoiler) */}
           <ShareResult
             puzzleId={puzzle.id}
@@ -350,7 +366,7 @@ export default async function ConnectionsHintTodayPage({
         </aside>
       </div>
 
-      {/* 鈹€鈹€鈹€ SEO Content Sections 鈹€鈹€鈹€ */}
+      {/* SEO Content Sections */}
 
       {/* Today's Trap / Red Herrings */}
       {trap && (

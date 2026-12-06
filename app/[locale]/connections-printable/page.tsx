@@ -107,9 +107,10 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Printable",
-    title: "Printable Connections Puzzles — Print for Classrooms & Offline Play",
+    title: "Printable Connections Puzzles — Free Classroom & Offline Sheets",
+    exactTitle: true,
     description:
-      "Print NYT Connections puzzles for classrooms, team building, or offline play. Choose puzzle-only, with hints, or with full answers. Free and printer-friendly.",
+      "Print free NYT Connections puzzles for classrooms, team building, and offline play. Choose puzzle-only, with hints, or with full answers in a printer-friendly layout.",
     keywords: [
       "printable connections puzzles",
       "print connections game",

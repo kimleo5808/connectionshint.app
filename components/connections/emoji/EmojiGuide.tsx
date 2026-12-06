@@ -94,7 +94,7 @@ export default function EmojiGuide() {
     <p>For a group session, choose a board number and send its page address to another player. Let each person finish independently before comparing guesses. Ask which picture they renamed in their head, which row attracted five candidates, and what finally freed the extra one. Those answers tell you more about how you each saw the picture than a comparison of mistake totals alone.</p>
 
     <h2 id="archive">How these boards compare with an archive picture puzzle</h2>
-    <p>For a historical example, look at <Link href="/connections-number/295">Connections puzzle 295 from April 1, 2024</Link>. One of its groups used a brain, a plane, rain and a train. The four objects have little in common at a glance. Say their English names aloud and the common ending becomes apparent. Another group used the sounds of letter names, a different test on the very same board.</p>
+    <p>For a historical example, look at <Link href="/connections-hint/2024-04-01">Connections puzzle 295 from April 1, 2024</Link>. One of its groups used a brain, a plane, rain and a train. The four objects have little in common at a glance. Say their English names aloud and the common ending becomes apparent. Another group used the sounds of letter names, a different test on the very same board.</p>
     <p>Try alternating that archive example with a numbered board here. First describe the pictures to someone who cannot see them. Then let that person suggest a connection using just the words you supplied. Switch roles for the next guess. If you would like a shorter round built around written words, <Link href="/mini-connections">Mini Connections</Link> gives you nine tiles and three groups to find.</p>
   </article>;
 }

@@ -146,8 +146,9 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Practice",
-    title: "Practice Connections — Play Unlimited Puzzles by Difficulty",
-    description: `Practice NYT Connections with ${count}+ historical puzzles sorted by difficulty. Choose easy, medium, or hard mode to sharpen your pattern recognition and improve your daily solve streak.`,
+    title: `Connections Unlimited — Play ${count}+ Past NYT Puzzles Free`,
+    exactTitle: true,
+    description: `Play unlimited NYT Connections puzzles free from our ${count}+ board archive. Filter by Easy, Medium, or Hard difficulty to sharpen your pattern recognition.`,
     keywords: [
       "connections practice",
       "practice connections game",

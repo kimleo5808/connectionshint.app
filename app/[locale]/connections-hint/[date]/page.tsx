@@ -1,5 +1,5 @@
 import { reviewedTrap } from "@/data/connections/editorial";
-﻿import { AnswerReveal } from "@/components/connections/AnswerReveal";
+import { AnswerReveal } from "@/components/connections/AnswerReveal";
 import { HintCardList } from "@/components/connections/HintCard";
 import { BASE_URL } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
@@ -11,6 +11,7 @@ import {
 } from "@/lib/connections-data";
 import { getStaticPuzzles } from "@/lib/connections-static";
 import {
+  getGroupPattern,
   getPuzzleDifficultyTier,
   getSuggestedStudyLinks,
 } from "@/lib/connections-insights";
@@ -33,7 +34,7 @@ import { notFound } from "next/navigation";
 
 type Params = Promise<{ locale: string; date: string }>;
 
-/* 鈹€鈹€ colour helpers 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* -- colour helpers -- */
 const GROUP_DOT: Record<number, string> = {
   0: "bg-yellow-400",
   1: "bg-emerald-500",
@@ -71,57 +72,7 @@ const LEVEL_NAME: Record<number, string> = {
   3: "Purple",
 };
 
-/* 鈹€鈹€ auto-generated analysis helpers 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
-function getGroupPattern(group: ConnectionsGroup) {
-  const label = group.group.toUpperCase();
-
-  if (label.includes("___") || label.includes("...")) {
-    return "fill-in-the-blank";
-  }
-
-  if (
-    [
-      "PALINDROME",
-      "ANAGRAM",
-      "HOMOPHONE",
-      "RHYME",
-      "PREFIX",
-      "SUFFIX",
-      "STARTS WITH",
-      "ENDS WITH",
-      "BEGINNING WITH",
-      "ENDING WITH",
-      "BEFORE",
-      "AFTER",
-      "HIDDEN",
-      "SPELL",
-      "LETTER",
-      "INITIAL",
-      "ABBREVIATION",
-    ].some((token) => label.includes(token))
-  ) {
-    return "wordplay";
-  }
-
-  if (
-    [
-      "PARTS OF",
-      "TYPES OF",
-      "KINDS OF",
-      "THINGS",
-      "ITEMS",
-      "SIGNS",
-      "WAYS TO",
-      "GROUP OF",
-      "MEMBERS OF",
-    ].some((token) => label.includes(token))
-  ) {
-    return "structured set";
-  }
-
-  return "category";
-}
-
+/* -- analysis helpers -- */
 function describeWordLengths(words: string[]) {
   const lengths = words.map((word) => word.replace(/[^A-Za-z]/g, "").length);
   const uniqueLengths = [...new Set(lengths)];
@@ -147,52 +98,6 @@ function getDifficultyNote(level: number) {
   }
 
   return "This is the purple-style trap on the board: the connection is real, but it is usually phrased or interpreted in a less literal way.";
-}
-
-function generateOverview(
-  id: number,
-  date: string,
-  groups: ConnectionsGroup[]
-) {
-  const sorted = [...groups].sort((a, b) => a.level - b.level);
-  const formattedDate = dayjs(date).format("MMMM D, YYYY");
-  const patternLabels = new Set(sorted.map(getGroupPattern));
-  const patternNote = patternLabels.has("fill-in-the-blank")
-    ? "At least one category depends on phrase-completion rather than plain subject matching, so this board rewards testing words inside familiar expressions."
-    : patternLabels.has("wordplay")
-      ? "One of the tougher categories leans on spelling or language structure, so the puzzle gets harder as you move away from the obvious subject-area set."
-      : "Most of the board is solved through careful categorization, so the main challenge is separating near-matches rather than decoding heavy wordplay.";
-
-  return `Connections #${id} for ${formattedDate} moves from the straightforward yellow group "${sorted[0].group}" to the harder purple group "${sorted[3].group}". The four categories are ${sorted.map((group) => `"${group.group}"`).join(", ")}. ${patternNote} Use the hint ladder first if you still want to preserve the solve, then check the full breakdown below to see how each set fits together.`;
-}
-
-function generateGroupAnalysis(group: ConnectionsGroup) {
-  const words = group.members.join(", ");
-  return `The category "${group.group}" contains the words ${words}. All four words share a common thread related to the theme "${group.group}". ${
-    group.level <= 1
-      ? "This group is relatively straightforward once you spot the connection."
-      : "This group requires deeper thinking - the connection may not be immediately obvious."
-  }`;
-}
-
-function generateStrategyTips(groups: ConnectionsGroup[]) {
-  const tips = [
-    "Start with the yellow group - it's usually the most straightforward category. Look for words that clearly belong together.",
-    "Watch out for words that could fit multiple groups. These \"red herrings\" are intentionally placed to mislead you.",
-    "If you're stuck, try sorting all 16 words into potential pairs or clusters. Patterns often emerge when you group similar-looking words.",
-    "The purple group is always the trickiest. It often involves wordplay, hidden meanings, or less common associations.",
-  ];
-
-  const hasTrickyGroup = groups.some(
-    (g) => g.group.includes("___") || g.group.includes("...")
-  );
-  if (hasTrickyGroup) {
-    tips.push(
-      'Look for fill-in-the-blank patterns (like "___ WORD") - these are common in harder categories and require thinking about word prefixes or suffixes.'
-    );
-  }
-
-  return tips;
 }
 
 function generateEditorialOverview(
@@ -221,7 +126,7 @@ function generateEditorialGroupAnalysis(group: ConnectionsGroup) {
       ? "This category works like a phrase template, so the fastest way to verify it is to test each word inside the missing expression."
       : pattern === "wordplay"
         ? "This set is built around a language pattern rather than a simple topic label, which is why it can stay hidden until late in the solve."
-        : pattern === "structured set"
+        : pattern === "structured-set"
           ? "This is a tidy named set, so once two words click, the remaining pair usually becomes much easier to spot."
           : "This is a standard thematic group, so the challenge is mostly avoiding words that feel adjacent but belong elsewhere.";
 
@@ -495,10 +400,10 @@ export default async function DailyPuzzlePage({
         </div>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
-            href={`/connections-number/${puzzle.id}`}
+            href="/connections-practice"
             className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
           >
-            Puzzle #{puzzle.id} Lookup
+            Play Unlimited Practice
           </Link>
           <Link
             href={monthPath}

@@ -53,15 +53,15 @@ export default async function SportsArchive({ searchParams }: {
     {latest && first ? <section className={styles.panel} aria-label="Find a sports puzzle">
       <div className={styles.top}>
         <div><h2>Replay a sports puzzle</h2><p>{boards.length.toLocaleString("en-US")} boards · {formatDate(first)} – {formatDate(latest)}</p></div>
-        <a className={styles.latest} href={replay(latest)}>Play latest{sportsNumber(latest) ? " · #" + sportsNumber(latest) : ""} <span aria-hidden="true">→</span></a>
+        <a className={styles.latest} href={replay(latest)} rel="nofollow">Play latest{sportsNumber(latest) ? " · #" + sportsNumber(latest) : ""} <span aria-hidden="true">→</span></a>
       </div>
       <div className={styles.columns}>
         <div>
           <div className={styles.monthBar}>
             <h3>{formatMonth(month)}</h3>
             <nav aria-label="Adjacent months">
-              {months[monthIndex + 1] && <a aria-label={"Previous month, " + formatMonth(months[monthIndex + 1])} href={monthLink(months[monthIndex + 1])}>←</a>}
-              {months[monthIndex - 1] && <a aria-label={"Next month, " + formatMonth(months[monthIndex - 1])} href={monthLink(months[monthIndex - 1])}>→</a>}
+              {months[monthIndex + 1] && <a aria-label={"Previous month, " + formatMonth(months[monthIndex + 1])} href={monthLink(months[monthIndex + 1])} rel="nofollow">←</a>}
+              {months[monthIndex - 1] && <a aria-label={"Next month, " + formatMonth(months[monthIndex - 1])} href={monthLink(months[monthIndex - 1])} rel="nofollow">→</a>}
             </nav>
           </div>
           <div className={styles.grid}>
@@ -73,7 +73,7 @@ export default async function SportsArchive({ searchParams }: {
               const number = sportsNumber(date);
               if (!dates.has(date)) return <span key={date} className={date > today ? styles.future : styles.missing}
                 aria-label={formatDate(date) + (date > today ? ", upcoming" : ", unavailable")}>{day}</span>;
-              return <a key={date} href={replay(date)} aria-label={"Play " + formatDate(date) + (number ? ", puzzle " + number : ", preview board")}
+              return <a key={date} href={replay(date)} rel="nofollow" aria-label={"Play " + formatDate(date) + (number ? ", puzzle " + number : ", preview board")}
                 aria-current={date === today ? "date" : undefined}>{day}</a>;
             })}
           </div>

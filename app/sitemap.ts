@@ -54,50 +54,59 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/terms-of-service',
   ]
 
+  const allPuzzles = await getAllPuzzles()
+  const latestPuzzleDate = allPuzzles[0]?.date ? new Date(allPuzzles[0].date) : new Date('2026-11-21')
+  const staticSiteLastMod = new Date('2026-12-06')
+
+  const dailyPages = new Set([
+    '',
+    '/connections-hint-today',
+    '/connections-hint-yesterday',
+    '/connections-hint',
+    '/connections-sports-edition',
+    '/connections-sports-edition/archive',
+  ])
+
   const pages = staticPages.map(page => ({
     url: `${siteUrl}${page}`,
-    lastModified: new Date(),
-    changeFrequency: (page === '' || page === '/connections-hint-today' ? 'daily' : 'weekly') as ChangeFrequency,
-    priority: page === '' ? 1.0 : page === '/connections-hint-today' ? 0.95 : 0.8,
+    lastModified: dailyPages.has(page) ? latestPuzzleDate : staticSiteLastMod,
+    changeFrequency: (dailyPages.has(page) ? 'daily' : 'weekly') as ChangeFrequency,
+    priority:
+      page === '' ? 1.0
+      : page === '/connections-hint-today' ? 0.95
+      : ['/connections-practice', '/connections-maker', '/connections-for-kids', '/connections-printable', '/connections-sports-edition', '/connections-word-finder', '/most-common-connections-words'].includes(page) ? 0.9
+      : 0.8,
   }))
 
   // Letter pages (4-11 letters)
   const letterPages = [4, 5, 6, 7, 8, 9, 10, 11].map(n => ({
     url: `${siteUrl}/${n}-letters`,
-    lastModified: new Date(),
-    changeFrequency: 'daily' as ChangeFrequency,
-    priority: 0.6,
+    lastModified: staticSiteLastMod,
+    changeFrequency: 'monthly' as ChangeFrequency,
+    priority: 0.5,
   }))
 
   // Guide pages
   const guidesIndex = {
     url: `${siteUrl}/guides`,
-    lastModified: new Date(),
+    lastModified: staticSiteLastMod,
     changeFrequency: 'weekly' as ChangeFrequency,
-    priority: 0.7,
+    priority: 0.8,
   }
 
   const guidePages = GUIDES.map(guide => ({
     url: `${siteUrl}/guides/${guide.slug}`,
-    lastModified: new Date(),
+    lastModified: staticSiteLastMod,
     changeFrequency: 'monthly' as ChangeFrequency,
-    priority: 0.7,
+    priority: 0.8,
   }))
 
-  // Puzzle pages
-  const allPuzzles = await getAllPuzzles()
+  // Dated puzzle pages (numbered URLs 301-redirect here to avoid duplicate index bloat)
   const puzzlePages = allPuzzles.map(puzzle => ({
     url: `${siteUrl}/connections-hint/${puzzle.date}`,
     lastModified: new Date(puzzle.date),
     changeFrequency: 'monthly' as ChangeFrequency,
     priority: 0.6,
-  }))
-
-  const puzzleNumberPages = allPuzzles.map(puzzle => ({
-    url: `${siteUrl}/connections-number/${puzzle.id}`,
-    lastModified: new Date(puzzle.date),
-    changeFrequency: 'monthly' as ChangeFrequency,
-    priority: 0.55,
   }))
 
   const months = await getAvailableMonths()
@@ -111,16 +120,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Category theme pages
   const categoryPages = CATEGORY_THEMES.map(theme => ({
     url: `${siteUrl}/connections-categories/${theme.slug}`,
-    lastModified: new Date(),
+    lastModified: latestPuzzleDate,
     changeFrequency: 'weekly' as ChangeFrequency,
-    priority: 0.7,
+    priority: 0.75,
   }))
 
   const patternPages = PATTERN_PAGE_CONFIGS.map(page => ({
     url: `${siteUrl}/connections-patterns/${page.slug}`,
-    lastModified: new Date(),
+    lastModified: staticSiteLastMod,
     changeFrequency: 'monthly' as ChangeFrequency,
-    priority: 0.7,
+    priority: 0.75,
   }))
 
   // Blog pages
@@ -128,8 +137,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogIndex = {
     url: `${siteUrl}/blog`,
-    lastModified: new Date(),
-    changeFrequency: 'daily' as ChangeFrequency,
+    lastModified: staticSiteLastMod,
+    changeFrequency: 'weekly' as ChangeFrequency,
     priority: 0.7,
   }
 
@@ -143,9 +152,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       return {
         url: `${siteUrl}${postPath}`,
-        lastModified: post.date ? new Date(post.date) : new Date(),
-        changeFrequency: 'weekly' as ChangeFrequency,
-        priority: 0.6,
+        lastModified: post.date ? new Date(post.date) : staticSiteLastMod,
+        changeFrequency: 'monthly' as ChangeFrequency,
+        priority: 0.65,
       }
     })
 
@@ -155,7 +164,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     guidesIndex,
     ...guidePages,
     ...puzzlePages,
-    ...puzzleNumberPages,
     ...monthPages,
     ...patternPages,
     ...categoryPages,

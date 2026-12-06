@@ -59,7 +59,7 @@ export default function ScratchpadGuide() {
       </figure>
       <p>Make that one exchange on the scratchpad and then read the other eight tiles. HULU, NETFLIX, PEACOCK and PRIME belong to streaming services. BLUE, DOWN, GLUM and LOW can describe a sad mood. BLUE could have joined several of the color names you saw earlier. Its partners give you an independent reason to leave it here.</p>
       <h4>Use the archive to check your reasoning</h4>
-      <p>Open the <Link href="/connections-number/5">puzzle 5 archive entry</Link> when you want to compare your labels with the published groups. A note such as “suspects in Clue” and the archive label “Clue characters” pick out the same four people. Compare membership first. Then look at how the published label expresses a broad enough rule to include every member.</p>
+      <p>Open the <Link href="/connections-hint/2023-06-16">puzzle 5 archive entry</Link> when you want to compare your labels with the published groups. A note such as “suspects in Clue” and the archive label “Clue characters” pick out the same four people. Compare membership first. Then look at how the published label expresses a broad enough rule to include every member.</p>
 
       <h2 id="king">Puzzle 8 gives KING and QUEEN two homes</h2>
       <div className={lesson.spread}>
@@ -77,7 +77,7 @@ export default function ScratchpadGuide() {
         ["Board games", "BACKGAMMON, CHECKERS, CHESS and GO are all game titles.", "Keep this row together."],
         ["Mattress sizes", "FULL, KING, QUEEN and TWIN all fit a bedding order.", "Give the two royal words these seats."],
       ]}/>
-      <p>Read the other rows in the <Link href="/connections-number/8">puzzle 8 archive entry</Link> after trying them yourself. One groups things commonly pictured in red, including FIRE TRUCK and CHERRY. The other uses keys in several senses, including the musical sense in PIANO and the geographical one in FLORIDA. A good note can accommodate several meanings when that variety is the connection itself.</p>
+      <p>Read the other rows in the <Link href="/connections-hint/2023-06-19">puzzle 8 archive entry</Link> after trying them yourself. One groups things commonly pictured in red, including FIRE TRUCK and CHERRY. The other uses keys in several senses, including the musical sense in PIANO and the geographical one in FLORIDA. A good note can accommodate several meanings when that variety is the connection itself.</p>
 
       <h2 id="last-eight">Compare two complete arrangements of the last eight</h2>
       <h3>Write down both explanations</h3>

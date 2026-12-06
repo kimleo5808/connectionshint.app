@@ -61,7 +61,7 @@ export default function RainbowGuide() {
     <p>The archive assigns insects to purple and sports to yellow. It is perfectly possible to see the insects first because they are familiar animals. There is no hidden letter operation to perform on ANT or BEETLE. The difficulty on this board comes from allocating CRICKET and handling the extra readings of words elsewhere in the grid.</p>
     <p>SQUASH can also sit beside vegetables in a kitchen. Collect BEET, CARROT, CORN and ONION before deciding what to do with it. They fill the blue row on their own. CAMI, HALTER, TANK and TEE fill the green row as tops. Now you can submit insects, vegetables, tops and sports, with a reason for the position of every crossover word.</p>
     <h4>Check the evidence after the round</h4>
-    <p>The <Link href="/connections-number/9">archive entry for puzzle 9</Link> lets you check the four published labels. If your order came out purple, blue, yellow, green, inspect the final pair. You already solved the harder allocation problem involving CRICKET and SQUASH. The thing to practice next is choosing which complete group to enter third.</p>
+    <p>The <Link href="/connections-hint/2023-06-20">archive entry for puzzle 9</Link> lets you check the four published labels. If your order came out purple, blue, yellow, green, inspect the final pair. You already solved the harder allocation problem involving CRICKET and SQUASH. The thing to practice next is choosing which complete group to enter third.</p>
 
     <h2 id="coins">Puzzle 50 hides the starts of four coins</h2>
     <div className={lesson.spread}>
@@ -74,7 +74,7 @@ export default function RainbowGuide() {
     </div>
     <h3>Choose between the frying pan and the paint box</h3>
     <p>OIL suggests a way to cook, and several tiles name foods that can be deep-fried. Read the food names together. FALAFEL, KATSU, SAMOSA and SCHNITZEL can occupy the blue group. Adding OIL would change the role of one member from food to cooking medium. As a type of paint it can join ACRYLIC, TEMPERA and WATERCOLOR on equal terms.</p>
-    <p>Enter the completed coin fragments first, then the fried foods, the paint types and the length units. That sequence reproduces the archived color order for this edition. A painter might have recognized the green group immediately, while a cook spotted blue first. Either path through the clues can lead to the same four submissions. Compare them with the <Link href="/connections-number/50">published puzzle 50 groups</Link>.</p>
+    <p>Enter the completed coin fragments first, then the fried foods, the paint types and the length units. That sequence reproduces the archived color order for this edition. A painter might have recognized the green group immediately, while a cook spotted blue first. Either path through the clues can lead to the same four submissions. Compare them with the <Link href="/connections-hint/2023-07-31">published puzzle 50 groups</Link>.</p>
 
     <h2 id="last-two">Choose green before yellow with eight words left</h2>
     <h3>Look at what each label asks a player to supply</h3>

@@ -2,24 +2,28 @@
   "Header": {
     "links": [
       {
-        "name": "Connections Hint",
-        "href": "/connections-hint"
-      },
-      {
         "name": "Today's Hints",
         "href": "/connections-hint-today"
       },
       {
-        "name": "How to Play",
-        "href": "/how-to-play-connections"
+        "name": "Play Unlimited",
+        "href": "/connections-practice"
       },
       {
-        "name": "FAQ",
-        "href": "/connections-hint-faq"
+        "name": "Puzzle Maker",
+        "href": "/connections-maker"
+      },
+      {
+        "name": "Sports Edition",
+        "href": "/connections-sports-edition"
       },
       {
         "name": "Guides",
         "href": "/guides"
+      },
+      {
+        "name": "Archive",
+        "href": "/connections-hint"
       }
     ]
   },
@@ -30,74 +34,147 @@
     "Links": {
       "groups": [
         {
-          "title": "Puzzles",
+          "title": "Play & Variants",
           "links": [
             {
-              "href": "/",
-              "name": "Connections Hint"
+              "href": "/connections-practice",
+              "name": "Play Unlimited"
             },
+            {
+              "href": "/connections-sports-edition",
+              "name": "Sports Edition"
+            },
+            {
+              "href": "/connections-sports-edition/archive",
+              "name": "Sports Archive"
+            },
+            {
+              "href": "/connections-for-kids",
+              "name": "Connections for Kids"
+            },
+            {
+              "href": "/emoji-connections",
+              "name": "Emoji Connections"
+            },
+            {
+              "href": "/mini-connections",
+              "name": "Mini Connections"
+            },
+            {
+              "href": "/timed-connections",
+              "name": "Timed Connections"
+            },
+            {
+              "href": "/connections-practice/purple-groups",
+              "name": "Purple Groups Drill"
+            },
+            {
+              "href": "/connections-reverse-rainbow",
+              "name": "Reverse Rainbow"
+            },
+            {
+              "href": "/connections-maker",
+              "name": "Puzzle Maker"
+            }
+          ]
+        },
+        {
+          "title": "Hints & Archive",
+          "links": [
             {
               "href": "/connections-hint-today",
               "name": "Today's Hints"
             },
             {
-              "href": "/connections-practice",
-              "name": "Practice Mode"
+              "href": "/connections-hint-yesterday",
+              "name": "Yesterday's Hints"
+            },
+            {
+              "href": "/connections-hint",
+              "name": "Full Puzzle Archive"
+            },
+            {
+              "href": "/connections-word-finder",
+              "name": "Word Finder"
+            },
+            {
+              "href": "/most-common-connections-words",
+              "name": "Most Common Words"
             },
             {
               "href": "/connections-categories",
               "name": "Category Explorer"
             },
             {
-              "href": "/connections-stats",
-              "name": "Puzzle Statistics"
+              "href": "/connections-difficulty",
+              "name": "Difficulty Guide"
             },
             {
-              "href": "/connections-streak",
-              "name": "Streak Tracker"
+              "href": "/connections-patterns",
+              "name": "Pattern Library"
             },
+            {
+              "href": "/connections-stats",
+              "name": "Puzzle Statistics"
+            }
+          ]
+        },
+        {
+          "title": "Tools & Guides",
+          "links": [
             {
               "href": "/connections-printable",
               "name": "Printable Puzzles"
             },
             {
-              "href": "/connections-vs-wordle",
-              "name": "Connections vs Wordle"
+              "href": "/connections-scratchpad",
+              "name": "Board Scratchpad"
+            },
+            {
+              "href": "/connections-results",
+              "name": "Result Grid Analyzer"
             },
             {
               "href": "/connections-solver",
               "name": "Puzzle Solver"
             },
             {
-              "href": "/connections-sports-edition",
-              "name": "Sports Edition"
-            }
-          ]
-        },
-        {
-          "title": "Resources",
-          "links": [
+              "href": "/connections-streak",
+              "name": "Streak Tracker"
+            },
+            {
+              "href": "/guides/category-types",
+              "name": "Category Types Guide"
+            },
+            {
+              "href": "/guides/connections-one-away",
+              "name": "One-Away Guide"
+            },
+            {
+              "href": "/guides",
+              "name": "All Strategy Guides"
+            },
             {
               "href": "/how-to-play-connections",
               "name": "How to Play"
             },
             {
+              "href": "/connections-vs-wordle",
+              "name": "Connections vs Wordle"
+            },
+            {
               "href": "/connections-hint-faq",
               "name": "FAQ"
-            },
-            {
-              "href": "/blog",
-              "name": "Blog"
-            },
-            {
-              "href": "/guides",
-              "name": "Strategy Guides"
             }
           ]
         },
         {
-          "title": "Word Games",
+          "title": "More & Info",
           "links": [
+            {
+              "href": "/blog",
+              "name": "Blog"
+            },
             {
               "href": "/4-letters",
               "name": "4 Letter Wordle"
@@ -109,26 +186,6 @@
             {
               "href": "/6-letters",
               "name": "6 Letter Wordle"
-            },
-            {
-              "href": "/7-letters",
-              "name": "7 Letter Wordle"
-            },
-            {
-              "href": "/8-letters",
-              "name": "8 Letter Wordle"
-            },
-            {
-              "href": "/9-letters",
-              "name": "9 Letter Wordle"
-            },
-            {
-              "href": "/10-letters",
-              "name": "10 Letter Wordle"
-            },
-            {
-              "href": "/11-letters",
-              "name": "11 Letter Wordle"
             },
             {
               "href": "https://wordlehint.info/",
@@ -143,23 +200,10 @@
               "useA": true,
               "target": "_blank",
               "rel": "noopener"
-            }
-          ]
-        },
-        {
-          "title": "Legal & Info",
-          "links": [
+            },
             {
               "href": "/about",
               "name": "About ConnectionsHint"
-            },
-            {
-              "href": "/privacy-policy",
-              "name": "Privacy Policy"
-            },
-            {
-              "href": "/terms-of-service",
-              "name": "Terms of Service"
             },
             {
               "href": "/contact",
@@ -168,6 +212,14 @@
             {
               "href": "/share",
               "name": "Share"
+            },
+            {
+              "href": "/privacy-policy",
+              "name": "Privacy Policy"
+            },
+            {
+              "href": "/terms-of-service",
+              "name": "Terms of Service"
             }
           ]
         }
@@ -214,10 +266,10 @@
   "HomePage": {
     "hero": {
       "badge": "Puzzle #{id}",
-      "title": "ConnectionsHint Puzzle Archive & Guides",
-      "subtitle": "Get progressive hints for today's NYT Connections puzzle without spoiling the answer.",
+      "title": "NYT Connections Hints, Archive & Free Play Modes",
+      "subtitle": "Get progressive hints for today's NYT Connections puzzle, play 1,200+ past boards free, or try custom and kid-friendly variants.",
       "ctaHints": "Get Today's Hints",
-      "ctaArchive": "Browse Archive",
+      "ctaArchive": "Play Unlimited Archive",
       "countdown": "Next puzzle in"
     },
     "features": [

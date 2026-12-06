@@ -58,7 +58,7 @@ export default function RainbowRound({ puzzle, boardIds }: { puzzle: Connections
           {boardIds.map(id => <option key={id} value={id}>Puzzle #{id}</option>)}
         </select><button>Open board</button></div>
       </form>
-      <Link href={"/connections-number/" + puzzle.id}>Review the archive clues</Link>
+      <Link href={"/connections-hint/" + puzzle.date}>Review the archive clues</Link>
     </aside>
   </section>;
 }

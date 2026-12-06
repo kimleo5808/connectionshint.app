@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 type Params = Promise<{ locale: string }>;
 
 function generateHomeTitle() {
-  return "ConnectionsHint | Puzzle Archive and Solving Guides";
+  return "NYT Connections Hints Today, Archive & Free Play Modes";
 }
 
 function generateHomeDescription(latestDate?: string) {
@@ -17,7 +17,7 @@ function generateHomeDescription(latestDate?: string) {
     ? ` Updated through ${latestDate}.`
     : "";
 
-  return `Use ConnectionsHint to get progressive clues for today's NYT Connections board, review past puzzles by date, and study recurring category patterns without jumping straight to spoilers.${dateNote}`;
+  return `Get spoiler-free progressive hints for today's NYT Connections puzzle, play 1,200+ past boards free, build custom games, or try ad-free kids and sports variants.${dateNote}`;
 }
 
 export async function generateMetadata({
@@ -31,6 +31,7 @@ export async function generateMetadata({
   return constructMetadata({
     page: "Home",
     title: generateHomeTitle(),
+    exactTitle: true,
     description: generateHomeDescription(latestPuzzle?.date),
     keywords: [
       "connections hint today",

@@ -9,8 +9,9 @@ const path = "/connections-for-kids";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return constructMetadata({ locale: (await params).locale, page: "Connections for Kids", path, canonicalUrl: path,
-    title: "Connections for Kids – Play 12 Word Grouping Puzzles",
-    description: "Find four groups of four words in free Connections puzzles for kids. Pick a level, use two-step hints and learn why each group belongs together.",
+    title: "Connections for Kids — 12 Free Ad-Free Word Puzzles",
+    exactTitle: true,
+    description: "Play 12 free, ad-free Connections word grouping puzzles made for kids and classrooms. Pick a difficulty level, use gentle two-step hints, and learn each category.",
     keywords: ["connections for kids", "kids word grouping game", "easy connections puzzles for kids"],
     images: ["/images/kids-connections-bat.webp"] });
 }

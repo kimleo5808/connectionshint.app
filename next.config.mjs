@@ -77,6 +77,51 @@ const nextConfig = {
         destination: "/connections-hint",
         permanent: true,
       },
+      {
+        source: "/connections-audio-practice-guide",
+        destination: "/blog/connections-audio-practice-guide",
+        permanent: true,
+      },
+      {
+        source: "/connections-visual-aids-guide",
+        destination: "/blog/connections-visual-aids-guide",
+        permanent: true,
+      },
+      {
+        source: "/connections-game-night-guide",
+        destination: "/blog/connections-game-night-guide",
+        permanent: true,
+      },
+      {
+        source: "/connections-printable-packs-guide",
+        destination: "/blog/connections-printable-packs-guide",
+        permanent: true,
+      },
+      {
+        source: "/connections-background-music-guide",
+        destination: "/blog/connections-background-music-guide",
+        permanent: true,
+      },
+      {
+        source: "/connections-and-wordle-routine",
+        destination: "/blog/connections-and-wordle-routine",
+        permanent: true,
+      },
+      {
+        source: "/connections-strategies-guide",
+        destination: "/blog/connections-strategies-guide",
+        permanent: true,
+      },
+      {
+        source: "/common-connections-patterns",
+        destination: "/blog/common-connections-patterns",
+        permanent: true,
+      },
+      {
+        source: "/beginners-guide-connections",
+        destination: "/blog/beginners-guide-connections",
+        permanent: true,
+      },
     ];
   },
 };

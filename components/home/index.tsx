@@ -23,6 +23,81 @@ import { getTranslations } from "next-intl/server";
 
 const FEATURE_ICONS = [Lightbulb, Grid3X3, Clock, Puzzle, Shield, Sparkles];
 
+const PLAY_MODES_AND_TOOLS = [
+  {
+    href: "/connections-practice",
+    badge: "Unlimited",
+    title: "Play Unlimited Archive",
+    description: "Solve 1,200+ past NYT Connections puzzles sorted by Easy, Medium, and Hard difficulty.",
+  },
+  {
+    href: "/connections-maker",
+    badge: "Create",
+    title: "Connections Puzzle Maker",
+    description: "Build your own 4x4 word grouping puzzle, test the shuffled board, and share a playable link.",
+  },
+  {
+    href: "/connections-for-kids",
+    badge: "Ad-Free",
+    title: "Connections for Kids",
+    description: "12 illustrated, ad-free word grouping boards designed for younger readers and classrooms.",
+  },
+  {
+    href: "/connections-printable",
+    badge: "Printable",
+    title: "Printable Connections Puzzles",
+    description: "Print clean puzzle-only, hint, or answer sheets for classrooms, family nights, and offline play.",
+  },
+  {
+    href: "/connections-sports-edition",
+    badge: "Sports",
+    title: "Connections Sports Edition",
+    description: "Play today's Sports Edition board and replay 780+ archived sports puzzles by date.",
+  },
+  {
+    href: "/emoji-connections",
+    badge: "Variant",
+    title: "Emoji Connections",
+    description: "Six playable visual 4x4 emoji boards plus a guide to spotting picture-based links.",
+  },
+  {
+    href: "/mini-connections",
+    badge: "Quick Play",
+    title: "Mini Connections",
+    description: "12 faster, bite-sized Connections puzzles built for quick warm-ups and pattern drills.",
+  },
+  {
+    href: "/timed-connections",
+    badge: "Speedrun",
+    title: "Timed Connections",
+    description: "Race the clock with per-group split tracking and personal best board records.",
+  },
+  {
+    href: "/connections-word-finder",
+    badge: "Archive Search",
+    title: "Connections Word Finder",
+    description: "Look up any word or phrase across the full archive to find its puzzle dates and past meanings.",
+  },
+  {
+    href: "/most-common-connections-words",
+    badge: "Archive Data",
+    title: "Most Common Connections Words",
+    description: "Filter the most frequently recycled tiles across 1,200+ puzzles and see how NYT reuses traps.",
+  },
+  {
+    href: "/connections-results",
+    badge: "Review",
+    title: "Result Grid Analyzer",
+    description: "Paste your shared colored square grid to break down solve order, swaps, and near-misses.",
+  },
+  {
+    href: "/connections-scratchpad",
+    badge: "Spoiler-Free",
+    title: "Connections Scratchpad",
+    description: "Type today's 16 tiles, drag words into test rows, and untangle overlaps without spoilers.",
+  },
+];
+
 function FaqAccordionItem({
   question,
   answer,
@@ -79,23 +154,32 @@ export default async function HomeComponent() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/connections-hint"
+              href="/connections-practice"
               className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-600 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800"
             >
               {t("hero.ctaArchive")}
+              <Gamepad2 className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/connections-hint"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-5 py-3.5 text-sm font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800"
+            >
+              Browse Archive
               <Search className="h-4 w-4" />
             </Link>
           </div>
-          <nav aria-label="Puzzle tools and practice" className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-200">
+          <nav aria-label="Puzzle tools and practice" className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-200">
             {[
+              ["/connections-for-kids", "Connections for kids"],
+              ["/connections-printable", "Printable puzzles"],
+              ["/connections-maker", "Puzzle maker"],
               ["/connections-word-finder", "Word finder"],
-              ["/connections-scratchpad", "Arrange a board"],
-              ["/connections-maker", "Create a puzzle"],
-              ["/connections-results", "Read a result grid"],
-              ["/guides/connections-one-away", "One-away guide"],
-              ["/connections-practice/purple-groups", "Purple group practice"],
+              ["/most-common-connections-words", "Most common words"],
+              ["/emoji-connections", "Emoji Connections"],
               ["/mini-connections", "Mini Connections"],
-              ["/connections-sports-edition/archive", "Sports Edition archive"],
+              ["/timed-connections", "Timed Connections"],
+              ["/guides/category-types", "Category types guide"],
+              ["/connections-sports-edition/archive", "Sports archive"],
             ].map(([href, label]) => <Link key={href} href={href} className="py-1 underline decoration-slate-500 underline-offset-4 hover:text-white">{label}</Link>)}
           </nav>
         </div>
@@ -141,6 +225,46 @@ export default async function HomeComponent() {
       )}
 
       <section className="bg-background py-12">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-sm font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+              <Gamepad2 className="h-4 w-4" />
+              Play Modes &amp; Tools
+            </div>
+            <h2 className="mt-4 font-heading text-2xl font-bold text-foreground sm:text-3xl">
+              Play Connections Variants &amp; Solving Tools
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">
+              Practice unlimited past boards, create custom puzzles, print classroom sheets, or search word history across the entire archive.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PLAY_MODES_AND_TOOLS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:hover:border-blue-700"
+              >
+                <span className="inline-block rounded-md bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                  {item.badge}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400">
+                  Open
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-muted/30 py-10">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <h2 className="font-heading text-lg font-bold text-foreground">
             {t("hero.countdown")}
@@ -295,48 +419,36 @@ export default async function HomeComponent() {
         </div>
       </section>
 
-      <section className="bg-background py-12">
+      <section className="bg-background py-10">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-1.5 text-sm font-medium text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
-              <Gamepad2 className="h-4 w-4" />
-              Word Games
-            </div>
-            <h2 className="mt-4 font-heading text-2xl font-bold text-foreground sm:text-3xl">
-              Play Wordle - Choose Your Word Length
-            </h2>
-            <p className="mt-2 text-muted-foreground">
-              Challenge yourself with word puzzles from 4 to 11 letters
-            </p>
-          </div>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {LETTER_GAMES.map((g) => (
-              <Link
-                key={g.slug}
-                href={`/${g.slug}`}
-                className="group relative overflow-hidden rounded-xl border border-border bg-card p-5 text-center transition-all hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg dark:hover:border-blue-700"
-              >
-                <div className="font-heading text-3xl font-bold text-blue-600 transition-transform group-hover:scale-110 dark:text-blue-400">
-                  {g.wordLength}
-                </div>
-                <h3 className="mt-1 text-sm font-bold text-foreground">
-                  {g.wordLength} Letter Words
-                </h3>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {g.wordLength <= 5
-                    ? g.wordLength === 4
-                      ? "Quick and easy"
-                      : "Classic Wordle"
-                    : g.wordLength <= 7
-                      ? "Advanced challenge"
-                      : g.wordLength <= 9
-                        ? "Expert level"
-                        : "Ultimate difficulty"}
+          <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="font-heading text-xl font-bold text-foreground">
+                  More Word Puzzles: Wordle by Length (4–11 Letters)
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Looking for a quick vocabulary warm-up between Connections boards? Try our free length-based word guessing games.
                 </p>
-                <div className="mt-2 text-xs font-medium text-blue-600 opacity-0 transition-opacity group-hover:opacity-100 dark:text-blue-400">
-                  Play Now {"->"}</div>
+              </div>
+              <Link
+                href="/connections-vs-wordle"
+                className="shrink-0 text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400"
+              >
+                Connections vs Wordle {"->"}
               </Link>
-            ))}
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {LETTER_GAMES.map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`/${g.slug}`}
+                  className="rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-semibold text-foreground transition-colors hover:border-blue-400 hover:text-blue-600 dark:hover:border-blue-600 dark:hover:text-blue-400"
+                >
+                  {g.wordLength}-Letter Wordle
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

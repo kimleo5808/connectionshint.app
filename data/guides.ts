@@ -581,16 +581,17 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "category-types",
-    title: "Complete Guide to Connections Category Types",
-    metaTitle: "Complete Guide to Connections Category Types",
+    title: "Types of Categories in NYT Connections (Complete Guide)",
+    metaTitle: "Types of Categories in NYT Connections (With Examples)",
     description:
-      "Complete guide to all Connections category types. Learn every pattern, theme, and category style used in NYT Connections puzzles with examples and solving strategies.",
+      "Every NYT Connections category type explained with real examples: semantic sets, fill-in-the-blank phrases, wordplay, pop culture, and purple-group traps.",
     keywords: [
+      "types of categories in connections",
       "connections category types",
+      "NYT connections categories",
       "connections themes",
       "connections patterns",
       "connections examples",
-      "NYT connections categories",
     ],
     icon: "📂",
     readTime: "15 min read",

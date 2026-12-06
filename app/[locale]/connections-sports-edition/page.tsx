@@ -131,11 +131,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
+  const latest = await getLatestSportsPuzzle();
+  const shortDate = latest ? dayjs(latest.date).format("MMM D, YYYY") : null;
+
   return constructMetadata({
     page: "SportsEdition",
-    title: "Connections Sports Edition | Puzzles and Strategy Guide",
+    title: shortDate
+      ? `Connections Sports Edition (${shortDate}): Play, Hints & Archive`
+      : "Connections Sports Edition Today: Play, Hints & Archive",
+    exactTitle: true,
     description:
-      "Learn how to group sports terms, recognize cross-sport traps, and practice on the latest available Sports Edition board.",
+      "Play today's NYT Connections Sports Edition board, browse 780+ archived sports puzzles by date, and learn cross-sport category traps.",
     keywords: [
       "connections sports edition",
       "nyt connections sports",
@@ -206,6 +212,7 @@ export default async function ConnectionsSportsEditionPage({
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link href={date && sportsPuzzle ? `/connections-sports-edition/archive?month=${sportsPuzzle.date.slice(0, 7)}` : "/connections-sports-edition/archive"}
+            rel={date && sportsPuzzle ? "nofollow" : undefined}
             className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">
             Browse the sports archive
           </Link>
@@ -270,6 +277,7 @@ export default async function ConnectionsSportsEditionPage({
               <Link
                 key={p.date}
                 href={`/connections-sports-edition?date=${p.date}`}
+                rel="nofollow"
                 className="rounded-lg border border-border p-3 text-center text-sm font-medium text-blue-600 hover:underline"
               >
                 {dayjs(p.date).format("MMM D, YYYY")}

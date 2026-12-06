@@ -11,6 +11,41 @@ import { notFound } from "next/navigation";
 type Params = Promise<{ locale: string; slug: string }>;
 
 function getStudySurfaces(slug: string) {
+  if (slug === "category-types") {
+    return [
+      {
+        href: "/connections-categories",
+        title: "Category Explorer",
+        description: "Browse real historical NYT Connections categories grouped by theme.",
+      },
+      {
+        href: "/connections-patterns",
+        title: "Pattern Library",
+        description: "Drill fill-in-the-blank, wordplay, and common trap structures.",
+      },
+      {
+        href: "/most-common-connections-words",
+        title: "Most Common Words",
+        description: "See which tiles repeat most often across 1,200+ archived boards.",
+      },
+      {
+        href: "/connections-word-finder",
+        title: "Word Finder",
+        description: "Look up any word to see every past category it belonged to.",
+      },
+      {
+        href: "/connections-practice",
+        title: "Play Unlimited Practice",
+        description: "Test these category types on 1,200+ free past Connections boards.",
+      },
+      {
+        href: "/connections-maker",
+        title: "Custom Puzzle Maker",
+        description: "Build your own 4x4 categories and share a playable board link.",
+      },
+    ];
+  }
+
   if (slug === "common-mistakes") {
     return [
       {
@@ -82,6 +117,7 @@ export async function generateMetadata({
   return constructMetadata({
     page: "Guide",
     title: guide.metaTitle,
+    exactTitle: slug === "category-types",
     description: guide.description,
     keywords: guide.keywords,
     locale: locale as Locale,
@@ -125,7 +161,7 @@ export default async function GuidePage({ params }: { params: Params }) {
             logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
           },
           datePublished: "2025-01-10",
-          dateModified: "2025-01-10",
+          dateModified: "2026-12-06",
           learningResourceType: "Tutorial",
           educationalLevel:
             guide.level === "beginner"
@@ -319,11 +355,11 @@ export default async function GuidePage({ params }: { params: Params }) {
             Today&apos;s Hints
           </I18nLink>
           <I18nLink
-            href="/guides"
+            href="/connections-practice"
             prefetch={false}
             className="rounded-xl border-2 border-white/30 px-5 py-2 text-sm font-bold text-white transition-all hover:bg-white/10"
           >
-            All Guides
+            Play Unlimited Archive
           </I18nLink>
         </div>
       </div>
