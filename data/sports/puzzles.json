@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-05T14:50:18.653Z",
+  "lastUpdated": "2026-12-06T14:49:20.608Z",
   "puzzles": [
     {
       "id": 111,
@@ -36567,6 +36567,52 @@
             "FROZEN",
             "CORE",
             "POWER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1231,
+      "date": "2026-12-06",
+      "answers": [
+        {
+          "level": 0,
+          "group": "EVADE",
+          "members": [
+            "SKIRT",
+            "SIDESTEP",
+            "DODGE",
+            "ELUDE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "PRIZES IN GOLF",
+          "members": [
+            "JACKET",
+            "JUG",
+            "TROPHY",
+            "CUP"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "_____STOP",
+          "members": [
+            "SHORT",
+            "PIT",
+            "JUMP",
+            "BACK"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTS OF SEC TEAM NAMES",
+          "members": [
+            "LONG",
+            "SOON",
+            "RAZOR",
+            "WILD"
           ]
         }
       ]
