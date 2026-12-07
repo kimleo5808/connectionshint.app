@@ -1,6 +1,6 @@
 import HomeComponent from "@/components/home";
 import { Locale, LOCALES } from "@/i18n/routing";
-import { getTodayPuzzle } from "@/lib/connections-data";
+import { getLatestPuzzle, getTodayPuzzle } from "@/lib/connections-data";
 import { constructMetadata } from "@/lib/metadata";
 import { Metadata } from "next";
 
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 type Params = Promise<{ locale: string }>;
 
 function generateHomeTitle() {
-  return "NYT Connections Hints Today, Archive & Free Play Modes";
+  return "Connections Hint Today – NYT Connections Hints & Archive";
 }
 
 function generateHomeDescription(latestDate?: string) {
@@ -17,7 +17,7 @@ function generateHomeDescription(latestDate?: string) {
     ? ` Updated through ${latestDate}.`
     : "";
 
-  return `Get spoiler-free progressive hints for today's NYT Connections puzzle, play 1,200+ past boards free, build custom games, or try ad-free kids and sports variants.${dateNote}`;
+  return `Get a spoiler-free Connections hint today and daily NYT Connections hints, play 1,200+ past boards free, build custom games, or try kids and sports variants.${dateNote}`;
 }
 
 export async function generateMetadata({
@@ -26,7 +26,7 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const latestPuzzle = await getTodayPuzzle();
+  const latestPuzzle = (await getTodayPuzzle()) ?? (await getLatestPuzzle());
 
   return constructMetadata({
     page: "Home",

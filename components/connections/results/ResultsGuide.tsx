@@ -9,87 +9,117 @@ function Strip({ row }: { row: string }) {
     {[...row].map((c,i)=><i key={i} data-color={c} aria-hidden="true">{c}</i>)}</span>;
 }
 
+export const RESULTS_FAQ = [
+  {
+    question: "What do the colored squares mean in NYT Connections results?",
+    answer: "In NYT Connections results, each row represents one submitted guess and each colored square reflects the difficulty tier of the word you picked: yellow is most straightforward, green is medium, blue is harder, and purple is trickiest. Four matching squares in a row mean you solved that group.",
+  },
+  {
+    question: "How can I tell if NYT Connections results show a win or a loss?",
+    answer: "A winning NYT Connections results grid always contains four solid single-color rows (yellow, green, blue, and purple) with at most three mixed mistake rows. A loss contains four mixed rows and fewer than four solid rows.",
+  },
+  {
+    question: "How do Connections results show a One Away guess?",
+    answer: "In Connections results, any mixed row containing three squares of one color and one square of a different color (such as three yellow and one blue) marks a One Away near miss—meaning three selected words belonged together.",
+  },
+  {
+    question: "Can I analyze Connections results without typing emoji?",
+    answer: "Yes. Our Connections results reader accepts both pasted NYT emoji squares and plain letters—Y for yellow, G for green, B for blue, and P for purple—one four-letter guess per line.",
+  },
+  {
+    question: "Do shared NYT Connections results spoil the puzzle words?",
+    answer: "No. Shared NYT Connections results only display color tiers and submission order, never tile words, categories, or elapsed time. That lets friends compare Connections results safely before everyone finishes the daily board.",
+  },
+];
+
 export default function ResultsGuide() {
-  return <article className={page.article} aria-label="Guide to reading Connections results">
-    <h2>How to read the squares in a Connections result</h2>
-    <p>Each row records one submitted guess. A square takes its color from the answer group that owns the selected word. Four squares of one color mean a solved group. A row containing two or more colors means one mistake. Read the rows from top to bottom and you can follow a friend’s solve even if neither of you wants to give away a single word.</p>
-    <LessonContents links={[["first-read","Read a five-row result"],["near-miss","Find a one-away guess"],["mixed","Distinguish the mixed rows"],
-      ["finish","Recognize a win or a loss"],["compare","Compare two players"],["copy","Copy and check a grid"]]}
+  return <article className={page.article} aria-label="NYT Connections results explained guide">
+    <h2>NYT Connections results explained: reading the colored squares</h2>
+    <p>In NYT Connections results, each row records one submitted guess. Every square takes its color from the answer group that owns the selected word. Four squares of one color in Connections results mean a solved group, while any row with two or more colors records one mistake. Read Connections results from top to bottom to follow a friend&apos;s solve without spoiling a single word.</p>
+    <LessonContents links={[["first-read","Read a five-row grid"],["near-miss","Find one-away rows"],["mixed","Decode mixed rows"],
+      ["finish","Win, loss, or partial grid"],["compare","Compare two players"],["copy","Copy and share results"],["faq","Connections results FAQ"]]}
       illustration={<LessonFigure file="/images/result-grid-loupe.webp" alt="A magnifying glass over a blue tile beside three yellow tiles."
         caption="Three yellow squares and one blue square put this guess one word away from yellow."/>}/>
 
-    <h2 id="first-read">Follow a five-row result from the first guess</h2>
-    <p>Choose <strong>One away</strong> above to load a worked example. The opening row contains three yellow squares and a blue square. Yellow is the group the player came close to solving. Blue is the group that supplied the outsider. At this point you can tell exactly how close the selection was, even though you have no way to name the four words.</p>
+    <h2 id="first-read">Follow five-row NYT Connections results from guess one</h2>
+    <p>Choose <strong>One away</strong> above to load a sample grid. The opening row contains three yellow squares and a blue square. Yellow is the group the player nearly solved, and blue supplied the outsider. From those NYT Connections results alone you know exactly how close the guess came without knowing any of the four words.</p>
     <h3>Why does the next row turn green?</h3>
-    <p>The second row is solid green. The player found all four green words while the yellow group was still on the board. They might have deliberately put a troublesome guess aside, or the green connection may have jumped out as they looked again. The order tells you when green was submitted successfully. Their reason for choosing it is a good question to ask afterward.</p>
-    <p>Read the last three rows aloud as colors: yellow, purple, blue. Four different groups have now been solved. Five submissions minus four correct guesses leaves one mistake. The one-away count is also one, because that very first submission was the only mixed row. Counting the near miss a second time would give the player a penalty for a guess they made only once.</p>
-    <h4>What happened between the rows?</h4>
-    <p>A player might select three words, change their mind, shuffle the board and start another quartet. Until they submit a guess, that exploration creates no row to share. Two green words you considered for a minute leave exactly the same trace as two you never looked at. This is why the grid can settle a question about guesses while leaving a good deal of the story to its player.</p>
-    <LessonTable caption="Three different questions about the example" headers={["What do you want to know?","Where to look","Answer"]} rows={[
+    <p>The second row is solid green. The player solved all four green words while yellow was still on the board. They might have set a tricky yellow guess aside deliberately, or green jumped out on a fresh look. The rows record the exact order groups were submitted, leaving the story behind that switch for post-game discussion.</p>
+    <p>Read the last three rows aloud as colors: yellow, purple, blue. Four distinct groups are now solved. Five total rows minus four solved groups leaves one mistake in these NYT Connections results. The one-away count is also one, because that opening mixed row is the same mistake—never double-count it.</p>
+    <h4>What stays hidden between rows?</h4>
+    <p>A player might tap three words, deselect, shuffle, and build a different quartet. Until they press Submit, that thinking leaves no row to share. That is why a result grid settles guess totals cleanly while leaving plenty to talk about afterward.</p>
+    <LessonTable caption="Three questions answered by this example" headers={["What do you want to know?","Where to look","Answer"]} rows={[
       ["Which group was first solved?","The first solid row","Green, on guess two."],
       ["Which group was first nearly solved?","The first row with three matching squares","Yellow, on guess one."],
       ["Which group remained at the end?","The last solid row","Blue, on guess five."],
     ]}/>
 
-    <h2 id="near-miss">What three matching squares can tell you</h2>
+    <h2 id="near-miss">What three matching squares tell you in Connections results</h2>
     <h3>Read the majority color first</h3>
-    <p>Imagine a row that reads green, purple, green, green. Move the purple square to the end when describing it to a friend and the diagnosis stays the same. Three selected words belong to green. One belongs to purple. The printed position of that purple square helps you point at it in the message, but the message carries no tile labels to go with those positions.</p>
-    <p>To see what that means in words, take an older board. On <Link href="/connections-hint/2025-03-11">March 11, 2025</Link>, the green group was things that ring. Imagine choosing BELL, ALARM, PHONE and KEYS. Keys can jingle on a metal ring, which gives that last word a reason to feel at home. In the puzzle it belongs to a different group, leaving the selection one away from green.</p>
-    <h4>Two different guesses can produce the same picture</h4>
-    <p>Keep BELL and PHONE, then use INTERCOM in place of ALARM. For the fourth word use KING instead of KEYS. KING and KEYS both come from the purple group on that board. Your second imagined guess still contains three greens and a purple. Anyone who saw just the colored squares would have no basis for deciding whether you tried the keys or the king.</p>
-    <p>This is also why two identical mixed rows in a friend’s message can be perfectly plausible. The player could have changed one word for another of the same color. The rows preserve the mix and lose the spelling. If your friend swears they swapped a tile, check what the color can actually tell you before declaring that they made the same guess twice.</p>
+    <p>Imagine a row reading green, purple, green, green. Move the purple square to the end when describing it and the meaning stays identical: three words belong to green and one belongs to purple. The printed position in NYT Connections results mirrors board order, not which tile was guessed last.</p>
+    <p>To see how the squares map to real words, take <Link href="/connections-hint/2025-03-11">March 11, 2025</Link>, where green was things that ring. Selecting BELL, ALARM, PHONE and KEYS feels tempting because keys jingle on a key ring, yet KEYS belonged to purple—producing a three-green, one-purple row.</p>
+    <h4>Two different guesses can create identical rows</h4>
+    <p>Keep BELL and PHONE, swap ALARM for INTERCOM, and pick KING instead of KEYS. Because KING and KEYS both sit in purple on that board, your second guess creates the exact same three-green, one-purple line in NYT Connections results. Emoji squares preserve color counts and hide specific tiles.</p>
+    <p>That explains why two identical mixed rows can appear back to back in a friend&apos;s shared grid. They swapped one purple tile for another purple tile—a valid new guess rather than a duplicate submission.</p>
 
-    <h2 id="mixed">Read a mixed row by counting the largest group</h2>
-    <figure className={page.diagram}><figcaption>Four ways a wrong guess can look</figcaption>
+    <h2 id="mixed">Read mixed rows by counting the largest group</h2>
+    <figure className={page.diagram}><figcaption>Four mixed row patterns in NYT Connections results</figcaption>
       <ul className={styles.diagramList}>{[["YYBY","Three plus one · one away"],["GBGB","Two pairs"],["PBPY","One pair and two singles"],["PGYB","Four different groups"]].map(([row,label])=>
         <li key={row}><Strip row={row}/><strong>{label}</strong></li>)}</ul>
     </figure>
-    <h3>Two pairs can feel very convincing</h3>
-    <p>Take a guess with two greens and two blues. Each pair could have an excellent connection internally. The two green words might both ring, while the two blue words could name objects often made of leather. A story about a telephone in a leather case could make the four sound related. The result records two pairs because group membership is what the game checks when you submit.</p>
-    <p>For a guess with two purples, one blue and one yellow, begin with the same question. How many of these words share one actual group? The largest set is the purple pair. You would need to replace two words to complete purple. A two-pair row also needs at least two replacements to complete either of its pairs, even though its picture looks more symmetrical.</p>
+    <h3>Two pairs can look convincing</h3>
+    <p>Consider a row with two greens and two blues. Internally, each pair might share a crisp link, and a story connecting them can sound persuasive until you submit. NYT Connections results record two pairs because the game strictly checks membership against the four published categories.</p>
+    <p>For a row with two purples, one blue and one yellow, ask how many words share one actual group. The largest cluster is the purple pair, meaning at least two words must be replaced—just like a two-pair row, even though two pairs look more symmetrical.</p>
     <h4>Where one away ends</h4>
-    <p>One square of every color represents four different destinations. You can keep any one word as the start of a group, but you would have to change the other three to finish it. The game still charges just one mistake for submitting the row. The number of tiles you would replace and the number of guesses spent answer different questions about the same turn.</p>
-    <p>If you want to feel the difference on a board, the <Link href="/guides/connections-one-away">one-away practice guide</Link> lets you swap a tile and inspect the result. Try saying which group you intend to finish before making the swap. That gives you something specific to check when the feedback appears and makes it easier to explain your next choice to a partner.</p>
+    <p>One square of every color spans all four groups. Keeping any one tile still requires swapping the other three, yet the game charges just one mistake. To practice recovering from near misses on live boards, try our <Link href="/guides/connections-one-away">one-away practice guide</Link>.</p>
 
-    <h2 id="finish">Recognize a perfect solve, a loss and a partial grid</h2>
-    <p>In a complete winning result, look for one solid row of each color. Exactly four rows with all four groups solved means a perfect game. A mixed row can appear before the first solid row or between two later solves. With three mistakes before the last solve, a winning grid can extend to seven rows. Read the colors before trying to judge the outcome by its height.</p>
-    <LessonTable caption="What the ending supports" headers={["Rows you received","What you can report","What to check"]} rows={[
+    <h2 id="finish">Recognize wins, losses, and partial Connections results</h2>
+    <p>In winning NYT Connections results, look for one solid row of each color. Exactly four solid rows mean a perfect game. With up to three mistakes mixed in, a winning grid can reach seven rows tall—so always inspect solid rows rather than guessing the outcome from height alone.</p>
+    <LessonTable caption="How Connections results explained rules classify every grid" headers={["Rows you received","What you can report","What to check"]} rows={[
       ["Four different solid rows","All four groups solved without a miss in the pasted grid.","Count each group once."],
       ["Four mixed rows and no solid rows","The fourth mistake ended this game.","No groups were solved before the limit."],
       ["Two solid rows and one mixed row","Two groups solved and one miss shown.","More rows are needed for the final result."],
     ]}/>
-    <h3>Three solid rows leave a very particular board</h3>
-    <p>Once three groups have been removed, only four words remain and they belong to the same color. A subsequent mixed guess would require a word from a group that has already left the board. If someone pastes a solid green line and later a row containing green, check whether two separate results were joined when copying a conversation. The reader flags this point rather than counting an impossible turn.</p>
-    <h4>Check what got copied before calling a loss</h4>
-    <p>Two mixed rows at the end of a screenshot can look dramatic. If those are the only rows visible, you know there have been two misses in the excerpt. There is still room for the player to recover. Pick the four-miss example above and remove the last line. Reading it again changes the outcome to partial because the fourth unsuccessful submission is no longer present.</p>
-    <h3>Can two six-row results end differently?</h3>
-    <p>Draw six short dashes on paper. Mark four of them as solves and place a miss on each of the other two. End on a solve and you have the outline of a win. On a second line of six dashes, mark just two solves and four misses, with the last miss at the end. That player ran out of guesses. Both messages take up the same space on a phone.</p>
-    <figure className={page.diagram}><figcaption>Two paths through six submissions</figcaption>
+    <h3>Three solid rows leave a single group behind</h3>
+    <p>Once three groups leave the board, only four matching words remain. A mixed guess after three solid rows is impossible in genuine NYT Connections results. If a solid green row appears before another mixed row containing green, two separate grids were likely pasted together—our reader flags that automatically.</p>
+    <h4>Check for clipped text before calling a loss</h4>
+    <p>Two mixed rows at the bottom of a shared grid can look ominous, yet the player still had guesses left. Always check whether all four mistakes appear before assuming someone lost. Removing the final line from a four-miss example immediately turns those rows into a partial excerpt.</p>
+    <h3>Can two six-row grids end differently?</h3>
+    <p>Yes. Four solves plus two misses make six rows ending in a win, while two solves plus four misses also make six rows ending in a loss. Both grids take up the exact same height in a group chat.</p>
+    <figure className={page.diagram}><figcaption>Two six-row paths with opposite outcomes</figcaption>
       <div className={styles.paths}>{([
         ["Win", ["Miss","Solve","Solve","Miss","Solve","Solve"]],
         ["Loss", ["Miss","Solve","Miss","Solve","Miss","Miss"]],
       ] as const).map(([label,turns]) => <div key={label}><b>{label}</b><ol>{turns.map((item,i)=>
         <li data-miss={item === "Miss"} key={i}>{item}</li>)}</ol></div>)}</div>
     </figure>
-    <p>Try the same thought experiment with only four dashes. A complete four-row win needs all four to be solid. A complete four-row loss needs all four to be mixed. If you see two of each, there is no way to infer the ending from those four rows alone. Asking for the rest of the message is enough to resolve the uncertainty.</p>
+    <p>The same logic holds for four-row grids: four solid rows mean a flawless win, four mixed rows mean a quick loss, and two of each mean part of the message was clipped when copying.</p>
 
-    <h2 id="compare">Compare two players who used the same number of guesses</h2>
+    <h2 id="compare">Compare two players&apos; Connections results with the same guess count</h2>
     <div className={page.spread}><LessonFigure file="/images/result-grid-tallies.webp"
       alt="Two manual tally counters in different colors, ready to compare two players’ guess totals."
-      caption="A guess count measures how many submissions you used. The rows show where your paths differed."/>
+      caption="A guess count measures total submissions while the rows reveal the exact path each solver took."/>
       <div><h3>Ask which group each player found first</h3>
-        <p>Imagine two friends who each send four solid lines. One went yellow, green, blue, purple. The other went purple, blue, green, yellow. Both have perfect results. The second friend happened to recognize the group marked trickiest at the start, perhaps because its wordplay was familiar to them. The first friend used the easiest group as a way into the other twelve words.</p>
-        <p>Now give both friends a five-row win. One gets a yellow one-away before solving anything. The other solves two groups cleanly and then guesses a pair from each of the remaining groups. Both spent one mistake. The first player might want to talk about the odd word in a strong trio. The second might want to explain why the final eight seemed to split in two different ways.</p>
+        <p>Imagine two friends sharing perfect four-row NYT Connections results. One went yellow, green, blue, purple; the other achieved a reverse rainbow from purple down to yellow. Both finished cleanly with zero mistakes, yet their solve orders reveal completely different entry points into the puzzle.</p>
+        <p>Now compare two five-row winning grids. One player hit a yellow one-away on turn one; the other solved two groups cleanly before splitting the final eight into two pairs. Both used one mistake, but each grid sparks a different post-game conversation.</p>
       </div></div>
-    <h4>Why a personal ranking needs more information</h4>
-    <p>The squares alone contain no timer, player identity or statistics for everyone else who played that day. A friend who took ten quiet minutes can send the very same grid as one who spotted the groups over breakfast in a hurry. To compare with other solvers on the publisher’s game, see the information about Connections Bot and ratings in <a href="https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28525912587924-Connections">the New York Times Help Center</a>.</p>
+    <h4>Why shared squares alone do not show speed or Bot ratings</h4>
+    <p>Shared NYT Connections results carry no timer, username, or global solve-rate stats. A quick breakfast solve and a ten-minute careful solve can produce identical squares. For details on publisher ratings and Connections Bot, check <a href="https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28525912587924-Connections">the New York Times Help Center</a>.</p>
 
-    <h2 id="copy">How to copy a result without sharing the answers</h2>
-    <h3>Keep each submitted guess on its own line</h3>
-    <p>Use the game’s share option when the result is available and copy the colored squares. The Connections heading and puzzle number can stay above them. A message often contains someone else’s result just beneath yours, so check where your own last row ends. In the reader, each line can also be typed using the initials Y, G, B and P. This is handy when a keyboard makes individual emoji awkward to enter.</p>
-    <p>For a quick check, enter YYYB on one line and GGGG on the next. The first submission came close to yellow. The next solved green. Change the blue letter at the end of the first line to a fourth Y and read it again. Now the same two submissions record two solved groups and zero mistakes. That one-letter edit is a small demonstration of exactly what the squares encode.</p>
-    <h3>Share the solve order before discussing clues</h3>
-    <p>If a friend still plans to play, send just the grid and let them decide whether to ask for a hint. Even a broad clue can reveal more than the squares. After they finish, compare the word each of you considered moving when a guess came back one away. That conversation can be far more revealing than comparing who finished with one extra row.</p>
-    <p>To keep a longer record, enter the outcome in the <Link href="/connections-streak">streak tracker</Link>. To read another result, <a href="#reader">return to the grid reader</a> and paste the new set of rows. Each grid describes one attempt at one board, so reading them separately keeps the sequence of removed groups and remaining guesses intact.</p>
+    <h2 id="copy">How to copy and share Connections results without spoilers</h2>
+    <h3>Keep each guess on its own line</h3>
+    <p>Tap Share Results after finishing the puzzle to copy your NYT Connections results cleanly. The header and puzzle number can stay above the squares, and our analyzer ignores extra text automatically. You can also type grids using Y, G, B and P when emoji keyboards are inconvenient.</p>
+    <p>Try entering YYYB on line one and GGGG on line two above: the reader flags one yellow near miss followed by a clean green solve. Change that B to Y and watch the summary switch to two clean solves and zero mistakes.</p>
+    <h3>Share your grid before talking about clues</h3>
+    <p>If a friend has not played yet, send only your NYT Connections results and wait before mentioning words or categories. Afterward, compare which word each of you swapped on a one-away row—it tells a far richer story than row count alone.</p>
+    <p>To log your daily wins long-term, record your outcome in our <Link href="/connections-streak">streak tracker</Link>, or <a href="#reader">return to the Connections results reader</a> above to inspect another emoji grid.</p>
+
+    <h2 id="faq">NYT Connections Results FAQ</h2>
+    {RESULTS_FAQ.map(({ question, answer }) => (
+      <div key={question}>
+        <h3>{question}</h3>
+        <p>{answer}</p>
+      </div>
+    ))}
   </article>;
 }

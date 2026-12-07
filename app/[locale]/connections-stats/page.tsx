@@ -190,24 +190,44 @@ function buildShortestGroupNames(puzzles: ConnectionsPuzzle[], topN: number) {
 
 const FAQ_ITEMS = [
   {
-    question: "How are difficulty scores calculated?",
+    question: "How are difficulty scores calculated in these daily NYT Connections stats?",
     answer:
-      "Our difficulty scoring system analyzes each puzzle's group labels for structural patterns. Groups with fill-in-the-blank phrases, wordplay indicators, or structural sets score higher than simple category matches. The purple group's pattern type adds extra weight. The final score is a composite that reflects how much the board relies on non-obvious thinking.",
+      "Our daily NYT Connections stats score every puzzle by analyzing its four category labels for structural complexity. Fill-in-the-blank phrases, wordplay rules, and named sets score higher than direct category matches, with extra weight placed on the purple tier.",
   },
   {
-    question: "Why do some months have higher average difficulty?",
+    question: "Why do some months show harder NYT Connections stats than others?",
     answer:
-      "NYT editors occasionally cluster harder puzzle types within specific periods. Months with more fill-in-the-blank and wordplay-heavy boards will naturally have higher average difficulty scores. There is also a general trend toward slightly more complex boards as the puzzle has matured.",
+      "NYT editors periodically cluster more abstract wordplay and fill-in-the-blank boards inside specific weeks. Reviewing monthly Connections stats highlights those spikes and shows how overall puzzle complexity has evolved since June 2023.",
   },
   {
-    question: "What does 'most reused word' mean?",
+    question: "What does word reuse rate mean in Connections stats?",
     answer:
-      "Some words appear in multiple puzzles across the archive. These tend to be versatile words with many meanings — which is exactly what makes them useful for Connections. Knowing the most reused words helps you anticipate potential red herrings.",
+      "Word reuse rate tracks what share of all 16-tile slots are filled by versatile words that have appeared on multiple boards. In our daily NYT Connections stats, frequently reused words are prime red herring candidates because they carry several meanings.",
   },
   {
-    question: "How often are these stats updated?",
+    question: "How often do these daily NYT Connections stats update?",
     answer:
-      "Statistics are calculated from the full puzzle archive and update whenever new puzzles are added. The archive currently includes every NYT Connections puzzle since launch.",
+      "These daily NYT Connections stats are computed directly from the full puzzle archive and refresh automatically as new daily boards are published, covering every classic edition since launch.",
+  },
+  {
+    question: "What is the most common group type in NYT Connections stats?",
+    answer:
+      "Direct Category Match groups make up the largest share of all categories in NYT Connections stats—typically anchoring yellow and green—while fill-in-the-blank phrases and wordplay dominate blue and purple.",
+  },
+  {
+    question: "Are Sports Edition or custom boards included in these Connections stats?",
+    answer:
+      "No. To keep historical comparisons consistent, these Connections stats measure only the classic daily NYT Connections archive. Sports Edition puzzles and user-made boards are tracked separately.",
+  },
+  {
+    question: "How can I use NYT Connections stats to win more daily games?",
+    answer:
+      "Combine the hardest puzzle list, pattern distribution, and top reused words in our daily NYT Connections stats to anticipate when a board is likely hiding a structural purple group or a five-word overlap trap.",
+  },
+  {
+    question: "Where can I inspect individual word counts beyond the top 20?",
+    answer:
+      "Open our Most Common Connections Words page to filter every repeated tile in the Connections stats database by calendar year, difficulty color, or partial spelling.",
   },
 ];
 
@@ -224,16 +244,17 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Stats",
-    title: "Connections Puzzle Statistics & Trends",
+    title: "Daily NYT Connections Stats – Difficulty Trends & Word Data",
     description:
-      "Explore data-driven statistics from every NYT Connections puzzle. Difficulty trends, hardest boards, most common patterns, word frequency, and fun facts from the full archive.",
+      "Explore daily NYT Connections stats across every puzzle since launch. Track Connections stats, difficulty trends, pattern shares, hardest boards, and word reuse data.",
     keywords: [
+      "daily NYT Connections stats",
+      "NYT Connections stats",
+      "connections stats",
       "connections statistics",
       "connections puzzle stats",
       "nyt connections difficulty trends",
-      "hardest connections puzzles",
       "connections word frequency",
-      "connections data analysis",
     ],
     locale: locale as Locale,
     path: `/connections-stats`,
@@ -285,15 +306,16 @@ export default async function ConnectionsStatsPage({
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
           <BarChart3 className="h-4 w-4" />
-          <span>Statistics & Trends</span>
+          <span>Daily NYT Connections Stats</span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections Puzzle Statistics & Trends
+          Daily NYT Connections Stats &amp; Puzzle Trends
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Data from every NYT Connections puzzle since launch. Difficulty
-          trends, pattern frequency, word reuse, and the hardest boards of all
-          time — all in one place.
+          Live Connections stats computed from every NYT Connections puzzle
+          since launch. Explore daily NYT Connections stats covering monthly
+          difficulty trends, pattern shares, word reuse, and the hardest boards
+          of all time.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
@@ -343,12 +365,13 @@ export default async function ConnectionsStatsPage({
         <div className="flex items-center gap-2 mb-4">
           <TrendingUp className="h-5 w-5 text-blue-500" />
           <h2 className="font-heading text-xl font-bold text-foreground">
-            Difficulty Trends Over Time
+            Monthly NYT Connections Stats &amp; Difficulty Trends
           </h2>
         </div>
         <p className="mb-5 text-sm text-muted-foreground">
-          Average difficulty score by month. Higher scores indicate months with
-          more wordplay, fill-in-the-blank, and structural pattern boards.
+          Average difficulty score by month across our daily NYT Connections
+          stats. Higher bars mark months with more wordplay, fill-in-the-blank
+          phrases, and structural purple groups.
         </p>
 
         {/* Bar chart */}
@@ -459,12 +482,12 @@ export default async function ConnectionsStatsPage({
             <div className="flex items-center gap-2 mb-4">
               <Target className="h-5 w-5 text-purple-500" />
               <h2 className="font-heading text-xl font-bold text-foreground">
-                Group Pattern Distribution
+                Group Pattern Breakdown in Connections Stats
               </h2>
             </div>
             <p className="mb-5 text-sm text-muted-foreground">
-              How all {overall.totalGroups.toLocaleString()} groups break down
-              by pattern type across the full archive.
+              How all {overall.totalGroups.toLocaleString()} archived groups
+              divide by pattern type in our NYT Connections stats database.
             </p>
             <div className="space-y-4">
               {patternDist.map((item) => (
@@ -647,30 +670,31 @@ export default async function ConnectionsStatsPage({
       {/* Understanding the Data */}
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Understanding Connections Puzzle Data
+          Understanding Daily NYT Connections Stats &amp; Archive Data
         </h2>
         <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>
-            NYT Connections has been running daily since June 2023, producing
-            a rich dataset of puzzles that reveals clear patterns in how the
-            game is designed. By analyzing every board in the archive, we can
-            see which category types appear most often, how difficulty has
-            evolved over time, and which words editors return to repeatedly.
+            NYT Connections has published a fresh board every day since June
+            2023, creating a structured archive that reveals clear patterns in
+            how puzzles are constructed. Tracking daily NYT Connections stats
+            across every published edition shows which category structures appear
+            most often, how monthly difficulty shifts over time, and which
+            versatile tiles editors reuse repeatedly.
           </p>
           <p>
-            The statistics on this page are not opinions — they are calculated
-            directly from puzzle data. Difficulty scores are based on the
-            structural properties of each group label: boards with
-            fill-in-the-blank phrases and wordplay patterns score higher than
-            boards with straightforward category matches, because those
-            structural patterns are what cause the most failed solves.
+            Every metric in these NYT Connections stats is computed directly
+            from historical puzzle data rather than subjective guesses.
+            Difficulty scores evaluate the structural traits of all four group
+            labels: grids featuring fill-in-the-blank phrases, homophones, and
+            hidden-word wordplay score higher than direct topic matches because
+            non-literal structures drive the highest mistake rates.
           </p>
           <p>
-            Understanding these trends helps you anticipate what kind of board
-            you are likely to face on any given day. If recent months have
-            trended harder, you know to expect more abstract groups. If
-            category-match boards are dominant, you can focus on topic
-            recognition. The data informs your preparation.
+            Following Connections stats also gives practical context before you
+            solve today&apos;s grid. When recent months show elevated
+            Connections stats scores, you know to slow down, check for five-word
+            decoys, and test purple phrase logic earlier instead of forcing
+            borderline semantic guesses.
           </p>
         </div>
       </section>
@@ -678,45 +702,46 @@ export default async function ConnectionsStatsPage({
       {/* What the Trends Tell Us */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          What the Difficulty Trends Tell Us
+          What Monthly NYT Connections Stats Tell Us
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Monthly difficulty averages reveal the editorial direction of
-          Connections over time.
+          Long-term Connections stats reveal how the puzzle&apos;s editorial
+          balance has matured across thousands of categories.
         </p>
         <div className="mt-6 space-y-4">
           <div className="rounded-xl border-l-4 border-l-blue-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Early Months Were More Accessible
+              Early Months Recorded Lower Connections Stats Scores
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              The first months of Connections leaned toward straightforward
-              category matches, giving new players a chance to learn the format
-              before complexity ramped up. Boards during this period were
-              dominated by direct topic labels with minimal wordplay.
+              The opening months of the archive leaned heavily toward
+              straightforward category matches, giving new players room to learn
+              the four-color format. Daily NYT Connections stats from mid-2023
+              show a higher share of direct topic sets and fewer overlapping
+              wordplay traps.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-amber-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Complexity Gradually Increased
+              Structural Complexity Gradually Climbed
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              As the player base grew, editors introduced more
-              fill-in-the-blank patterns, cultural references, and purple
-              groups that depend on structural logic rather than topic
-              knowledge. This is a natural evolution — the puzzle has to stay
-              challenging for experienced solvers.
+              As the audience grew, editors introduced tighter red herrings,
+              multi-sense words, and more abstract purple sets. Reading daily
+              NYT Connections stats month by month captures this shift toward
+              compound phrases, hidden words, and pop culture crossovers.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-purple-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Purple Groups Drive the Hardest Months
+              Purple Wordplay Drives Peak NYT Connections Stats
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Months with the highest difficulty scores almost always
-              correspond to periods where purple groups featured heavy
-              wordplay, hidden words, or fill-in-the-blank phrases. The purple
-              group is the single biggest determinant of puzzle difficulty.
+              Months at the top of our Connections stats chart almost always
+              coincide with clusters of wordplay and fill-in-the-blank purple
+              categories. Because yellow and green rarely derail experienced
+              solvers, the purple group remains the primary lever behind
+              overall puzzle difficulty.
             </p>
           </div>
         </div>
@@ -725,53 +750,58 @@ export default async function ConnectionsStatsPage({
       {/* How to Use Stats */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How to Use These Statistics to Improve
+          How to Use Daily NYT Connections Stats to Improve Your Solve Rate
         </h2>
+        <p className="mt-2 text-muted-foreground">
+          Turn raw NYT Connections stats into concrete solving habits with these
+          four data-backed takeaways.
+        </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
             <Lightbulb className="h-5 w-5 text-blue-500 mb-2" />
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Study the Hardest Boards
+              Study the Top 10 Hardest Boards
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Click any puzzle in the Top 10 to review its hints and answers.
-              Understanding what made these specific boards hard gives you a
-              framework for recognizing difficulty early in future solves.
+              Open any high-scoring edition from these daily NYT Connections
+              stats to inspect its progressive clues and final categories.
+              Seeing what pushed a board to the top trains you to spot tough
+              overlaps before losing mistakes.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
             <BookOpen className="h-5 w-5 text-blue-500 mb-2" />
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Learn the Most Reused Words
+              Track Word Reuse in Connections Stats
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Words that appear repeatedly across puzzles have multiple viable
-              meanings. When you see these words on a board, immediately
-              consider all possible categories they could belong to.
+              The word reuse rate in our Connections stats proves that versatile
+              tiles return again and again under fresh definitions. Whenever a
+              top-20 repeat appears on your grid, immediately brainstorm at
+              least two alternate meanings.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
             <Target className="h-5 w-5 text-blue-500 mb-2" />
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Know the Pattern Balance
+              Use Pattern Ratios to Pivot Faster
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              The pattern distribution shows that most groups are category
-              matches, but the hardest groups are not. When you have solved the
-              obvious categories and are stuck, the remaining group is likely
-              structural — shift your thinking accordingly.
+              NYT Connections stats show that literal category matches represent
+              the bulk of all groups, while structural rules concentrate in the
+              hardest tier. Once two obvious categories are gone, pivot to
+              phrasing and wordplay right away.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
             <Trophy className="h-5 w-5 text-blue-500 mb-2" />
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Track Month-over-Month Trends
+              Watch Month-over-Month Shifts
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              If the recent trend is upward, expect harder boards in the
-              coming weeks. Adjust your approach — take more time before
-              submitting, use hints strategically, and focus on the purple
-              group.
+              Checking daily NYT Connections stats alongside our Pattern Library
+              and Difficulty Guide helps calibrate your pace—knowing when to
+              shuffle early, test blanks, and guard your final two guesses.
             </p>
           </div>
         </div>
@@ -780,8 +810,12 @@ export default async function ConnectionsStatsPage({
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Statistics FAQ
+          Daily NYT Connections Stats FAQ
         </h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Common questions about how our Connections stats, difficulty scores,
+          and word reuse rates are calculated.
+        </p>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (
             <div

@@ -1,20 +1,22 @@
 import { LessonPage } from "@/components/connections/lessons/LessonPage";
 import ResultAnalyzer from "@/components/connections/results/ResultAnalyzer";
-import ResultsGuide from "@/components/connections/results/ResultsGuide";
+import ResultsGuide, { RESULTS_FAQ } from "@/components/connections/results/ResultsGuide";
+import { JsonLd, faqPageSchema } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 
 const path = "/connections-results";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return constructMetadata({ locale:(await params).locale, page:"Result grid", path, canonicalUrl:path,
-    title:"Connections Results Explained – Read Your Emoji Grid",
-    description:"Paste your Connections results to see the groups you solved, your mistakes and one-away guesses. Read each emoji row without revealing the puzzle answers.",
-    images:["/images/result-grid-loupe.webp"], keywords:["Connections results explained","Connections emoji grid meaning","Connections results analyzer"] });
+    title:"Connections Results Explained – NYT Connections Results Analyzer",
+    description:"Paste your NYT Connections results to see solved groups, mistakes, and one-away guesses. Read Connections results emoji grids clearly without puzzle spoilers.",
+    images:["/images/result-grid-loupe.webp"], keywords:["Connections results", "NYT Connections results", "Connections results explained", "Connections emoji grid meaning"] });
 }
 
 export default function ResultsPage() {
   return <LessonPage path={path} parent={{ label:"Streak tracker", path:"/connections-streak" }} tone="archive"
-    title="Connections Results Explained" intro="Paste your colored squares to see solved groups, mistakes and one-away guesses."
+    title="NYT Connections Results Explained" intro="Paste your NYT Connections results emoji grid to inspect solved groups, mistakes, and one-away guesses without spoilers."
     guidePreview={{ file:"/images/result-grid-loupe.webp", label:"Read a one-away row", anchor:"near-miss" }}>
+    <JsonLd data={faqPageSchema(RESULTS_FAQ)} />
     <ResultAnalyzer/><ResultsGuide/>
   </LessonPage>;
 }

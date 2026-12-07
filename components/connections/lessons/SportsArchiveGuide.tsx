@@ -9,34 +9,63 @@ const contents: [string, string][] = [
   ["ties", "How four sports settle a tie"],
   ["names", "Read a team name twice"],
   ["practice", "Build a three-board practice session"],
+  ["faq", "Connections Sports Edition Archive FAQ"],
+];
+
+export const SPORTS_ARCHIVE_FAQ = [
+  {
+    question: "How do I replay a past board in the Connections Sports Edition archive?",
+    answer:
+      "Pick any shaded date in the Connections Sports Edition archive calendar above or type a Connections Sports Edition puzzle number into the lookup box. Each dated link opens that exact 16-word board spoiler-free so you can solve it before seeing categories.",
+  },
+  {
+    question: "Why do Connections Sports Edition numbers differ from classic NYT Connections?",
+    answer:
+      "Connections Sports Edition launched later than the classic daily puzzle and maintains its own numbering sequence. Always enter the puzzle number printed on a Connections Sports Edition result grid—or pick the calendar date directly inside our Connections Sports Edition archive.",
+  },
+  {
+    question: "What does a crossed-out date mean in the Connections Sports Edition archive?",
+    answer:
+      "A shaded date in the Connections Sports Edition archive is playable right now, a plain date is upcoming, and a crossed-out date means no verified text board is stored for that day while keeping calendar weekday columns aligned.",
+  },
+  {
+    question: "Can I share a specific Connections Sports Edition archive board with a friend?",
+    answer:
+      "Yes. Open any past date from the Connections Sports Edition archive and copy the URL containing its ?date= parameter. Both players will load the exact same Connections Sports Edition grid regardless of time zone.",
+  },
+  {
+    question: "Are Connections Sports Edition archive puzzles free to play?",
+    answer:
+      "Yes. Every shaded board in our Connections Sports Edition archive is free to replay in your browser with progressive hints available if you get stuck on cross-sport trivia or purple wordplay.",
+  },
 ];
 
 export default function SportsArchiveGuide() {
-  return <article className={styles.article} aria-label="Sports archive field guide">
-    <h2>A field guide to past Sports Connections puzzles</h2>
-    <p>Someone sends you a grid of colored squares after a game, and by the time you see it, the daily board has changed. Find that edition in the calendar above and you can play it before asking what their last row meant. If you came to practice, the dates below offer a different way in. Each one illustrates a particular decision you can try on the board yourself.</p>
+  return <article className={styles.article} aria-label="Connections Sports Edition archive field guide">
+    <h2>A field guide to the Connections Sports Edition archive</h2>
+    <p>Someone sends you a grid of colored squares after finishing Connections Sports Edition, and by the time you check your phone, the daily board has already rolled over. Find that exact edition inside the Connections Sports Edition archive calendar above and replay it spoiler-free before asking what their last row meant. If you came here to sharpen your cross-sport instincts, the worked Connections Sports Edition boards below each highlight a classic decision you can try yourself.</p>
     <LessonContents links={contents} illustration={<LessonFigure file="/images/sports-archive-helmet.webp"
       alt="Ice cream in a miniature batting helmet beside a serving of ballpark fries."
-      caption="On the February 19 board, the helmet belongs at the concession stand."/>}/>
-    <h2 id="choosing">Choose a board without spoilers</h2>
+      caption="On the February 19 Connections Sports Edition board, the helmet belongs at the concession stand."/>}/>
+    <h2 id="choosing">Choose a Connections Sports Edition archive board without spoilers</h2>
     <h3>Start with the date on the result</h3>
-    <p>If a friend says they played on Tuesday, ask which date appeared above the puzzle. A message sent just after midnight can refer to yesterday’s solve. Open that month here and choose the shaded day. The calendar gives you the edition date without listing its categories. You can send the dated game link to a friend and both start with the same sixteen words.</p>
-    <p>If the result has a number, use the number printed on the Sports Edition result. The classic Connections game has its own sequence. Entering a number from the classic game can open a perfectly playable sports puzzle from a completely different day. A useful cross-check is the edition date printed above the board after you open it.</p>
+    <p>If a friend says they played Connections Sports Edition on Tuesday, ask which date appeared above their board. A message sent just after midnight often refers to yesterday&apos;s edition. Open that month in the Connections Sports Edition archive and choose the shaded day. The calendar lists every playable Connections Sports Edition date without revealing a single category, so you can share the dated link and start with the exact same sixteen words.</p>
+    <p>If the shared grid shows a number, use the number printed on the Connections Sports Edition result. Classic NYT Connections follows its own separate numbering sequence. Entering a classic puzzle number into the Connections Sports Edition archive can open a valid sports board from an entirely different month, so always double-check the edition date displayed above the grid.</p>
     <h4>What an unavailable day tells you</h4>
-    <p>A crossed-out date means this archive has no complete, verified text board for that day. An upcoming date is plain. A missed day stays visible so that the rows still line up with the weekdays. For early preview boards, the date is the most reliable way to share a game. For a challenge across different time zones, sending the dated link also saves both players from guessing what “today” means.</p>
-    <h3>Pick the kind of challenge you want</h3>
-    <LessonTable caption="Three starting points from the archive" headers={["If you enjoy…","Open this board","Try this before submitting"]} rows={[
+    <p>A crossed-out date in the Connections Sports Edition archive means no complete, verified text board exists for that day. An upcoming date appears plain. Missing dates stay visible so weekday columns never shift. For early preview editions of Connections Sports Edition, sharing the exact calendar date is the cleanest way to match boards across time zones.</p>
+    <h3>Pick the kind of Connections Sports Edition challenge you want</h3>
+    <LessonTable caption="Three starting points in the Connections Sports Edition archive" headers={["If you enjoy…","Open this board","Try this before submitting"]} rows={[
       ["Everyday language", <a href={replay("2025-02-19")}>February 19, 2025</a>, "Give CHIP two meanings."],
       ["Scorekeeping", <a href={replay("2025-03-11")}>March 11, 2025</a>, "Say the numbers aloud as an umpire might."],
       ["Rules across sports", <a href={replay("2026-03-23")}>March 23, 2026</a>, "Picture the moment at the end of regulation."],
     ]}/>
-    <p>To play any example blind, open its date before reading the section below. Once a quartet is solved, compare your own description with the printed category. A close match tells you what you understood. A looser description can be more interesting, because it shows exactly where another tile might have slipped into your group.</p>
+    <p>To test any Connections Sports Edition archive example blind, open its date before reading the walkthrough below. Once a quartet clicks, compare your own mental heading with the official category. A tight match confirms your read, while a looser label shows exactly where a decoy tile could have slipped in.</p>
 
     <h2 id="ballpark">What is CHIP doing at the ballpark?</h2>
-    <p>On <a href={replay("2025-02-19")}>February 19, 2025</a>, CHIP looks quite comfortable beside FRIES and NACHOS. If your first picture is a concession stand, you already have a reason to keep those words near each other. You also have a problem. The board has more food associations than you can comfortably defend as a single group of four.</p>
+    <p>On <a href={replay("2025-02-19")}>February 19, 2025</a>, CHIP looks right at home beside FRIES and NACHOS. If your first mental image is a stadium concession stand, keeping those words together feels natural—except this board holds more food associations than one four-word group can fit.</p>
     <h3>Make the golfer finish the sentence</h3>
-    <p>Try saying “the golfer played a…” before each candidate. CHIP works, and so do DRIVE, PUNCH and PUTT. A punch shot may be the least familiar of the four. Picture a golfer trying to keep a shot low under a branch. That image gives PUNCH a specific job. Now go back to the food group and see whether it still needs CHIP.</p>
-    <p>FRIES, ICE CREAM, NACHOS and TENDERS fit the published category of food served in a baseball helmet. The unusual detail is the container. If you have never eaten out of a miniature batting helmet, you can still solve the board. Four recognizable concession foods remain together after CHIP has an especially good home among the golf shots.</p>
+    <p>Try saying “the golfer played a…” before each candidate on this board. CHIP works, and so do DRIVE, PUNCH and PUTT. A punch shot may be the least familiar of the four: picture a golfer keeping a low shot under a tree branch. That single image locks PUNCH into golf and lets you check whether the ballpark food row still needs CHIP.</p>
+    <p>FRIES, ICE CREAM, NACHOS and TENDERS form the published category of food served in a miniature baseball helmet. Even if you have never eaten out of a souvenir helmet, removing CHIP to golf leaves four unmistakable ballpark snacks standing together.</p>
     <figure className={styles.diagram}><figcaption>Two readings of one tile</figcaption>
       <div className={styles.mapRoot}>CHIP</div><ul className={styles.branches}>
         <li><strong>At the concession stand</strong><span>A snack. FRIES and NACHOS make this tempting.</span></li>
@@ -44,28 +73,28 @@ export default function SportsArchiveGuide() {
       </ul>
     </figure>
     <h4>Try the same test with DRIVE</h4>
-    <p>DRIVE can describe a trip down a football field or an attack toward a basketball hoop. Pick either reading and look for three companions on this particular board. Then repeat the exercise with the golf reading. Counting plausible companions is more revealing than counting definitions. You are looking for the interpretation that lets the other twelve words work too.</p>
-    <p>There is a second trap for a sports fan here. LIONS, TIGERS and BEARS practically announce themselves as team nicknames. Read them aloud in that order and pause. OH MY suddenly sounds like the end of a familiar line. That fourth tile is evidence you could easily overlook while trying to remember another animal mascot.</p>
+    <p>DRIVE can name a football possession or a basketball cut to the basket. Test either reading against the rest of the grid, then compare it with golf shots. Counting valid companions matters far more than counting dictionary meanings—you need the interpretation that leaves the other twelve tiles solvable.</p>
+    <p>This Connections Sports Edition puzzle hides a second sports-fan trap. LIONS, TIGERS and BEARS scream pro-team mascots until you read them aloud in order and notice OH MY sitting patiently on the board—completing a famous quote rather than an animal franchise list.</p>
 
-    <h2 id="scoring">Two scoreboards, two kinds of language</h2>
-    <p>The <a href={replay("2025-03-11")}>March 11, 2025 puzzle</a> rewards anyone willing to say a score out loud. LOVE, 15 and 40 belong in the voice of someone calling a tennis game. DEUCE can be called from the same chair. You need no arithmetic pattern that turns the first number into the next one. You need four expressions that make sense in that setting.</p>
+    <h2 id="scoring">Two scoreboards in the Connections Sports Edition archive</h2>
+    <p>The <a href={replay("2025-03-11")}>March 11, 2025 board</a> rewards anyone who reads scores aloud. LOVE, 15 and 40 echo a tennis chair umpire, and DEUCE belongs in the exact same voice. Rather than hunting an arithmetic sequence, listen for four calls heard in one sport.</p>
     <h3>Listen for a state or an event</h3>
-    <p>The basketball group nearby asks a different question. Imagine a commentator describing a successful shot. BASKET, BUCKET, FIELD GOAL and MAKE can each name what just happened. Saying “that was a nice deuce” does very little to connect the two rows. The distinction between a score being announced and a shot going in helps keep the quartets apart.</p>
+    <p>The nearby basketball row asks a slightly different question. Picture an announcer calling a made shot: BASKET, BUCKET, FIELD GOAL and MAKE all name the same scoring event. Distinguishing a live score state (tennis) from a completed shot (basketball) keeps both rows clean.</p>
     <LessonTable caption="Three tests for a scoring word" headers={["Prompt","A tile that passes","What it explains"]} rows={[
       ["What might the tennis umpire call?", "DEUCE", "A state of the game can have a spoken name."],
       ["What did the basketball player get?", "A BUCKET", "A successful shot can have an informal name."],
       ["Whose story does this number belong to?", "24", "A number can identify a player as well as a score."],
     ]}/>
     <h4>Give the extra number a chance</h4>
-    <p>There is a particularly good decoy in 24. Seeing 15 and 40 makes another numeral feel like an easy addition. On this board, 24 belongs with GIANTS, SAY HEY KID and THE CATCH through Willie Mays. If you recognize two of those references, set 24 beside them temporarily. Then check whether the tennis group is easier to name with DEUCE back in it.</p>
-    <p>For a second pass, cover the published group names and describe each quartet to someone who has never watched those sports. What could they hear from the umpire? What could they hear from a fan after a shot? If your examples come easily, you have a clue you could give another player without handing over all four words.</p>
+    <p>Number 24 is a classic Connections Sports Edition decoy. Sitting beside 15 and 40, another numeral looks tempting for tennis—yet 24 belongs with GIANTS, SAY HEY KID and THE CATCH for baseball legend Willie Mays. Parking 24 beside Willie Mays immediately opens room for DEUCE in tennis.</p>
+    <p>After finishing this board from the Connections Sports Edition archive, cover the category titles and describe each quartet to a non-sports friend. Hearing what an umpire calls versus what a fan shouts after a shot turns sports jargon into clean, shareable clues.</p>
 
-    <h2 id="ties">What happens when regulation ends level?</h2>
+    <h2 id="ties">How four sports settle a tie</h2>
     <div className={styles.spread}><LessonFigure file="/images/sports-archive-curling.webp" alt="Curling stones on the rings beside an inset of a hockey puck and net."
-      caption="An extra end and a shootout take different forms. Both can decide a tied contest."/>
+      caption="An extra end and a shootout take different forms yet both decide a tie."/>
       <div><h3>Look for a shared job across sports</h3>
-        <p>On <a href={replay("2026-03-23")}>March 23, 2026</a>, a baseball fan might spot EXTRA INNINGS immediately and start searching for three more baseball phrases. Try holding the game clock still for a moment. The score is level and ordinary play has finished. What choices can the rules give the players next?</p>
-        <p>EXTRA END takes you to curling, where an end is a unit of play. OVERTIME extends a contest. SHOOTOUT changes how opponents take their chances. The four terms belong together because they can settle a tie. Some describe longer play and one describes a different procedure. The category leaves room for both.</p>
+        <p>On <a href={replay("2026-03-23")}>March 23, 2026</a>, baseball fans spot EXTRA INNINGS right away and hunt for three more baseball phrases. Pause the game clock instead: regulation just ended level. How do different leagues break a deadlock?</p>
+        <p>EXTRA END comes from curling, OVERTIME extends regulation, and SHOOTOUT switches to tie-breaking attempts. All four tiles resolve a tied contest even though one uses a different format from extra periods.</p>
       </div></div>
     <figure className={styles.diagram}><figcaption>From one game situation to four tiles</figcaption>
       <div className={styles.mapRoot}>Tied score</div><ul className={styles.branches}>
@@ -73,28 +102,36 @@ export default function SportsArchiveGuide() {
         <li><strong>Take attempts</strong><span>Shootout</span></li>
       </ul></figure>
     <h4>Use the outlier to improve the label</h4>
-    <p>Suppose you wrote down “extra periods” before seeing SHOOTOUT. The fourth tile is an invitation to revise your wording. Ask what extra periods accomplish, then ask whether a shootout can accomplish the same thing. This small change gives you a category specific enough to test without requiring every sport to resolve a tie under identical rules.</p>
-    <p>The same board offers a useful counterexample. SHOTGUN sounds a little like SHOOTOUT and might tempt you to group two dramatic words together. Read it beside WILDCAT and WISHBONE. Those are names a football coach could put on a formation diagram. Even the solitary letter I starts to look at home once you picture the backs lined up behind the quarterback.</p>
+    <p>If your working label was “extra periods,” SHOOTOUT forces a sharper revision: “ways to decide a tie.” Updating a narrow heading to cover the fourth valid tile is a core skill across the entire Connections Sports Edition archive.</p>
+    <p>That same Connections Sports Edition board sets up a sound-alike trap with SHOTGUN. Rather than joining SHOOTOUT, SHOTGUN lines up beside WILDCAT, WISHBONE and the single letter I as classic football offensive formations.</p>
 
-    <h2 id="names">When a team name doubles as a clue</h2>
+    <h2 id="names">When a team name doubles as a Connections Sports Edition clue</h2>
     <h3>Keep the exact word on the tile</h3>
-    <p>Think back to the March 23 board and the word CARDINALS, this time as a possible group label. ARIZONA and ST. LOUIS make a strong professional-sports pair. LOUISVILLE and BALL STATE complete the set through college teams. A search limited to four teams from the same league would miss half the connection. The shared nickname is the useful part of the label.</p>
-    <p>Now open <a href={replay("2025-02-23")}>February 23, 2025</a> and try CECIL, PRINCE, CATCHER and SHORTSTOP. A catcher and a shortstop are fielders. Cecil Fielder and Prince Fielder supply the very same word as a surname. A category can make a small joke from switching between those readings. Adding a familiar first or last name aloud can bring an apparently unrelated pair into focus.</p>
+    <p>Look back at the March 23 Connections Sports Edition board and consider CARDINALS. ARIZONA and ST. LOUIS form a clean pro-sports pair while LOUISVILLE and BALL STATE complete the quartet from college athletics. Restricting your search to one pro league misses half of many Connections Sports Edition categories—the shared nickname bridges both levels.</p>
+    <p>Next open <a href={replay("2025-02-23")}>February 23, 2025</a> in the Connections Sports Edition archive and read CECIL, PRINCE, CATCHER and SHORTSTOP. A catcher and shortstop are fielders, while Cecil Fielder and Prince Fielder share that exact surname. Wordplay mixing positions with athlete last names is a signature purple twist in Connections Sports Edition.</p>
     <h4>Try a clue that works for all four fielders</h4>
-    <p>Imagine giving this clue to a partner who knows baseball positions but has never heard of either player. “People in the infield” may help them choose CATCHER and SHORTSTOP. To help with the other pair, ask what word you could print on the back of both players’ jerseys. Your partner gets a reason to consider names, and you can still leave both first names for them to discover.</p>
-    <p>There is another reward for looking at the leftovers. On that same board, PITCH is a candidate for a baseball group until you put it alongside GROUNDS, FIELD and TURF. Try describing a soccer match after heavy rain. A commentator might talk about the condition of the pitch. A completely ordinary use of the word now explains why the tempting baseball reading would have cost you a guess.</p>
+    <p>Suppose a partner knows baseball positions but not Cecil or Prince Fielder. Asking which word belongs on the back of both players&apos; jerseys unlocks the surname connection while leaving both first names for them to pair with infield positions.</p>
+    <p>Inspecting leftovers pays off on that same Connections Sports Edition puzzle. PITCH tempts baseball solvers until you pair it with GROUNDS, FIELD and TURF as soccer playing surfaces—a clean cross-sport meaning swap.</p>
     <h4>Make the location do some work</h4>
-    <p>On <a href={replay("2025-03-28")}>March 28, 2025</a>, GRITTY and the PHILLIE PHANATIC can get a Philadelphia fan halfway to a group. SWOOP and FRANKLIN complete the mascot quartet. If you know only the first pair, ask what sort of figure you would expect to see entertaining a crowd. That question gives you a way to weigh the unfamiliar names against other words still on the board.</p>
+    <p>On <a href={replay("2025-03-28")}>March 28, 2025</a>, GRITTY and the PHILLIE PHANATIC carry a Philadelphia fan halfway to a quartet, while SWOOP and FRANKLIN finish the city&apos;s mascot lineup. Asking what kind of arena figure joins the first pair helps identify unfamiliar names in the Connections Sports Edition archive.</p>
 
-    <h2 id="practice">A three-board practice session</h2>
+    <h2 id="practice">Build a three-board Connections Sports Edition archive session</h2>
     <h3>Save the word with two homes</h3>
-    <p>Try February 19 before you read a category. On a piece of paper, write two short sentences using one tile in different ways. Circle the sentence that gives it three companions. When someone else plays the board, compare the first image you each had. You may both solve the puzzle cleanly and still have taken completely different routes through the same word.</p>
+    <p>Start with February 19 from the Connections Sports Edition archive before checking answers. Write two sentences using one ambiguous tile two ways and circle the reading that attracts three partners. Comparing opening instincts with a friend reveals how differently two sports fans read the same sixteen tiles.</p>
     <h3>Write the narrowest clue you can defend</h3>
-    <p>For March 11, jot down a clue that would send a partner toward the tennis row while leaving all four tiles hidden. “Sports numbers” admits 24 and leaves out LOVE. “What the chair umpire might say while calling a game” helps with both problems. Read your clue against the unused tiles once more before you decide to share it.</p>
+    <p>On March 11, write a spoiler-free hint for the tennis row. “Sports numbers” lets 24 sneak in and drops LOVE, whereas “what a tennis umpire announces during a game” fits all four Connections Sports Edition tiles precisely.</p>
     <h3>Explain the least familiar member</h3>
-    <p>Finish with March 23. Pick the word you recognized last and explain why it belongs in a sentence of its own. For EXTRA END, imagine what a curling team needs after a tied game. If the sentence still feels vague, replay the group after a break. Remembering the situation is a more portable skill than remembering where a tile sat on yesterday’s screen.</p>
+    <p>Finish your Connections Sports Edition archive practice with March 23. Explain your least familiar tile—like EXTRA END—in a complete sentence about a tied curling match. Connecting unfamiliar terms to game situations sticks far better than memorizing isolated trivia.</p>
     <h4>Compare notes after both players finish</h4>
-    <p>Each player can pick one moment when they changed their mind. Say which tile you moved, the group you first saved it for, and the word that convinced you to move it. A friend who watches football might spot WISHBONE before you do. You might recognize the curling term first. Put those two observations together and you have a specific way to help each other on a future board.</p>
-    <p>For a fresh board, return to the calendar and pick a date outside these examples. If three words keep fitting and a fourth keeps failing, the <a href="/guides/connections-one-away">one-away guide</a> lets you try a swap on a separate practice board. To play the publisher’s current edition, visit <a href="https://www.nytimes.com/athletic/connections-sports-edition/">The Athletic’s Sports Edition</a>. Keep the dated archive link if you want to compare the same puzzle with a friend later.</p>
+    <p>Ask each player which tile forced a mid-round pivot—a football fan spots WISHBONE immediately while a hockey or curling fan spots tie-breakers first. Combining those perspectives makes future Connections Sports Edition boards much faster to crack.</p>
+    <p>Ready for a fresh puzzle? Scroll back up to the Connections Sports Edition archive calendar and pick any shaded date. If three tiles click and the fourth keeps failing, drill swap logic in our <a href="/guides/connections-one-away">one-away guide</a>, or visit <a href="https://www.nytimes.com/athletic/connections-sports-edition/">The Athletic&apos;s Sports Edition</a> for today&apos;s publisher board.</p>
+
+    <h2 id="faq">Connections Sports Edition Archive FAQ</h2>
+    {SPORTS_ARCHIVE_FAQ.map(({ question, answer }) => (
+      <div key={question}>
+        <h3>{question}</h3>
+        <p>{answer}</p>
+      </div>
+    ))}
   </article>;
 }

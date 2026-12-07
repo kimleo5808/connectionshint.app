@@ -9,13 +9,14 @@ import {
 import { constructMetadata } from "@/lib/metadata";
 import {
   BookOpen,
+  CheckCircle2,
   Flame,
   GraduationCap,
+  Plane,
   Printer,
   Sparkles,
   Target,
   Users,
-  Plane,
 } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -25,78 +26,104 @@ export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string }>;
 
-/* ------------------------------------------------------------------ */
-/*  Static data                                                        */
-/* ------------------------------------------------------------------ */
-
 const USE_CASES = [
   {
     icon: GraduationCap,
-    title: "For Classrooms",
+    title: "For Classrooms & Literacy Warm-Ups",
     accent: "border-l-blue-500",
     description:
-      "Connections puzzles are excellent teaching tools for vocabulary building, critical thinking, and collaborative problem-solving. Print a puzzle for each student or project it on screen and solve as a class. The four difficulty levels naturally differentiate instruction — let advanced students tackle the purple group while others work on yellow and green.",
+      "Free printable Connections puzzles make versatile classroom worksheets for vocabulary enrichment, semantic reasoning, and small-group discussion. Hand out printable Connections puzzles on paper or project a sheet on the board—the four color tiers naturally differentiate instruction so every student can contribute.",
     tips: [
-      "Choose easy puzzles for younger students (direct category matches)",
-      "Use medium puzzles for vocabulary enrichment (double-meaning words)",
-      "Have students explain their reasoning before submitting answers",
-      "Assign puzzle reviews as homework — students write about the traps they noticed",
+      "Choose early-archive printable Connections puzzles with direct topic labels for younger learners",
+      "Assign medium printable Connections sheets to highlight homonyms and multiple word meanings",
+      "Ask groups to defend their four-word link aloud before checking the answer sheet",
+      "Use the With Category Hints sheet as a built-in scaffold for mixed-ability classrooms",
     ],
   },
   {
     icon: Users,
-    title: "For Team Building",
+    title: "For Team Building & Game Nights",
     accent: "border-l-emerald-500",
     description:
-      "Printed Connections puzzles work perfectly for team activities, icebreakers, and corporate events. Split teams into groups of 3-4, give each team the same puzzle, and see who solves it first with the fewest mistakes. The collaborative nature of the game encourages communication and diverse perspectives — exactly the skills team building aims to develop.",
+      "Handing out free printable Connections puzzles turns any team meeting, holiday dinner, or club night into an instant zero-screen icebreaker. Split players into teams of three or four with identical printable Connections puzzles and race the clock to solve all four groups with the fewest mistakes.",
     tips: [
-      "Print the puzzle-only version so teams cannot peek at answers",
-      "Set a 10-minute timer for competitive rounds",
-      "Award bonus points for solving yellow → green → blue → purple in order",
-      "Debrief afterward: which strategies worked? How did teams divide the work?",
+      "Print the Puzzle Only sheet so teams cannot accidentally peek at categories",
+      "Run a 10-minute timer and award bonus points for solving in yellow-to-purple order",
+      "Keep one With Full Answers sheet for the host to announce \"One away\" feedback",
+      "Finish with a quick debrief comparing which five-word red herring fooled the most tables",
     ],
   },
   {
     icon: Plane,
-    title: "For Travel & Offline Play",
+    title: "For Travel, Flights & Screen-Free Play",
     accent: "border-l-amber-500",
     description:
-      "No internet? No problem. Print a batch of puzzles before a road trip, flight, or camping trip. Connections works perfectly on paper — all you need is the 16-word grid and a pen to cross off solved groups. The answers-on-back format lets you check your work without spoiling the solve.",
+      "Heading on a flight, road trip, or weekend cabin getaway without Wi-Fi? Pack a stack of free printable Connections puzzles and a pencil. Printable Connections puzzles translate effortlessly to paper—circle tentative quartets lightly, cross off solved rows, and fold the answers behind the sheet.",
     tips: [
-      "Print 5-10 puzzles of mixed difficulty for a long trip",
-      "Use the 'with hints' format for casual play",
-      "Bring a pencil to circle groups before committing",
-      "Great for waiting rooms, airports, and train rides",
+      "Print 5 to 10 printable Connections puzzles mixing Easy, Medium, and Hard dates",
+      "Pick the With Category Hints layout for relaxed solo solving on planes or trains",
+      "Fold the bottom answer section backward before starting so the grid stays spoiler-free",
+      "Slip extra sheets into a folder for waiting rooms, coffee shops, and family trips",
     ],
+  },
+];
+
+const PRINTING_TIPS = [
+  {
+    title: "1. Pick Black-and-White Friendly Settings",
+    body: "Every layout in our free printable Connections puzzles generator uses crisp dark text and clean borders, so standard monochrome classroom printers save ink without losing readability.",
+  },
+  {
+    title: "2. Fold Answers Behind Before Handing Out",
+    body: "When printing the With Full Answers format for solo travel or family nights, fold the answer key backward along the horizontal divider so printable Connections puzzles stay completely spoiler-free until you finish.",
+  },
+  {
+    title: "3. Save as PDF for Reusable Class Packs",
+    body: "In your browser's Print dialog, choose \"Save as PDF\" to archive a custom folder of free printable Connections puzzles for substitute-teacher plans, club meetings, or future road trips.",
+  },
+  {
+    title: "4. Pair Paper Grids with Custom Boards",
+    body: "Want vocabulary from your own lesson plan or family inside jokes? Create a custom 4×4 board in our Puzzle Maker alongside these printable Connections puzzles.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "How do I print a Connections puzzle?",
+    question: "How do I print free printable Connections puzzles from this page?",
     answer:
-      "Select a puzzle from the dropdown, choose your preferred print format (puzzle only, with hints, or with answers), and click the Print button. Your browser's print dialog will open with a clean, printer-friendly layout.",
+      "Pick any date from the selector above, choose one of the three printable Connections puzzles layouts (Puzzle Only, With Category Hints, or With Full Answers), and click Print. Your browser's print dialog formats the 4×4 grid onto a clean single page.",
   },
   {
-    question: "What print formats are available?",
+    question: "What worksheet formats are included for printable Connections puzzles?",
     answer:
-      "Three formats: 'Puzzle Only' shows just the 16-word grid with no answers — ideal for challenges and classroom use. 'With Category Hints' adds a partial clue for each group. 'With Full Answers' includes all four group names and their member words.",
+      "You can generate three layouts: Puzzle Only (just the 16-word grid for pure challenges), With Category Hints (adds a light nudge for each group), and With Full Answers (includes all four categories and grouped words for easy grading or self-checking).",
   },
   {
-    question: "Can I print multiple puzzles at once?",
+    question: "Can I save printable Connections puzzles as PDF files?",
     answer:
-      "Currently, puzzles print one at a time. For bulk printing (classrooms, events), select each puzzle individually and print them in sequence. We show the 50 most recent puzzles in the selector.",
+      "Yes. Click Print and switch the destination to \"Save as PDF\" in Chrome, Safari, Edge, or Firefox to download free printable Connections puzzles for offline binders or classroom sharing.",
   },
   {
-    question: "Is it free to print puzzles?",
+    question: "Are these free printable Connections puzzles allowed for teachers and events?",
     answer:
-      "Yes. All printable puzzles on ConnectionsHint are completely free to use for personal, educational, and team building purposes. Please credit connectionshint.app when using printed puzzles in group settings.",
+      "Yes. All free printable Connections puzzles on ConnectionsHint are free for personal, classroom, library, and team-building use—no login or subscription required.",
+  },
+  {
+    question: "How many recent dates can I pick for printable Connections puzzles?",
+    answer:
+      "The dropdown loads the 50 most recent archived boards so you can print a fresh multi-puzzle packet in minutes without repeating recent games.",
+  },
+  {
+    question: "Which printable Connections puzzles format works best for younger students?",
+    answer:
+      "For younger readers, choose the With Category Hints sheet or pair paper play with our ad-free Connections for Kids page, which features 12 illustrated boards written specifically for classrooms.",
+  },
+  {
+    question: "How do I run a timed team competition with printable Connections puzzles?",
+    answer:
+      "Hand every team identical Puzzle Only copies of our free printable Connections puzzles, keep one With Full Answers sheet for the host, and track up to four submitted guesses per table—giving \"One away\" feedback whenever three of four words match.",
   },
 ];
-
-/* ------------------------------------------------------------------ */
-/*  Metadata                                                           */
-/* ------------------------------------------------------------------ */
 
 export async function generateMetadata({
   params,
@@ -107,16 +134,16 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Printable",
-    title: "Printable Connections Puzzles — Free Classroom & Offline Sheets",
+    title: "Free Printable Connections Puzzles – Classroom & Offline Sheets",
     exactTitle: true,
     description:
-      "Print free NYT Connections puzzles for classrooms, team building, and offline play. Choose puzzle-only, with hints, or with full answers in a printer-friendly layout.",
+      "Print free printable Connections puzzles for classrooms, team building, and offline play. Choose puzzle-only, hint, or answer sheets with our printable Connections puzzles.",
     keywords: [
+      "free printable connections puzzles",
       "printable connections puzzles",
+      "printable connections",
       "print connections game",
       "connections worksheet",
-      "connections classroom",
-      "connections team building",
       "offline connections puzzle",
       "connections printout",
     ],
@@ -125,10 +152,6 @@ export async function generateMetadata({
     canonicalUrl: `/connections-printable`,
   });
 }
-
-/* ------------------------------------------------------------------ */
-/*  Page                                                               */
-/* ------------------------------------------------------------------ */
 
 export default async function ConnectionsPrintablePage({
   params,
@@ -145,7 +168,7 @@ export default async function ConnectionsPrintablePage({
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Printable Puzzles",
+            name: "Free Printable Connections Puzzles",
             url: `${BASE_URL}/connections-printable`,
           },
         ])}
@@ -156,15 +179,16 @@ export default async function ConnectionsPrintablePage({
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
           <Printer className="h-4 w-4" />
-          <span>Printable Puzzles</span>
+          <span>Free Printable Connections Puzzles</span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Printable Connections Puzzles
+          Free Printable Connections Puzzles
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Print Connections puzzles for classrooms, team building events,
-          travel, or any time you want to play offline. Choose from{" "}
-          {totalCount}+ puzzles in three print formats.
+          Generate free printable Connections puzzles for classrooms, team
+          building, travel, and screen-free nights. Pick from {totalCount}+
+          archived editions in three clean printable Connections puzzles
+          layouts.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
@@ -172,6 +196,12 @@ export default async function ConnectionsPrintablePage({
             className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
           >
             Play Online Instead
+          </Link>
+          <Link
+            href="/connections-for-kids"
+            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+          >
+            Connections for Kids
           </Link>
           <Link
             href="/connections-practice"
@@ -191,11 +221,11 @@ export default async function ConnectionsPrintablePage({
       {/* Print Tool */}
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
         <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
-          Generate Your Printable Puzzle
+          Build Your Printable Connections Puzzles Sheet
         </h2>
         <p className="text-center text-xs text-muted-foreground mb-6">
-          Select a puzzle and format, then click Print for a clean
-          printer-friendly layout
+          Choose a date and worksheet format below, then click Print or Save as
+          PDF for clean printable Connections puzzles
         </p>
         <PrintablePuzzle puzzles={recentPuzzles} />
       </section>
@@ -205,12 +235,12 @@ export default async function ConnectionsPrintablePage({
       {/* Use Cases */}
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How to Use Printable Connections Puzzles
+          How to Use Free Printable Connections Puzzles
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Printed puzzles are versatile tools for education, teamwork, and
-          recreation. Here are three proven use cases with specific
-          implementation tips.
+          Printable Connections puzzles work seamlessly across classrooms,
+          office icebreakers, and offline travel. Explore three proven setups
+          below.
         </p>
         <div className="mt-6 space-y-6">
           {USE_CASES.map((useCase) => (
@@ -249,25 +279,31 @@ export default async function ConnectionsPrintablePage({
       {/* Print Format Guide */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Choosing the Right Print Format
+          Three Layouts for Printable Connections Puzzles
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Choose how much help to include on your printout. For an online class
-          activity with everyday vocabulary, try{" "}
-          <a href="/connections-for-kids" className="text-primary underline underline-offset-4">Connections for Kids</a>.
+          Choose how much support appears on each worksheet. For an interactive
+          classroom board with everyday vocabulary, try{" "}
+          <Link
+            href="/connections-for-kids"
+            className="text-primary underline underline-offset-4"
+          >
+            Connections for Kids
+          </Link>
+          .
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Puzzle Only
+              Puzzle Only Sheet
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground mb-3">
-              Just the 16-word grid with no answers, hints, or category names.
-              This is the purest challenge — exactly how you would see the
-              puzzle on the NYT website.
+              Prints only the 16-word grid with zero spoilers, hints, or
+              category titles—ideal when handing out free printable Connections
+              puzzles for timed rounds.
             </p>
             <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
-              Best for: Competitions, classroom tests, experienced players
+              Best for: Competitions, classroom warm-ups, experienced solvers
             </p>
           </div>
           <div className="rounded-xl border border-border bg-card p-5">
@@ -275,12 +311,12 @@ export default async function ConnectionsPrintablePage({
               With Category Hints
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground mb-3">
-              The word grid plus a partial hint for each of the four groups.
-              Hints reveal the first word of the category name, giving a
-              gentle nudge without spoiling the full answer.
+              Adds one gentle clue per group below the grid so beginners and
+              younger students enjoy printable Connections puzzles without
+              getting stuck.
             </p>
             <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
-              Best for: Casual play, beginners, younger students
+              Best for: Casual play, ESL classes, family game nights
             </p>
           </div>
           <div className="rounded-xl border border-border bg-card p-5">
@@ -288,25 +324,54 @@ export default async function ConnectionsPrintablePage({
               With Full Answers
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground mb-3">
-              The complete puzzle with all four group names and their member
-              words. Print this version and fold the answers section behind
-              the puzzle — unfold to check when done.
+              Includes the complete answer key underneath the 4×4 grid. Fold the
+              answer block behind your printable Connections puzzles sheet and
+              unfold only when ready to verify.
             </p>
             <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
-              Best for: Travel, solo play, answer verification
+              Best for: Hosts, travel packets, solo offline play
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Practical Printing Tips */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          Tips for Printing Clean Connections Worksheets
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          Get crisp, ink-saving pages every time you export free printable
+          Connections puzzles.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {PRINTING_TIPS.map((tip) => (
+            <div
+              key={tip.title}
+              className="rounded-xl border border-border bg-card p-5"
+            >
+              <div className="mb-2 flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-blue-500" />
+                <h3 className="font-heading text-sm font-bold text-foreground">
+                  {tip.title}
+                </h3>
+              </div>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {tip.body}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Best Puzzles to Print */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Recommended Puzzles to Print
+          Recommended Printable Connections Puzzles by Group
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Not sure where to start? Here are curated selections for different
-          audiences and occasions.
+          Match the right difficulty tier when building a custom packet of free
+          printable Connections puzzles.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-emerald-100 bg-card p-5 dark:border-emerald-900/30">
@@ -314,57 +379,58 @@ export default async function ConnectionsPrintablePage({
               Great for Beginners
             </h3>
             <p className="text-sm text-muted-foreground mb-3">
-              Puzzles with mostly direct category matches and minimal
-              wordplay. Perfect for first-timers and young learners.
+              Pick printable Connections puzzles built around direct semantic
+              themes and minimal wordplay for first-time players and younger
+              students.
             </p>
             <p className="text-xs text-muted-foreground">
-              Look for low-numbered puzzles (early in the archive) — they
-              tend to be more accessible.
+              Pair with the With Category Hints layout for gentle support.
             </p>
           </div>
           <div className="rounded-xl border border-amber-100 bg-card p-5 dark:border-amber-900/30">
             <h3 className="font-heading text-sm font-bold text-amber-700 dark:text-amber-400 mb-2">
-              Perfect Challenge
+              Balanced Team Challenge
             </h3>
             <p className="text-sm text-muted-foreground mb-3">
-              Mid-difficulty puzzles with a mix of topic categories and one
-              structural pattern. Challenging but fair for most players.
+              Mid-difficulty printable Connections puzzles mix familiar topics
+              with one clever overlap, sparking lively table debate without
+              frustrating casual solvers.
             </p>
             <p className="text-xs text-muted-foreground">
-              Recent puzzles in the middle difficulty range work well for team
-              events.
+              Ideal for 10-minute office icebreakers and lunch rounds.
             </p>
           </div>
           <div className="rounded-xl border border-red-100 bg-card p-5 dark:border-red-900/30">
             <h3 className="font-heading text-sm font-bold text-red-700 dark:text-red-400 mb-2">
-              Expert Level
+              Expert Wordplay Sheets
             </h3>
             <p className="text-sm text-muted-foreground mb-3">
-              The hardest puzzles in the archive — heavy wordplay,
-              fill-in-the-blank, and misdirection. Only for experienced
-              Connections players.
+              Want the toughest free printable Connections puzzles? Pick
+              high-scoring boards heavy on fill-in-the-blank phrases and
+              misdirection.
             </p>
             <p className="text-xs text-muted-foreground">
-              Check the{" "}
+              Browse the{" "}
               <Link
                 href="/connections-stats"
                 className="text-blue-600 hover:underline dark:text-blue-400"
               >
-                statistics page
+                NYT Connections stats page
               </Link>{" "}
-              for the top 10 hardest puzzles.
+              to find top-ranked hard puzzles.
             </p>
           </div>
           <div className="rounded-xl border border-purple-100 bg-card p-5 dark:border-purple-900/30">
             <h3 className="font-heading text-sm font-bold text-purple-700 dark:text-purple-400 mb-2">
-              Party Pack
+              Five-Board Party Pack
             </h3>
             <p className="text-sm text-muted-foreground mb-3">
-              Print 5 puzzles of increasing difficulty for a game night or
-              party. Start easy and ramp up — it keeps everyone engaged.
+              Export five free printable Connections puzzles ramping from easy
+              to hard so every table warms up together before tackling a
+              dramatic finale.
             </p>
             <p className="text-xs text-muted-foreground">
-              Mix in one very hard puzzle at the end for a dramatic finale.
+              Keep one With Full Answers master copy for the host.
             </p>
           </div>
         </div>
@@ -373,11 +439,11 @@ export default async function ConnectionsPrintablePage({
       {/* CTA */}
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white sm:p-8">
         <h2 className="font-heading text-lg font-bold">
-          Prefer Playing Online?
+          Prefer Playing Online Between Printable Connections Puzzles?
         </h2>
         <p className="mt-2 text-sm text-blue-100">
-          Play today&apos;s puzzle with progressive hints or practice with
-          unlimited historical boards.
+          Solve today&apos;s live board with spoiler-free clues or play
+          unlimited archived grids in your browser.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -398,8 +464,12 @@ export default async function ConnectionsPrintablePage({
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Printable Puzzles FAQ
+          Free Printable Connections Puzzles FAQ
         </h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Quick answers on printing worksheets, exporting PDFs, and running
+          group sessions with printable Connections puzzles.
+        </p>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (
             <div

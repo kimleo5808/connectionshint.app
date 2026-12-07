@@ -1,8 +1,9 @@
 import { notFound, redirect } from "next/navigation";
 import { LessonPage } from "@/components/connections/lessons/LessonPage";
 import RainbowRound from "@/components/connections/rainbow/RainbowRound";
-import RainbowGuide from "@/components/connections/rainbow/RainbowGuide";
+import RainbowGuide, { RAINBOW_FAQ } from "@/components/connections/rainbow/RainbowGuide";
 import { getPuzzleById } from "@/lib/connections-data";
+import { JsonLd, faqPageSchema } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 
 const path = "/connections-reverse-rainbow";
@@ -14,9 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     locale: (await params).locale,
     path,
     canonicalUrl: path,
-    title: "Connections Reverse Rainbow – Play the Color-Order Challenge",
-    description: "Practice Connections reverse rainbow on eight archive boards. Solve purple, blue, green and yellow in order with a live tracker, then study two worked puzzles.",
-    keywords: ["Connections reverse rainbow", "Connections reverse rainbow order", "purple first Connections practice"],
+    title: "Connections Reverse Rainbow – Play NYT Connections Reverse Rainbow",
+    description: "Practice Connections reverse rainbow on eight archive boards. Solve purple, blue, green, and yellow in order in our free NYT Connections reverse rainbow challenge.",
+    keywords: ["Connections reverse rainbow", "NYT Connections reverse rainbow", "reverse rainbow", "Connections reverse rainbow order"],
     images: ["/images/reverse-rainbow-cricket.webp"],
   });
 }
@@ -28,8 +29,9 @@ export default async function RainbowPage({ searchParams }: { searchParams: Prom
   const puzzle = await getPuzzleById(id);
   if (!puzzle) notFound();
   return <LessonPage parent={{ label: "Puzzle practice", path: "/connections-practice" }}
-    path={path} tone="purple" title="Connections Reverse Rainbow" intro="Solve purple, blue, green and yellow in four guesses."
+    path={path} tone="purple" title="Connections Reverse Rainbow" intro="Play the NYT Connections reverse rainbow challenge: solve purple, blue, green and yellow in four clean guesses."
     guidePreview={{ file: "/images/reverse-rainbow-cricket.webp", label: "The cricket puzzle", anchor: "cricket" }}>
+    <JsonLd data={faqPageSchema(RAINBOW_FAQ)} />
     <RainbowRound key={id} puzzle={puzzle} boardIds={boardIds}/>
     <RainbowGuide/>
   </LessonPage>;

@@ -266,32 +266,32 @@
   "HomePage": {
     "hero": {
       "badge": "Puzzle #{id}",
-      "title": "NYT Connections Hints, Archive & Free Play Modes",
-      "subtitle": "Get progressive hints for today's NYT Connections puzzle, play 1,200+ past boards free, or try custom and kid-friendly variants.",
-      "ctaHints": "Get Today's Hints",
+      "title": "Connections Hint Today – NYT Archive & Free Play",
+      "subtitle": "Get a progressive Connections hint today, play 1,200+ past boards free, or try custom and kid-friendly variants.",
+      "ctaHints": "Get Connections Hint Today",
       "ctaArchive": "Play Unlimited Archive",
       "countdown": "Next puzzle in"
     },
     "features": [
       {
-        "title": "Progressive Hints",
-        "description": "Start with vague clues and reveal more specific hints only when you need them. Stay challenged."
+        "title": "Progressive Connections Hint",
+        "description": "Start with a vague Connections hint today and reveal more specific clues only when you need them. Stay challenged."
       },
       {
         "title": "All Four Groups",
-        "description": "Separate hints for yellow, green, blue, and purple categories so you can target where you're stuck."
+        "description": "Separate NYT Connections hints for yellow, green, blue, and purple categories so you can target where you're stuck."
       },
       {
         "title": "Daily Updates",
-        "description": "New hints published every day as soon as the puzzle goes live. Never miss a day."
+        "description": "A fresh Connections hint today is published as soon as the puzzle goes live. Never miss a day."
       },
       {
         "title": "Full Archive",
-        "description": "Browse past puzzles, answers, and themes. Track your progress across hundreds of puzzles."
+        "description": "Browse past NYT Connections hints, answers, and themes. Track your progress across hundreds of puzzles."
       },
       {
-        "title": "Spoiler-Free",
-        "description": "Hints are hidden behind reveal buttons so you never accidentally see the answer."
+        "title": "Spoiler-Free Connections Hint",
+        "description": "Every Connections hint stays hidden behind reveal buttons so you never accidentally see the answer."
       },
       {
         "title": "Strategy Tips",
@@ -300,7 +300,7 @@
     ],
     "faq": {
       "title": "Frequently Asked Questions",
-      "description": "Quick answers about NYT Connections and how our hints work."
+      "description": "Quick answers about NYT Connections and how our Connections hint today works."
     },
     "faqItems": [
       {
@@ -308,20 +308,20 @@
         "answer": "NYT Connections is a daily word puzzle by The New York Times. You are given 16 words and must sort them into four groups of four, each sharing a hidden connection. The groups are color-coded by difficulty: yellow (easiest), green, blue, and purple (hardest)."
       },
       {
-        "question": "How do the progressive hints work?",
-        "answer": "Each group has three hint levels. Level 1 gives a puzzle clue or the initials of the entries. Level 2 gives one example word. Level 3 reveals the category name. You choose how much help you want."
+        "question": "How does a progressive Connections hint work?",
+        "answer": "Each group has three Connections hint levels. Level 1 gives a puzzle clue or the initials of the entries. Level 2 gives one example word. Level 3 reveals the category name. You choose how much help you want."
       },
       {
         "question": "When does the daily Connections puzzle reset?",
-        "answer": "A new NYT Connections puzzle is released every day at midnight Eastern Time (ET). Our hints are published shortly after."
+        "answer": "A new NYT Connections puzzle is released every day at midnight Eastern Time (ET). Our Connections hint today updates shortly after."
       },
       {
         "question": "Is this site affiliated with The New York Times?",
-        "answer": "No. ConnectionsHint is an independent fan site. We provide hints and discussion to help players enjoy the puzzle. NYT Connections is a trademark of The New York Times Company."
+        "answer": "No. ConnectionsHint is an independent fan site. We provide NYT Connections hints and discussion to help players enjoy the puzzle. NYT Connections is a trademark of The New York Times Company."
       },
       {
         "question": "Can I browse past puzzle answers?",
-        "answer": "Yes. Our archive page has every past puzzle organized by date, with full answers, group themes, and difficulty ratings."
+        "answer": "Yes. Our archive page has past NYT Connections hints and answers organized by date, with group themes and difficulty ratings."
       },
       {
         "question": "What is the best strategy for solving Connections?",

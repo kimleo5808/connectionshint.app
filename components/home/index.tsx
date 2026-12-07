@@ -1,12 +1,18 @@
-﻿import { ClickToReveal } from "@/components/connections/ClickToReveal";
-import { CountdownTimer } from "@/components/connections/CountdownTimer";
+﻿import { CountdownTimer } from "@/components/connections/CountdownTimer";
+import { TodayWorkspace } from "@/components/home/TodayWorkspace";
 import { GUIDES } from "@/data/guides";
 import { LETTER_GAMES } from "@/data/letter-games";
-import { getTodayPuzzle, getRecentPuzzles } from "@/lib/connections-data";
+import {
+  getLatestPuzzle,
+  getRecentPuzzles,
+  getTodayPuzzle,
+} from "@/lib/connections-data";
+import { getPuzzleDifficultyTier } from "@/lib/connections-insights";
 import dayjs from "dayjs";
 import {
   ArrowRight,
   BookOpen,
+  Calendar,
   ChevronDown,
   Clock,
   Gamepad2,
@@ -17,6 +23,7 @@ import {
   Search,
   Shield,
   Sparkles,
+  Target,
 } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -120,107 +127,106 @@ function FaqAccordionItem({
   );
 }
 
+const DIFFICULTY_BADGE_STYLES: Record<string, string> = {
+  Easy: "border-emerald-400/30 bg-emerald-500/15 text-emerald-300",
+  Medium: "border-amber-400/30 bg-amber-500/15 text-amber-300",
+  Hard: "border-rose-400/30 bg-rose-500/15 text-rose-300",
+};
+
 export default async function HomeComponent() {
   const t = await getTranslations("HomePage");
-  const latestPuzzle = await getTodayPuzzle();
+  const todayPuzzle = await getTodayPuzzle();
+  const latestPuzzle = todayPuzzle ?? (await getLatestPuzzle());
+  const isToday = Boolean(todayPuzzle);
   const recentPuzzles = await getRecentPuzzles(9);
 
   const todayDate = latestPuzzle
     ? dayjs(latestPuzzle.date).format("MMMM D, YYYY")
     : "";
-
-  const allWords = latestPuzzle
-    ? [...latestPuzzle.answers.flatMap((g) => g.members)].sort()
-    : [];
+  const difficulty = latestPuzzle
+    ? getPuzzleDifficultyTier(latestPuzzle)
+    : null;
 
   return (
     <div className="w-full grid-bg">
-      <section className="bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <h1 className="font-heading text-4xl font-bold text-white sm:text-5xl lg:text-6xl">
+      <section className="bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800 pt-6 pb-8 sm:pt-7 sm:pb-9">
+        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+          {latestPuzzle && (
+            <div className="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
+              <span className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/90 px-3 py-1 text-slate-200">
+                <span className="flex items-center gap-1" aria-hidden="true">
+                  <span className="h-2 w-2 rounded-full bg-yellow-400" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="h-2 w-2 rounded-full bg-blue-400" />
+                  <span className="h-2 w-2 rounded-full bg-purple-400" />
+                </span>
+                <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                <span>
+                  {isToday ? "Today" : "Latest"} &middot; Puzzle #
+                  {latestPuzzle.id} &middot; {todayDate}
+                </span>
+              </span>
+              {difficulty && (
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 font-semibold ${
+                    DIFFICULTY_BADGE_STYLES[difficulty.tier] ??
+                    DIFFICULTY_BADGE_STYLES.Medium
+                  }`}
+                >
+                  <Target className="h-3.5 w-3.5" />
+                  Difficulty: {difficulty.tier}
+                </span>
+              )}
+            </div>
+          )}
+
+          <h1 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl md:text-3xl lg:text-[2rem] lg:leading-tight lg:whitespace-nowrap">
             {t("hero.title")}
           </h1>
-          <p className="mt-4 text-lg text-slate-300 sm:text-xl">
-            Use progressive clues for today&apos;s board, then move into the
-            archive and guides when you want to review patterns instead of
-            spoiling the solve too early.
+          <p className="mx-auto mt-2 max-w-4xl text-xs text-slate-300 sm:text-sm md:text-[15px] lg:whitespace-nowrap">
+            Play today&apos;s board right here or unlock a spoiler-free Connections
+            hint today one clue at a time.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+
+          <div className="mt-4 flex flex-wrap justify-center gap-2.5">
             <Link
               href="/connections-hint-today"
-              className="group inline-flex items-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-700 hover:shadow-blue-600/30"
+              className="group inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-600/25 transition-all hover:bg-blue-700 sm:text-sm"
             >
               {t("hero.ctaHints")}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/connections-practice"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-600 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-600 bg-slate-800/80 px-4 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800 sm:text-sm"
             >
+              <Gamepad2 className="h-3.5 w-3.5" />
               {t("hero.ctaArchive")}
-              <Gamepad2 className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/connections-hint-yesterday"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800 sm:text-sm"
+            >
+              Yesterday&apos;s Hints
             </Link>
             <Link
               href="/connections-hint"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/70 px-5 py-3.5 text-sm font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-all hover:border-slate-500 hover:bg-slate-800 sm:text-sm"
             >
+              <Search className="h-3.5 w-3.5" />
               Browse Archive
-              <Search className="h-4 w-4" />
             </Link>
           </div>
-          <nav aria-label="Puzzle tools and practice" className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-200">
-            {[
-              ["/connections-for-kids", "Connections for kids"],
-              ["/connections-printable", "Printable puzzles"],
-              ["/connections-maker", "Puzzle maker"],
-              ["/connections-word-finder", "Word finder"],
-              ["/most-common-connections-words", "Most common words"],
-              ["/emoji-connections", "Emoji Connections"],
-              ["/mini-connections", "Mini Connections"],
-              ["/timed-connections", "Timed Connections"],
-              ["/guides/category-types", "Category types guide"],
-              ["/connections-sports-edition/archive", "Sports archive"],
-            ].map(([href, label]) => <Link key={href} href={href} className="py-1 underline decoration-slate-500 underline-offset-4 hover:text-white">{label}</Link>)}
-          </nav>
         </div>
       </section>
 
       {latestPuzzle && (
-        <section className="bg-slate-800 py-12">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="text-center">
-              <h2 className="font-heading text-2xl font-bold text-white">
-                Today&apos;s Connections Words
-              </h2>
-              <p className="mt-2 text-sm text-slate-400">
-                Puzzle #{latestPuzzle.id} - {todayDate}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap justify-center gap-2">
-              {allWords.map((word) => (
-                <span
-                  key={word}
-                  className="rounded-lg border border-blue-500/30 bg-blue-600/20 px-4 py-2 text-sm font-mono font-bold uppercase tracking-wide text-blue-200"
-                >
-                  {word}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-8 flex justify-center">
-              <ClickToReveal puzzle={latestPuzzle} />
-            </div>
-
-            <div className="mt-4 text-center">
-              <Link
-                href="/connections-hint-today"
-                className="text-sm text-blue-400 transition-colors hover:text-blue-300"
-              >
-                Need progressive hints? Click here for step-by-step clues {"->"}
-              </Link>
-            </div>
-          </div>
+        <section className="relative bg-background pt-6 pb-10 sm:pt-7 sm:pb-12">
+          <TodayWorkspace
+            puzzle={latestPuzzle}
+            formattedDate={todayDate}
+            isToday={isToday}
+          />
         </section>
       )}
 
@@ -235,7 +241,7 @@ export default async function HomeComponent() {
               Play Connections Variants &amp; Solving Tools
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">
-              Practice unlimited past boards, create custom puzzles, print classroom sheets, or search word history across the entire archive.
+              Beyond daily NYT Connections hints, practice unlimited past boards, create custom puzzles, print classroom sheets, or search word history across the entire archive.
             </p>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -279,7 +285,7 @@ export default async function HomeComponent() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-center justify-between">
             <h2 className="font-heading text-2xl font-bold text-foreground">
-              Recent Connections Answers
+              Recent Connections Hint &amp; Answer Pages
             </h2>
             <Link
               href="/connections-hint"
@@ -306,10 +312,10 @@ export default async function HomeComponent() {
                     </span>
                   </div>
                   <h3 className="mt-3 text-sm font-bold text-foreground">
-                    Connections #{puzzle.id} Answer &amp; Hints
+                    Connections Hint #{puzzle.id} &amp; Answers
                   </h3>
                   <div className="mt-3 flex items-center gap-1 text-xs font-medium text-blue-600 group-hover:text-blue-700 dark:text-blue-400">
-                    Read Analysis
+                    View Hint &amp; Answers
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </Link>
@@ -328,7 +334,8 @@ export default async function HomeComponent() {
             NYT Connections is a daily word puzzle by The New York Times where
             you sort 16 words into four groups of four, each sharing a hidden
             connection. Groups are color-coded by difficulty: yellow
-            (easiest), green, blue, and purple (hardest).
+            (easiest), green, blue, and purple (hardest)&mdash;the exact tiers
+            our NYT Connections hints follow.
           </p>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-3">
@@ -372,7 +379,7 @@ export default async function HomeComponent() {
       <section className="bg-background py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-heading text-2xl font-bold text-foreground sm:text-3xl">
-            Why Use ConnectionsHint?
+            Why Use Our Connections Hint Tool?
           </h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[0, 1, 2, 3, 4, 5].map((index) => {
@@ -464,7 +471,7 @@ export default async function HomeComponent() {
               Master Connections with Expert Guides
             </h2>
             <p className="mt-2 text-muted-foreground">
-              Take your puzzle-solving skills to the next level with our comprehensive strategy guides
+              Pair daily NYT Connections hints with our comprehensive strategy guides to take your puzzle-solving skills to the next level
             </p>
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -514,24 +521,25 @@ export default async function HomeComponent() {
       <section className="py-12 bg-background">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-heading text-2xl font-bold text-foreground sm:text-3xl">
-            How ConnectionsHint Helps You Solve Better
+            How a Daily Connections Hint Helps You Solve Better
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             ConnectionsHint works best as a puzzle companion, not a shortcut to
             the finished grid. The homepage is meant to point you to the right
-            kind of help for the moment you are in: a gentle nudge for today, a
-            review path through older boards, or a guide when you want to get
-            better at the game itself.
+            kind of help for the moment you are in: a gentle Connections hint
+            today, a review path through older boards, or a guide when you want
+            to get better at the game itself.
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            The Daily Page Is Built For Three Moments
+            Every Connections Hint Page Is Built For Three Moments
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            A good hint page should be useful before the solve, during the solve,
-            and after the solve. That is why each daily page combines the word
-            list, progressive hints, answer reveal controls, and links to nearby
-            puzzle dates in one place.
+            A good Connections hint page should be useful before the solve,
+            during the solve, and after the solve. That is why each Connections
+            hint today page combines the word list, progressive NYT Connections
+            hints, answer reveal controls, and links to nearby puzzle dates in
+            one place.
           </p>
           <ul className="mt-3 space-y-2">
             {[
@@ -573,18 +581,18 @@ export default async function HomeComponent() {
           </p>
 
           <h3 className="mt-8 font-heading text-lg font-semibold text-foreground">
-            A Practical Way To Use Hints
+            A Practical Way To Use a Connections Hint
           </h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            Hints are most useful when you already have a partial idea of the
-            board. If you reveal too much too early, the puzzle stops teaching
-            you anything. If you wait until you are frustrated, you usually stop
-            noticing the pattern altogether.
+            A Connections hint is most useful when you already have a partial
+            idea of the board. If you reveal too much too early, the puzzle
+            stops teaching you anything. If you wait until you are frustrated,
+            you usually stop noticing the pattern altogether.
           </p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             {[
               "Read all 16 words and make at least one tentative grouping on your own.",
-              "Open the first hint level only when you need direction, not certainty.",
+              "Open the first Connections hint level only when you need direction, not certainty.",
               "Use the full answer as a review tool after the solve, not as your first move.",
               "Look at one or two recent boards if you notice a pattern you keep missing.",
             ].map((item) => (
@@ -620,18 +628,19 @@ export default async function HomeComponent() {
       <section className="bg-gradient-to-r from-blue-600 to-blue-700 py-16">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <h2 className="font-heading text-2xl font-bold text-white sm:text-3xl">
-            Ready to Solve Today&apos;s Puzzle?
+            Need a Connections Hint Today?
           </h2>
           <p className="mt-3 text-blue-100">
-            Get progressive hints without spoiling the fun. Start with a gentle
-            nudge and reveal more only when you need it.
+            Get progressive NYT Connections hints without spoiling the fun.
+            Start with a gentle Connections hint and reveal more only when you
+            need it.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/connections-hint-today"
               className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-bold text-blue-700 shadow-lg transition-all hover:bg-blue-50"
             >
-              Get Today&apos;s Hints
+              Get Connections Hint Today
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link

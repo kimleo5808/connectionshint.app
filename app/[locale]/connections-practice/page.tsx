@@ -1,6 +1,5 @@
 import { BASE_URL } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
-import { Link as I18nLink } from "@/i18n/routing";
 import { getAllPuzzles, getPuzzleCount } from "@/lib/connections-data";
 import {
   breadcrumbSchema,
@@ -9,18 +8,14 @@ import {
 } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import {
-  ArrowRight,
   BookOpen,
   Brain,
-  ChevronRight,
   Dices,
   Flame,
   Lightbulb,
-  Repeat,
   Sparkles,
   Target,
   Trophy,
-  Zap,
 } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -28,28 +23,24 @@ import PracticeGame from "@/components/connections/PracticeGame";
 
 type Params = Promise<{ locale: string }>;
 
-/* ------------------------------------------------------------------ */
-/*  Static data                                                        */
-/* ------------------------------------------------------------------ */
-
 const PRACTICE_BENEFITS = [
   {
     icon: Brain,
     title: "Train Pattern Recognition",
     description:
-      "Repeated exposure to past boards builds an intuitive feel for category types, red herrings, and the way NYT editors structure overlap between groups.",
+      "Consistent NYT Connections practice mode sessions build fast instinct for category structures, five-word red herrings, and how NYT editors layer overlap across groups.",
   },
   {
     icon: Target,
     title: "Reduce Guesswork",
     description:
-      "Players who practice regularly develop a sharper instinct for which group to tackle first and when to hold back on a risky purple guess.",
+      "When you play Connections unlimited across varied archives, you learn which literal set to clear first and when to hold back on an uncertain purple guess.",
   },
   {
     icon: Trophy,
-    title: "Track Your Improvement",
+    title: "Track Session Win Rate",
     description:
-      "Monitor your win rate and see real improvement over time. Practice turns occasional lucky solves into repeatable skill.",
+      "Every round in this Connections practice board updates your live session win rate, turning occasional lucky guesses into repeatable daily skill.",
   },
 ];
 
@@ -57,25 +48,25 @@ const STRATEGY_CARDS = [
   {
     title: "The Warm-Up Routine",
     items: [
-      "Start each session with one easy puzzle to calibrate your reading speed",
-      "Move to a medium puzzle and focus on identifying the trickiest group before submitting",
-      "Finish with a hard puzzle where fill-in-the-blank or wordplay is the primary obstacle",
+      "Open NYT Connections practice mode with one Easy board to calibrate your scanning speed",
+      "Switch to Medium in Connections practice to isolate overlapping decoys before submitting",
+      "Finish with a Hard puzzle where fill-in-the-blank phrases or wordplay drive the purple row",
     ],
   },
   {
     title: "Focus on Weaknesses",
     items: [
-      "If you struggle with purple groups, play hard mode repeatedly to build tolerance for abstract connections",
-      "If you often get 'one away' messages, slow down and look for words that could belong to two groups",
-      "If you lose early, practice easy mode to develop a reliable process for clearing yellow and green first",
+      "Play Connections unlimited on Hard mode when purple wordplay or hidden words stall your streak",
+      "If \"One away\" alerts trip you up, slow down during NYT Connections practice and test fifth-word decoys",
+      "Use Easy mode in NYT Connections practice mode to build reliable yellow-and-green clearing speed",
     ],
   },
   {
     title: "Review After Every Game",
     items: [
-      "Check which group you got wrong and ask why that word seemed to fit elsewhere",
-      "Look at the group names to understand the editor's intended logic",
-      "Visit the hint page for the puzzle to see progressive clues and compare your thought process",
+      "Check which single tile pulled you off course before clicking New Board",
+      "Open the progressive hints panel on the right to see how clues frame tricky Connections practice sets",
+      "Click Full Review on tough boards to study category logic and recurring patterns",
     ],
   },
 ];
@@ -84,57 +75,65 @@ const DIFFICULTY_GUIDE = [
   {
     level: "Easy",
     color: "border-l-emerald-500",
-    badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+    badge:
+      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
     description:
-      "Easy puzzles are boards where all four groups use straightforward category labels. Think 'Types of Fish', 'Olympic Sports', or 'Shades of Blue'. There is minimal wordplay and the overlap between groups stays manageable. These puzzles are ideal for beginners who want to learn the basic rhythm of Connections: scan the full board, pick the cleanest group, lock it in, and work down from there.",
+      "Easy boards in NYT Connections practice mode rely on direct semantic categories such as 'Types of Fish', 'Olympic Sports', or 'Shades of Blue'. Minimal wordplay and light overlap make this tier the ideal starting point when you play Connections unlimited to learn the rhythm: scan all 16 words, prove the cleanest group first, and clear down to four.",
   },
   {
     level: "Medium",
     color: "border-l-amber-500",
-    badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
+    badge:
+      "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
     description:
-      "Medium puzzles introduce at least one group that uses a structural pattern — a named set, a 'things that can follow ___' category, or a group where the connection is less immediately obvious. The real challenge in medium boards is usually the overlap: two or three words look like they could belong to more than one group, and you have to decide which reading is cleaner. This is where the habit of starting with your most confident group pays off.",
+      "Medium boards inside our Connections practice archive introduce structural patterns—named sets, idioms, or a 'words following ___' category—alongside believable overlaps. Two or three words appear to fit multiple groups, rewarding players who use NYT Connections practice to compare competing definitions before spending a mistake.",
   },
   {
     level: "Hard",
     color: "border-l-red-500",
     badge: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
     description:
-      "Hard puzzles are the boards that made social media groan. They feature fill-in-the-blank phrases, wordplay-based groups, or purple categories that depend on letter patterns, hidden words, or cultural references with multiple meanings. The key to hard puzzles is recognizing early that the board is not rewarding topic matching — once you shift your mindset from 'what do these words mean?' to 'what do these words do?', the path forward becomes clearer.",
+      "Hard puzzles in NYT Connections practice mode feature compound fill-in-the-blank phrases, homophones, hidden substrings, and abstract purple traps. Practicing this tier lets you play Connections unlimited against the toughest archive editions until shifting from meaning to word structure becomes second nature.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "How are practice puzzles selected?",
+    question: "How does this NYT Connections practice mode pick each board?",
     answer:
-      "Practice puzzles are drawn from the full ConnectionsHint archive of 1000+ historical NYT Connections boards. When you choose a difficulty, the puzzles are filtered using a heuristic that analyzes group labels for patterns like fill-in-the-blank, wordplay, and structural sets. Easy puzzles have mostly direct category labels, while hard puzzles feature multiple abstract or language-based groups.",
+      "Our NYT Connections practice mode draws directly from the full archive of 1,200+ historical NYT Connections boards. Filtering by Easy, Medium, Hard, or Random deals a real playable 4×4 grid immediately—so you can play Connections unlimited without waiting for midnight ET.",
   },
   {
-    question: "Does practice mode track my stats?",
+    question: "Can I play Connections unlimited for free without an account?",
     answer:
-      "Yes, during your current session. The practice tracker shows your total games played, wins, and win rate. This data stays in your browser session so you can monitor improvement within a practice session. For long-term tracking, we recommend keeping a simple note of your daily results.",
+      "Yes. You can play Connections unlimited right on this Connections practice page with no login, no daily cap, and instant board switching across every archived puzzle.",
   },
   {
-    question: "Can I replay the same puzzle?",
+    question: "Does NYT Connections practice mode include spoiler-free hints?",
     answer:
-      "Each time you click 'Skip to Next' or start a new game, a random puzzle is selected from the chosen difficulty pool. You may occasionally see the same puzzle again, which is actually useful — solving a previously-failed board is one of the best ways to reinforce pattern recognition.",
+      "Yes. Next to the playable 4×4 board, our NYT Connections practice mode includes progressive color-coded hints and a collapsible answer toggle so you can get a gentle nudge mid-game without leaving the page.",
   },
   {
-    question: "What's the best way to use practice mode?",
+    question: "Does Connections practice track my session win rate?",
     answer:
-      "Start with 2-3 easy puzzles as a warm-up, then move to medium. When you feel comfortable clearing medium boards with 0-1 mistakes, switch to hard mode. Focus on understanding why you got words wrong, not just whether you won or lost.",
+      "Yes. The live scoreboard above the NYT Connections practice board counts completed games, wins, and win percentage throughout your browser session so you can measure progress across Easy, Medium, and Hard pools.",
   },
   {
-    question: "How is difficulty determined?",
+    question: "Can I skip a board or switch difficulty mid-session?",
     answer:
-      "Our difficulty system analyzes the group labels (category names) of each puzzle. Boards with fill-in-the-blank phrases ('___ of the World'), wordplay indicators ('starts with', 'hidden', 'anagram'), or structural patterns score higher difficulty. Boards with simple thematic labels ('Types of Pasta') score lower. The purple group's pattern type adds extra weight since it's usually where solves break down.",
+      "Click New Board or any difficulty button (Random, Easy, Medium, Hard) above the grid to deal a fresh puzzle instantly. That makes Connections practice flexible for both quick two-minute warm-ups and deep purple-group training.",
+  },
+  {
+    question: "How is difficulty classified in NYT Connections practice mode?",
+    answer:
+      "Each puzzle's four category labels are scored for structural complexity. Boards with fill-in-the-blank phrases, wordplay indicators, or abstract purple categories are placed in Hard, while direct thematic boards land in Easy.",
+  },
+  {
+    question: "What is the best routine when you play Connections unlimited?",
+    answer:
+      "Start with one or two Easy warm-up boards in NYT Connections practice mode, move to Medium until you clear grids with one or zero mistakes, and finish with Hard boards to strengthen purple-group pattern recognition.",
   },
 ];
-
-/* ------------------------------------------------------------------ */
-/*  Metadata                                                           */
-/* ------------------------------------------------------------------ */
 
 export async function generateMetadata({
   params,
@@ -146,27 +145,23 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Practice",
-    title: `Connections Unlimited — Play ${count}+ Past NYT Puzzles Free`,
+    title: `NYT Connections Practice Mode – Play Connections Unlimited (${count}+ Boards)`,
     exactTitle: true,
-    description: `Play unlimited NYT Connections puzzles free from our ${count}+ board archive. Filter by Easy, Medium, or Hard difficulty to sharpen your pattern recognition.`,
+    description: `Start free NYT Connections practice mode and play Connections unlimited across ${count}+ past boards. Filter Easy, Medium, or Hard in our Connections practice archive.`,
     keywords: [
+      "NYT Connections practice mode",
+      "NYT Connections practice",
       "connections practice",
-      "practice connections game",
+      "play connections unlimited",
       "connections unlimited",
+      "practice connections game",
       "play connections online",
-      "connections puzzle practice",
-      "nyt connections practice mode",
-      "connections game training",
     ],
     locale: locale as Locale,
     path: `/connections-practice`,
     canonicalUrl: `/connections-practice`,
   });
 }
-
-/* ------------------------------------------------------------------ */
-/*  Page                                                               */
-/* ------------------------------------------------------------------ */
 
 export default async function ConnectionsPracticePage({
   params,
@@ -178,100 +173,119 @@ export default async function ConnectionsPracticePage({
   const totalCount = allPuzzles.length;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8 grid-bg">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 grid-bg">
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Practice Connections",
+            name: "NYT Connections Practice Mode",
             url: `${BASE_URL}/connections-practice`,
           },
         ])}
       />
       <JsonLd data={faqPageSchema(FAQ_ITEMS)} />
 
-      {/* Header */}
-      <header className="mb-8 text-center">
-        <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
-          <Dices className="h-4 w-4" />
-          <span>Practice Mode</span>
-          <span className="mx-1">&middot;</span>
-          <span>{totalCount.toLocaleString()} Puzzles Available</span>
+      {/* Compact Header so the playable 4x4 game board sits immediately above the fold */}
+      <header className="mb-5 text-center">
+        <div className="mb-2 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1">
+            <Dices className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+            <span>NYT Connections Practice Mode</span>
+            <span className="mx-0.5">&middot;</span>
+            <span>{totalCount.toLocaleString()} Playable Boards</span>
+          </span>
         </div>
-        <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Practice Connections — Play Unlimited Puzzles
+        <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-tight lg:whitespace-nowrap">
+          NYT Connections Practice Mode &ndash; Play Connections Unlimited
         </h1>
-        <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Pick a difficulty level and play random puzzles from the full
-          archive. Build your pattern recognition, reduce guesswork, and turn
-          daily Connections into a reliable win.
+        <p className="mx-auto mt-2 max-w-3xl text-xs text-muted-foreground sm:text-sm">
+          Play Connections unlimited right below across {totalCount.toLocaleString()}+ archived NYT boards—switch Easy, Medium, Hard, or Random anytime with built-in spoiler-free hints.
         </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          <Link href="/timed-connections" className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary">
+      </header>
+
+      {/* Immediate Above-the-Fold Playable Practice Game + Progressive Hints */}
+      <section className="mb-8" aria-label="Playable Connections practice board">
+        <PracticeGame puzzles={allPuzzles} />
+      </section>
+
+      {/* Variant & Study Quick Links (preserved below the board so the game stays above the fold) */}
+      <nav
+        aria-label="More practice modes and variants"
+        className="mb-10 rounded-2xl border border-border bg-card p-4 shadow-sm"
+      >
+        <p className="mb-3 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          More Connections Practice Variants &amp; Study Tools
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link
+            href="/timed-connections"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-blue-400 sm:text-sm"
+          >
             Play Timed Connections
           </Link>
-          <Link href="/mini-connections" className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary">
+          <Link
+            href="/mini-connections"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-blue-400 sm:text-sm"
+          >
             Play Mini Connections
           </Link>
-          <Link href="/emoji-connections" className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary">
+          <Link
+            href="/emoji-connections"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-blue-400 sm:text-sm"
+          >
             Play Emoji Connections
           </Link>
-          <Link href="/connections-practice/purple-groups" className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary">
-            Practice purple groups
+          <Link
+            href="/connections-practice/purple-groups"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-blue-400 sm:text-sm"
+          >
+            Practice Purple Groups
           </Link>
-          <Link href="/connections-reverse-rainbow" className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-primary">
-            Try a reverse rainbow
+          <Link
+            href="/connections-reverse-rainbow"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-blue-400 sm:text-sm"
+          >
+            Try a Reverse Rainbow
           </Link>
           <Link
             href="/connections-hint-today"
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400 sm:text-sm"
           >
             Today&apos;s Puzzle
           </Link>
           <Link
             href="/connections-hint"
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400 sm:text-sm"
           >
             Browse Archive
           </Link>
           <Link
             href="/connections-difficulty"
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400 sm:text-sm"
           >
             Difficulty Guide
           </Link>
           <Link
             href="/connections-patterns"
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+            className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400 sm:text-sm"
           >
             Study Patterns
           </Link>
         </div>
-      </header>
-
-      {/* Game Area */}
-      <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
-        <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
-          Choose Your Difficulty
-        </h2>
-        <p className="text-center text-xs text-muted-foreground mb-6">
-          Select a level below to start practicing with a random puzzle from
-          the archive
-        </p>
-        <PracticeGame puzzles={allPuzzles} />
-      </section>
+      </nav>
 
       {/* ── SEO Content Sections ── */}
 
       {/* Why Practice */}
-      <section className="mt-12">
+      <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Why Practice Mode Makes You a Better Player
+          Why NYT Connections Practice Mode Makes You a Stronger Solver
         </h2>
         <p className="mt-3 text-muted-foreground">
-          Playing one puzzle a day gives you exposure, but targeted practice
-          gives you skill. Here is why dedicated practice sessions change the
-          way you approach each board.
+          Playing a single daily grid gives you routine, while structured NYT
+          Connections practice builds lasting skill. Here is why using this
+          Connections practice tool to play Connections unlimited reshapes how
+          you read every 4×4 grid.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           {PRACTICE_BENEFITS.map((benefit) => (
@@ -294,12 +308,12 @@ export default async function ConnectionsPracticePage({
       {/* Difficulty Guide */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Understanding Difficulty Levels
+          Difficulty Levels Inside NYT Connections Practice Mode
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Not all Connections puzzles are equal. Our practice mode sorts the
-          full archive into three difficulty tiers based on what makes boards
-          genuinely hard to solve.
+          Not all archive grids test the same skills. Our NYT Connections
+          practice mode groups every board into three tiers so you can play
+          Connections unlimited at the exact challenge level you want.
         </p>
         <div className="mt-6 space-y-4">
           {DIFFICULTY_GUIDE.map((item) => (
@@ -325,11 +339,12 @@ export default async function ConnectionsPracticePage({
       {/* Practice Strategy */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How to Practice Effectively
+          How to Get the Most Out of Connections Practice
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Random playing helps, but structured practice helps more. Use these
-          frameworks to get the most out of each session.
+          Casual rounds are fun, yet deliberate NYT Connections practice
+          produces far quicker win-rate gains. Follow these three routines when
+          you play Connections unlimited.
         </p>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {STRATEGY_CARDS.map((card) => (
@@ -359,20 +374,20 @@ export default async function ConnectionsPracticePage({
       {/* Practice vs Daily Play */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Practice Mode vs. Daily Puzzle
+          NYT Connections Practice Mode vs. Daily Puzzle
         </h2>
         <div className="mt-4 rounded-xl border border-border bg-card overflow-hidden">
           <div className="grid grid-cols-3 bg-muted/30 p-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <span>Feature</span>
-            <span className="text-center">Practice Mode</span>
+            <span className="text-center">Connections Practice</span>
             <span className="text-center">Daily Puzzle</span>
           </div>
           {[
-            ["Puzzle selection", "Choose by difficulty", "One puzzle per day"],
-            ["Time pressure", "None — play at your pace", "New puzzle at midnight ET"],
-            ["Attempts", "Unlimited replays", "One shot per day"],
-            ["Best for", "Building skill", "Testing skill"],
-            ["Hints available", "Via hint page link", "Progressive hints"],
+            ["Puzzle selection", "Filter Easy, Medium, Hard, or Random", "One live board per day"],
+            ["Time pressure", "None — play Connections unlimited at your pace", "New board at midnight ET"],
+            ["Attempts", "Unlimited boards & instant new deals", "One official shot per day"],
+            ["Best for", "Building pattern recognition", "Testing your daily streak"],
+            ["Hints available", "Built-in spoiler-free practice hints", "Daily progressive hints"],
           ].map(([feature, practice, daily]) => (
             <div
               key={feature}
@@ -393,43 +408,43 @@ export default async function ConnectionsPracticePage({
       {/* Common Mistakes in Practice */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Common Practice Mistakes to Avoid
+          Common Connections Practice Mistakes to Avoid
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Practice only helps if you practice well. Avoid these habits that
-          feel productive but do not actually improve your game.
+          Even when you play Connections unlimited, certain habits slow down
+          real improvement. Avoid these four traps during NYT Connections
+          practice.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-red-100 bg-card p-5 dark:border-red-900/30">
             <h3 className="font-heading text-sm font-bold text-red-600 dark:text-red-400 mb-2">
-              Rushing Through Puzzles
+              Rushing Through Practice Boards
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Speed matters less than accuracy. If you are clicking random
-              groups without reading the full board first, you are training bad
-              habits. Slow down, scan all 16 words, and pick your most
-              confident group before submitting.
+              Accuracy beats speed in NYT Connections practice mode. Clicking
+              tentative sets without reading all 16 words trains impulsive
+              guessing. Scan the full grid and prove your first group cleanly
+              before submitting.
             </p>
           </div>
           <div className="rounded-xl border border-red-100 bg-card p-5 dark:border-red-900/30">
             <h3 className="font-heading text-sm font-bold text-red-600 dark:text-red-400 mb-2">
-              Only Playing Easy Mode
+              Staying Only on Easy Mode
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Easy puzzles build confidence, but they do not prepare you for
-              the boards that actually cause losses. Once you can clear easy
-              boards consistently, push into medium and hard to grow.
+              Easy rounds build early confidence in Connections practice, yet
+              they rarely feature five-word red herrings. Once you solve Easy
+              boards cleanly, switch to Medium and Hard to grow.
             </p>
           </div>
           <div className="rounded-xl border border-red-100 bg-card p-5 dark:border-red-900/30">
             <h3 className="font-heading text-sm font-bold text-red-600 dark:text-red-400 mb-2">
-              Skipping the Review
+              Skipping the Post-Game Check
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Finishing a puzzle and immediately jumping to the next one means
-              you miss the learning step. Take 30 seconds to look at the
-              groups you got wrong and understand why those words belonged
-              together.
+              Dealing a new board immediately skips the best learning step of
+              NYT Connections practice. Spend twenty seconds inspecting any
+              missed group to see which decoy fooled you.
             </p>
           </div>
           <div className="rounded-xl border border-red-100 bg-card p-5 dark:border-red-900/30">
@@ -437,10 +452,10 @@ export default async function ConnectionsPracticePage({
               Ignoring the Purple Group
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Many players solve yellow, green, and blue by process of
-              elimination and never study what made the purple group work. Hard
-              puzzles are decided by the purple group — pay attention to it
-              even when you get it right.
+              Clearing yellow, green, and blue often leaves purple by
+              elimination—so solvers skip reading why those four words connect.
+              Inspect every purple title during Connections practice to sharpen
+              your wordplay radar.
             </p>
           </div>
         </div>
@@ -449,22 +464,21 @@ export default async function ConnectionsPracticePage({
       {/* From Practice to Mastery */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          From Practice to Mastery
+          Four Stages of NYT Connections Practice Mastery
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          There is a clear progression path for Connections players, and
-          practice mode is designed to accelerate each stage.
+          Use this four-step progression inside NYT Connections practice mode to
+          move smoothly from beginner solves to confident hard-board streaks.
         </p>
         <div className="mt-6 space-y-4">
           <div className="rounded-xl border-l-4 border-l-emerald-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Stage 1: Learn the Rules (Easy Mode)
+              Stage 1: Learn the Rhythm (Easy Mode)
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              New players should start here. The goal is not speed — it is
-              understanding the basic flow: scan, identify, submit, eliminate.
-              Easy boards build the muscle memory for starting with yellow and
-              working down.
+              New solvers should begin Connections practice here. Focus on the
+              core loop—scan, verify, submit, eliminate—until locking in yellow
+              and green feels effortless.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-amber-500 border border-border bg-card p-5">
@@ -472,10 +486,9 @@ export default async function ConnectionsPracticePage({
               Stage 2: Handle Overlap (Medium Mode)
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Intermediate players hit a wall when words start fitting multiple
-              groups. Medium mode forces you to develop the skill of
-              distinguishing a plausible connection from the correct one. This
-              is where real improvement happens.
+              Intermediate players stall when single tiles fit multiple groups.
+              Medium boards in NYT Connections practice mode train you to spot
+              five-word traps and pick the cleanest quartet.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-red-500 border border-border bg-card p-5">
@@ -483,21 +496,20 @@ export default async function ConnectionsPracticePage({
               Stage 3: Decode Wordplay (Hard Mode)
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Advanced players need to practice recognizing when a board stops
-              rewarding topic matching and starts rewarding phrasing, spelling,
-              or structural logic. Hard mode is the only way to build this
-              instinct before the daily puzzle tests it.
+              Hard boards teach you when to abandon literal definitions and
+              search for compound blanks, homophones, or hidden words. Running
+              Hard NYT Connections practice prepares you for the toughest daily
+              editions.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-blue-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Stage 4: Stay Sharp (Random Mode)
+              Stage 4: Stay Sharp (Random Unlimited Mode)
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Once you can handle all three difficulty levels, random mode
-              simulates the real daily experience — you never know what is
-              coming. Use this to maintain your edge and keep your reading
-              speed high.
+              Once all three tiers feel comfortable, play Connections unlimited
+              in Random mode to mirror real daily uncertainty and keep your
+              reading speed sharp.
             </p>
           </div>
         </div>
@@ -506,11 +518,12 @@ export default async function ConnectionsPracticePage({
       {/* CTA Banner */}
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white sm:p-8">
         <h2 className="font-heading text-lg font-bold">
-          Ready to Improve Your Daily Game?
+          Ready to Take Your Connections Practice Into Today&apos;s Board?
         </h2>
         <p className="mt-2 text-sm text-blue-100">
-          Start with a few easy puzzles, then push into medium and hard. The
-          best players treat practice as part of their daily routine.
+          Warm up in NYT Connections practice mode, then test your streak on
+          today&apos;s live puzzle with spoiler-free clues ready if you need
+          them.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -531,8 +544,12 @@ export default async function ConnectionsPracticePage({
       {/* FAQ Section */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Practice Mode FAQ
+          NYT Connections Practice Mode FAQ
         </h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Quick answers on how to play Connections unlimited, filter difficulty
+          tiers, and use built-in Connections practice hints.
+        </p>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (
             <div

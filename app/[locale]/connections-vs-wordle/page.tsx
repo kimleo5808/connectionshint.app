@@ -45,24 +45,39 @@ const COMPARISON_TABLE = [
 
 const FAQ_ITEMS = [
   {
-    question: "Which game is harder — Connections or Wordle?",
+    question: "Which game is harder in Connections vs Wordle?",
     answer:
-      "Connections has a wider difficulty range. On easy days, both games are straightforward. But on hard days, Connections is significantly more challenging because of purple group wordplay, fill-in-the-blank patterns, and deliberate misdirection between groups. Wordle difficulty is more consistent because it depends primarily on the chosen word.",
+      "In a head-to-head Connections vs Wordle matchup, Connections has a much wider difficulty swing. On straightforward boards both games feel approachable, but hard Connections editions spike sharply thanks to purple-group wordplay, fill-in-the-blank phrases, and five-word overlaps—whereas Wordle stays more consistent day to day.",
   },
   {
-    question: "Should I play Connections or Wordle first?",
+    question: "Should I play Connections or Wordle first each morning?",
     answer:
-      "Many players start with Wordle as a warm-up because it is quicker and lower-stakes. Then they move to Connections with their brain already engaged. Others prefer to tackle Connections first when they are freshest. Try both orders and see which feels better for your routine.",
+      "When deciding order in Connections vs Wordle, many daily players warm up with Wordle in two or three minutes before tackling Connections with their vocabulary already active. Others open Connections first while their lateral thinking is sharpest.",
   },
   {
-    question: "Do Connections and Wordle use the same skills?",
+    question: "Do NYT Connections vs Wordle test the same brain skills?",
     answer:
-      "They share some overlap — both require strong vocabulary and word awareness. But Connections emphasizes lateral thinking, categorization, and pattern recognition, while Wordle emphasizes letter-position deduction and elimination. Players who excel at one do not automatically excel at the other.",
+      "Comparing NYT Connections vs Wordle reveals two distinct cognitive workouts. Wordle emphasizes systematic letter-position deduction and elimination, while Connections rewards categorization, double meanings, cultural references, and wordplay.",
   },
   {
-    question: "Can playing Wordle help me get better at Connections?",
+    question: "Can playing Wordle help me improve at Connections?",
     answer:
-      "Yes, indirectly. Wordle builds vocabulary awareness and forces you to think about words from multiple angles. This broader word awareness helps when Connections uses double-meaning words or structural patterns. Our site also offers Wordle-style games in different word lengths to help you practice.",
+      "Yes. Regular Wordle play sharpens spelling awareness, uncommon letter patterns, and broad vocabulary—skills that carry over directly when Connections hides anagrams, silent letters, or homophones inside purple groups.",
+  },
+  {
+    question: "Which is faster to finish: Connections vs Wordle?",
+    answer:
+      "Wordle is usually quicker in Connections vs Wordle comparisons, averaging 2 to 5 minutes per board. Connections commonly takes 5 to 15 minutes because reading all 16 words and resolving overlapping red herrings rewards slower deliberation.",
+  },
+  {
+    question: "How do streaks and Bots differ in NYT Connections vs Wordle?",
+    answer:
+      "WordleBot grades guesses on skill and luck across six attempts and tracks Hard Mode streaks. Connections Bot grades solve accuracy out of 99, tracks daily win streaks, and rewards Reverse Rainbows (solving purple through yellow in descending order).",
+  },
+  {
+    question: "Are both NYT Connections and Wordle free to play daily?",
+    answer:
+      "Yes. Both daily editions in the NYT Connections vs Wordle lineup remain free to play each day on web and mobile, while archive access requires a Games subscription—or you can practice unlimited past boards right here on ConnectionsHint.",
   },
 ];
 
@@ -79,14 +94,14 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Comparison",
-    title: "Connections vs Wordle — Which NYT Game Is Right for You?",
+    title: "NYT Connections vs Wordle — Full Side-by-Side Comparison",
     description:
-      "Compare NYT Connections and Wordle side by side. Difficulty, time investment, strategy depth, and which game suits your play style. Includes tips for excelling at both.",
+      "Compare NYT Connections vs Wordle side by side: difficulty, rules, strategy depth, time investment, and daily routines. See how Connections vs Wordle compare.",
     keywords: [
       "connections vs wordle",
+      "nyt connections vs wordle",
       "nyt connections or wordle",
       "connections wordle comparison",
-      "which nyt game is harder",
       "connections vs wordle difficulty",
       "nyt word games compared",
     ],
@@ -113,7 +128,7 @@ export default async function ConnectionsVsWordlePage({
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Connections vs Wordle",
+            name: "NYT Connections vs Wordle",
             url: `${BASE_URL}/connections-vs-wordle`,
           },
         ])}
@@ -124,15 +139,15 @@ export default async function ConnectionsVsWordlePage({
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
           <Gamepad2 className="h-4 w-4" />
-          <span>Game Comparison</span>
+          <span>NYT Word Game Comparison</span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections vs Wordle
+          NYT Connections vs Wordle
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Two daily word games from the New York Times, two very different
-          challenges. Here is how they compare and which one suits your play
-          style.
+          Two iconic daily word puzzles from The New York Times, two very
+          different mental workouts. Compare Connections vs Wordle on rules,
+          difficulty, strategy depth, and streaks.
         </p>
       </header>
 
@@ -219,7 +234,7 @@ export default async function ConnectionsVsWordlePage({
       {/* Key Differences */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Key Differences Between Connections and Wordle
+          Key Differences in NYT Connections vs Wordle
         </h2>
         <div className="mt-6 space-y-4">
           <div className="rounded-xl border-l-4 border-l-blue-500 border border-border bg-card p-5">
@@ -227,64 +242,130 @@ export default async function ConnectionsVsWordlePage({
               Skill Type: Categorization vs. Deduction
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Connections is fundamentally a categorization game. You need to
-              see relationships between words, recognize patterns, and handle
-              deliberate misdirection. Wordle is a deduction game — you
-              eliminate letter positions systematically until you find the
-              answer. These are genuinely different cognitive skills, which is
-              why some players dominate one game but struggle with the other.
+              The biggest divide in Connections vs Wordle is cognitive style.
+              Connections is fundamentally a categorization and lateral-thinking
+              puzzle where you separate overlapping meanings and deliberate red
+              herrings. Wordle is a pure deduction puzzle where you eliminate
+              letter positions turn by turn. Because NYT Connections vs Wordle
+              tap different mental muscles, players who crush one often find the
+              other surprisingly tricky.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-amber-500 border border-border bg-card p-5">
             <h3 className="font-heading text-base font-bold text-foreground mb-2">
-              Time Investment
+              Time Investment in Connections vs Wordle
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Wordle is a 2-5 minute commitment. You can play it waiting for
-              coffee to brew. Connections demands more — a typical solve takes
-              5-15 minutes, and hard boards can take longer if you are using
-              progressive hints or doing post-game review. If you only have a
-              few minutes, Wordle fits better. If you want a deeper challenge,
-              Connections delivers.
+              Wordle fits into a 2–5 minute coffee break. Connections typically
+              demands 5–15 minutes, and tough boards can stretch longer when you
+              sketch overlapping groups or test tricky purple hypotheses. In a
+              quick-break matchup of Connections vs Wordle, Wordle wins on
+              speed while Connections wins on deeper reflection.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-purple-500 border border-border bg-card p-5">
             <h3 className="font-heading text-base font-bold text-foreground mb-2">
-              Difficulty Curve
+              Difficulty Curve and Variance
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Wordle difficulty is relatively consistent — some words are
-              harder to guess than others, but the format does not change.
-              Connections has massive difficulty swings. An easy board with
-              four direct topic categories feels trivial, while a hard board
-              with fill-in-the-blank phrases and wordplay-driven purple groups
-              can stump even experienced players. This variance is what makes
-              Connections addictive for competitive players.
+              When players debate Connections vs Wordle difficulty, variance is
+              the deciding factor. Wordle stays relatively steady—even rare
+              consonant clusters follow the same six-guess rules. Connections
+              swings dramatically from breezy synonym sets to abstract wordplay
+              and fill-in-the-blank purple groups that can end a long streak in
+              four quick errors.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-emerald-500 border border-border bg-card p-5">
             <h3 className="font-heading text-base font-bold text-foreground mb-2">
-              Social Sharing
+              Social Sharing and Post-Game Debate
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Both games have spoiler-free sharing formats. Wordle&apos;s colored
-              grid shows your guess path. Connections shows the order you
-              solved the groups and your mistake count. Connections results
-              tend to generate more discussion because the groups themselves
-              are debatable — &ldquo;I would never have grouped those
-              together&rdquo; is a common reaction that Wordle does not produce.
+              Both titles in NYT Connections vs Wordle popularized spoiler-free
+              emoji grids. Wordle&apos;s squares show how efficiently you
+              converged on one secret word, while Connections grids show solve
+              order, one-away near misses, and Reverse Rainbows—often sparking
+              livelier group-chat debates over clever or controversial links.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Round Walkthrough Comparison */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          How a Round Plays Out: Connections vs Wordle Turn by Turn
+        </h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            Comparing Connections vs Wordle turn by turn explains why each game
+            creates its own tension. In Wordle, your first move is a strategic
+            information probe—opening with common vowels and consonants like
+            CRANE or SLATE to light up yellow and green clues immediately. Every
+            guess narrows the remaining word pool cleanly and explicitly.
+          </p>
+          <p>
+            In Connections, your first move carries much higher risk because you
+            only get four mistakes total. Rather than probing blindly, strong
+            solvers scan all 16 words first, map out at least two complete
+            groups mentally, and resolve five-word overlaps before submitting.
+            While Wordle rewards progressive narrowing, Connections rewards
+            upfront holistic planning across the entire grid.
+          </p>
+          <p>
+            Feedback also works differently in NYT Connections vs Wordle. Wordle
+            tells you the exact status of every single letter on every turn.
+            Connections gives minimal feedback—either a clean solve, a plain
+            miss, or the infamous{" "}
+            <Link href="/guides/connections-one-away" className="text-blue-600 hover:underline dark:text-blue-400">
+              One Away banner
+            </Link>{" "}
+            that confirms three matches without naming the outsider.
+          </p>
+        </div>
+      </section>
+
+      {/* Streaks & Bots */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          Streaks, Stats, and Bots in Connections vs Wordle
+        </h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            Competitive players love tracking long-term records in both
+            Connections vs Wordle. Wordle players chase 100% win rates, low
+            guess averages, and Hard Mode streaks where every revealed clue must
+            be reused. Connections players track win streaks in tools like our{" "}
+            <Link href="/connections-streak" className="text-blue-600 hover:underline dark:text-blue-400">
+              Connections streak tracker
+            </Link>
+            , chase zero-mistake perfect boards, and attempt{" "}
+            <Link href="/connections-reverse-rainbow" className="text-blue-600 hover:underline dark:text-blue-400">
+              Reverse Rainbows
+            </Link>{" "}
+            by submitting purple, blue, green, and yellow in reverse order.
+          </p>
+          <p>
+            Both games also pair with official companion bots that benchmark
+            your solve against global averages. If you enjoy dissecting emoji
+            grids after comparing NYT Connections vs Wordle with friends, paste
+            your daily grid into our{" "}
+            <Link href="/connections-results" className="text-blue-600 hover:underline dark:text-blue-400">
+              Connections results analyzer
+            </Link>{" "}
+            to inspect solve order and near misses without spoilers.
+          </p>
         </div>
       </section>
 
       {/* Which Game Should You Play */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Which Game Should You Play?
+          Connections vs Wordle: Which Game Fits You Best?
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Your ideal game depends on what you enjoy most about word puzzles.
+          Choosing between Connections vs Wordle depends on the kind of daily
+          challenge you enjoy most.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
@@ -365,11 +446,11 @@ export default async function ConnectionsVsWordlePage({
       {/* Tips for Both */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Tips for Excelling at Both Games
+          Tips for Excelling at NYT Connections vs Wordle
         </h2>
         <p className="mt-2 text-muted-foreground">
-          While the games test different skills, these cross-game strategies
-          improve your performance in both.
+          Even though Connections vs Wordle test distinct skills, these four
+          habits raise your win rate in both games.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
@@ -378,18 +459,19 @@ export default async function ConnectionsVsWordlePage({
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
               Read widely and pay attention to words with multiple meanings.
-              In Wordle, a larger vocabulary means more guess options. In
-              Connections, it means recognizing double-meaning traps faster.
+              In Wordle, a larger vocabulary unlocks sharper candidate words. In
+              Connections, it helps you catch double-meaning traps faster.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Think Before You Act
+              Think Before You Submit
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              In Wordle, your first guess matters. In Connections, your first
-              submitted group matters. In both cases, impulsive action leads
-              to wasted attempts. Train the habit of pausing before committing.
+              In Wordle, every guess should eliminate high-value letters. In
+              Connections, your first group should be airtight. In both halves
+              of NYT Connections vs Wordle, pausing for ten seconds prevents
+              avoidable mistakes.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
@@ -397,21 +479,21 @@ export default async function ConnectionsVsWordlePage({
               Use Elimination Strategically
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Wordle is explicit about elimination (gray letters). Connections
-              is implicit — once you solve a group, the remaining words narrow
-              down. In both games, using what you have already learned to
-              constrain future guesses is the path to consistency.
+              Wordle makes elimination explicit with gray tiles, while
+              Connections uses implicit elimination every time four words leave
+              the board. Tracking what cannot fit is key in both Connections vs
+              Wordle.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/40">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Review Your Results Daily
+              Review Your Daily Results
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              After each game, ask what you could have done differently. In
-              Wordle, was there a better starting word? In Connections, did
-              you miss a pattern? This 30-second review compounds over weeks
-              into real skill improvement.
+              After finishing each puzzle, take 30 seconds to inspect what
+              tripped you up—whether an awkward Wordle letter pattern or a
+              tricky Connections purple category. Small daily takeaways compound
+              rapidly.
             </p>
           </div>
         </div>
@@ -420,17 +502,17 @@ export default async function ConnectionsVsWordlePage({
       {/* Recommended Daily Routine */}
       <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
         <h2 className="font-heading text-2xl font-bold text-foreground mb-4">
-          The Ideal Daily Puzzle Routine
+          The Ideal Daily Connections vs Wordle Routine
         </h2>
         <p className="text-sm text-muted-foreground mb-6">
-          If you want to play both games daily, this order maximizes your
-          performance and enjoyment.
+          Playing both NYT Connections vs Wordle every morning works best in
+          this three-step order.
         </p>
         <div className="space-y-4">
           {[
-            { step: "1", title: "Wordle (2-3 min)", desc: "Quick warm-up. Gets your word brain active without heavy cognitive load." },
-            { step: "2", title: "Connections (5-15 min)", desc: "Main challenge. Play while your mind is fresh and primed from Wordle." },
-            { step: "3", title: "Review (2 min)", desc: "Check what you missed in both games. This is where improvement happens." },
+            { step: "1", title: "Wordle (2–3 min)", desc: "Quick warm-up. Gets your word brain active without heavy cognitive load." },
+            { step: "2", title: "Connections (5–15 min)", desc: "Main challenge. Play while your mind is fresh and primed from Wordle." },
+            { step: "3", title: "Review (2 min)", desc: "Check what you missed in both games and log your daily Connections streak." },
           ].map((item) => (
             <div key={item.step} className="flex gap-4">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
@@ -448,7 +530,8 @@ export default async function ConnectionsVsWordlePage({
           ))}
         </div>
         <p className="mt-6 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
-          Want a head start on the Wordle half of your routine? Our sister site{" "}
+          Want a head start on the Wordle half of your Connections vs Wordle
+          routine? Our sister site{" "}
           <a
             href="https://wordlehint.info/"
             target="_blank"
@@ -465,7 +548,7 @@ export default async function ConnectionsVsWordlePage({
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Frequently Asked Questions
+          NYT Connections vs Wordle FAQ
         </h2>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (

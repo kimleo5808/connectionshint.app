@@ -9,19 +9,14 @@ import {
 } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import {
-  ArrowRight,
-  BookOpen,
   Brain,
-  ChevronRight,
   Flame,
   HelpCircle,
   Lightbulb,
-  Search,
   Shield,
   Sparkles,
   Target,
   Wrench,
-  Zap,
 } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -31,73 +26,69 @@ export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string }>;
 
-/* ------------------------------------------------------------------ */
-/*  Static data                                                        */
-/* ------------------------------------------------------------------ */
-
 const WHEN_TO_USE = [
   {
     icon: HelpCircle,
-    title: "Stuck on the Last Group",
+    title: "Stuck on the Final Eight Words",
     description:
-      "You have solved two or three groups but cannot figure out the remaining words. The solver can confirm which puzzle you are playing and give you a targeted hint for just the group you are stuck on.",
+      "When two groups are solved and eight stubborn tiles remain, this free NYT Connections solver identifies your exact board and unlocks a single light hint for just the group blocking you.",
   },
   {
     icon: Brain,
-    title: "Learning New Patterns",
+    title: "Learning Purple Wordplay Patterns",
     description:
-      "After using the solver, review the category names to understand the editor's logic. This is how you learn to recognize fill-in-the-blank, wordplay, and structural patterns for future puzzles.",
+      "After using our Connections solver, inspect the revealed category names to see how fill-in-the-blank phrases, homophones, and hidden words work—building long-term pattern intuition.",
   },
   {
     icon: Shield,
-    title: "Verifying Your Solution",
+    title: "Verifying a Tricky Past Board",
     description:
-      "Already solved the puzzle but want to check if you got the right groups? Enter the words and reveal the answers to compare against your result.",
+      "Replaying an older puzzle from a screenshot or printed worksheet? Paste the 16 words into this NYT Connections solver to verify your solution against verified archive data.",
   },
   {
     icon: Target,
-    title: "Avoiding Complete Frustration",
+    title: "Protecting a Long Win Streak",
     description:
-      "Sometimes a puzzle is just too hard. Rather than giving up entirely, use progressive hints to get a nudge in the right direction without seeing the full answer immediately.",
+      "Down to your final mistake on a red-herring board? A free NYT Connections solver lets you reveal one clue level instead of blindly burning your last guess.",
   },
 ];
 
 const HOW_IT_WORKS = [
   {
     step: "1",
-    title: "Enter Your 16 Words",
+    title: "Enter or Paste Your 16 Words",
     description:
-      "Type or paste the 16 words from your Connections board into the grid. You can paste a comma-separated list into the first field to auto-fill all words at once.",
+      "Type the 16 tiles from your board into the Connections solver grid above, or paste a comma-separated list into the first box to fill every tile automatically.",
   },
   {
     step: "2",
-    title: "We Match Your Puzzle",
+    title: "Instant Archive Board Matching",
     description:
-      "The solver instantly searches our archive of 1000+ historical puzzles to find the exact board you are playing. No AI needed — we match against real puzzle data.",
+      "This free NYT Connections solver compares your tiles directly against 1,200+ official historical boards—no AI hallucination or random guessing—to locate your exact puzzle date.",
   },
   {
     step: "3",
-    title: "Reveal Hints Progressively",
+    title: "Unlock Progressive Spoiler-Free Clues",
     description:
-      "Once matched, each of the four groups has three hint levels. Open a clue, one example word, then the category name. The four-word answer has its own reveal. Stop at whatever level you need.",
+      "Once matched, our NYT Connections solver unlocks three hint layers for every difficulty color (broad clue, one starter word, category name) plus an optional full-answer toggle.",
   },
 ];
 
 const SOLVING_WITHOUT_TOOL = [
   {
-    title: "The Elimination Method",
+    title: "Use Elimination Before Opening the Connections Solver",
     description:
-      "Start with the group you are most confident about. Once solved, the remaining 12 words become easier to sort. Each correct group simplifies the board by removing four words from consideration. By the time you reach the last group, it solves itself.",
+      "Lock in your cleanest category first. Clearing four high-confidence words immediately shrinks the board to twelve tiles, often resolving overlaps without needing an NYT Connections solver at all.",
   },
   {
-    title: "Start with Confidence, Not Speed",
+    title: "Count Candidate Words Across All 16 Tiles",
     description:
-      "Scan all 16 words before submitting anything. Identify the group where you can name all four members with high certainty. Submitting a high-confidence group first is always better than guessing a probable group — one mistake on an uncertain group wastes a valuable guess.",
+      "Before submitting—or before reaching for a free NYT Connections solver—count how many words fit your proposed theme. If five or six tiles look plausible, solve another row first to see which decoy disappears.",
   },
   {
-    title: "Look for Structural Patterns",
+    title: "Shift from Meaning to Word Structure",
     description:
-      "If no four words share an obvious topic, switch your thinking from 'what do these words mean?' to 'what do these words do?' Check for hidden words inside the letters, common prefixes or suffixes, or fill-in-the-blank phrases. The purple group often lives in this structural space.",
+      "When literal definitions stall, test compound blanks, prefixes, suffixes, and homophones. Most times players open a Connections solver, the remaining purple group is built on phrasing rather than subject matter.",
   },
 ];
 
@@ -105,60 +96,66 @@ const CONNECTION_TYPES = [
   {
     type: "Semantic Connections",
     description:
-      "Words that share a meaning or belong to the same real-world category. Examples: types of fish, Olympic sports, shades of blue. These are usually yellow or green groups and the easiest to spot.",
+      "Direct subject categories such as types of fish, Olympic sports, or shades of blue. These usually anchor yellow and green, and rarely require a Connections solver once scanned carefully.",
     examples: "BASS, TROUT, SALMON, COD → Types of Fish",
   },
   {
-    type: "Structural Connections",
+    type: "Structural & Fill-in-the-Blank Connections",
     description:
-      "Words connected by their spelling, sound, or position in a phrase rather than their meaning. Examples: words that start with 'SH', words hidden inside other words, fill-in-the-blank patterns. These are usually blue or purple groups.",
+      "Groups united by spelling, sound, or a shared missing word rather than meaning. Our NYT Connections solver is most frequently used to decode these tricky blue and purple sets.",
     examples: "___ BREAK: LUNCH, DAY, HEART, JAIL",
   },
   {
-    type: "Cultural Connections",
+    type: "Cultural & Trivia Connections",
     description:
-      "Words connected through pop culture, brand names, famous people, or shared references. Examples: Marvel characters, 90s sitcoms, or words that are also car brands. These require specific knowledge and are medium difficulty.",
+      "Pop culture references, brand models, actors, or regional slang. When one unfamiliar cultural set blocks a board, a free NYT Connections solver can nudge you toward the right reference frame.",
     examples: "FOCUS, EXPLORER, MUSTANG, ESCAPE → Ford Models",
   },
   {
-    type: "Deceptive Connections",
+    type: "Deceptive Red-Herring Connections",
     description:
-      "Words that look like they belong together by meaning but are actually connected by a completely different logic. This is the editor's favorite trick — the obvious grouping is wrong, and the real connection is hidden. Almost always the purple group.",
-    examples: "JACK, QUEEN, KING, ACE → might be cards OR names that are also royalty",
+      "Four words that look like an obvious yellow set while actually belonging to separate rows. Checking a single Connections solver clue breaks that anchoring trap before you lose all four lives.",
+    examples: "JACK, QUEEN, KING, ACE → Cards vs. royal terms or idioms",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "How does the Connections solver work?",
+    question: "How does this free NYT Connections solver work?",
     answer:
-      "The solver matches the 16 words you enter against our complete archive of NYT Connections puzzles. When it finds a match, it provides progressive hints for each of the four groups — starting with vague clues and building to full answers. It does not use AI or guessing; it uses actual puzzle data.",
+      "This free NYT Connections solver matches the 16 words you enter directly against our verified archive of 1,200+ official NYT Connections puzzles. Because it matches real puzzle data instead of guessing with AI, every clue and category returned by the Connections solver is 100% accurate.",
   },
   {
-    question: "Will the solver work for today's puzzle?",
+    question: "Does the NYT Connections solver work for today's live puzzle?",
     answer:
-      "Yes, as long as today's puzzle has been added to our database. Our puzzle updater runs daily, so today's puzzle should be available shortly after it goes live at midnight ET. If the solver cannot find a match, the puzzle may not have been indexed yet — try again in a few hours.",
+      "Yes. Our archive updates automatically right after each midnight ET release, so the NYT Connections solver matches today's board as well as yesterday's and every past puzzle since launch.",
   },
   {
-    question: "What if I have a typo in one of my words?",
+    question: "Can this Connections solver handle typos or missing words?",
     answer:
-      "The solver has some tolerance for errors — it can match your puzzle even if 1-2 words are slightly different. However, for best results, double-check your spelling against the words shown on the NYT Connections board.",
+      "Yes. Even if one or two tiles contain a minor spelling slip—or you only remember most of the board—our Connections solver tolerates small mismatches and finds the closest verified edition.",
   },
   {
-    question: "Is using a solver cheating?",
+    question: "Will using the free NYT Connections solver spoil all four answers?",
     answer:
-      "That depends on your goals. If you are playing competitively, using a solver defeats the purpose. But if you are stuck, frustrated, or trying to learn, progressive hints are a better alternative than giving up entirely. The solver is designed to help you learn — use the vague hints first and only reveal answers as a last resort.",
+      "No. Every group returned by this free NYT Connections solver stays collapsed behind progressive hint buttons, so you can read a gentle Level 1 clue for one color without exposing the rest of the board.",
   },
   {
-    question: "Can I use this for past puzzles?",
+    question: "When should I use a Connections solver instead of the Scratchpad?",
     answer:
-      "Absolutely. The solver searches the entire archive, so you can enter words from any historical puzzle. This is useful for reviewing old boards, practicing, or helping someone who is playing a past puzzle.",
+      "Use the Connections Scratchpad when you want to drag and group your 16 words manually with zero clues. Switch to this NYT Connections solver when you want verified progressive hints or a final answer check.",
+  },
+  {
+    question: "Can I use the Connections solver for older archive puzzles?",
+    answer:
+      "Absolutely. Because the Connections solver indexes the entire classic NYT archive from June 2023 onward, you can paste words from any past date, printable sheet, or friend's screenshot.",
+  },
+  {
+    question: "Is this NYT Connections solver free to use?",
+    answer:
+      "Yes. Our free NYT Connections solver requires no account, has no daily lookup limit, and works smoothly on both desktop and mobile browsers.",
   },
 ];
-
-/* ------------------------------------------------------------------ */
-/*  Metadata                                                           */
-/* ------------------------------------------------------------------ */
 
 export async function generateMetadata({
   params,
@@ -169,16 +166,16 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Solver",
-    title: "Connections Solver — Get Help Grouping Your 16 Words",
+    title: "Free NYT Connections Solver – 16-Word Puzzle Helper & Hints",
     description:
-      "Enter your 16 Connections words and get progressive hints for each group. Matches against 1000+ puzzles in our archive. Reveal as little or as much as you need.",
+      "Use our free NYT Connections solver to match your 16 words against 1,200+ boards. Get spoiler-free progressive hints with this Connections solver before revealing full answers.",
     keywords: [
+      "free NYT Connections solver",
+      "NYT Connections solver",
       "connections solver",
       "connections puzzle solver",
-      "nyt connections solver",
       "connections help tool",
       "connections word grouper",
-      "connections answer finder",
       "solve connections puzzle",
     ],
     locale: locale as Locale,
@@ -186,10 +183,6 @@ export async function generateMetadata({
     canonicalUrl: `/connections-solver`,
   });
 }
-
-/* ------------------------------------------------------------------ */
-/*  Page                                                               */
-/* ------------------------------------------------------------------ */
 
 export default async function ConnectionsSolverPage({
   params,
@@ -205,7 +198,7 @@ export default async function ConnectionsSolverPage({
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Connections Solver",
+            name: "Free NYT Connections Solver",
             url: `${BASE_URL}/connections-solver`,
           },
         ])}
@@ -216,15 +209,15 @@ export default async function ConnectionsSolverPage({
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
           <Wrench className="h-4 w-4" />
-          <span>Puzzle Solver Tool</span>
+          <span>Free NYT Connections Solver</span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections Solver
+          Free NYT Connections Solver
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Enter your 16 words and get progressive hints for each group. Start
-          with a vague clue, reveal the category name, or see the full
-          answer — you control how much help you get.
+          Enter your 16 tiles into this free NYT Connections solver to match
+          your board against 1,200+ verified puzzles and unlock spoiler-free
+          progressive hints one group at a time.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
@@ -232,6 +225,12 @@ export default async function ConnectionsSolverPage({
             className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
           >
             Today&apos;s Hints
+          </Link>
+          <Link
+            href="/connections-scratchpad"
+            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+          >
+            Board Scratchpad
           </Link>
           <Link
             href="/connections-practice"
@@ -251,14 +250,23 @@ export default async function ConnectionsSolverPage({
       {/* Solver Tool */}
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
         <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
-          Enter Your Puzzle Words
+          Enter Your 16 Words in the Connections Solver
         </h2>
         <p className="text-center text-xs text-muted-foreground mb-6">
-          Type the 16 words from your Connections board, then click &ldquo;Find
-          My Puzzle&rdquo; for progressive hints
+          Type or paste the 16 tiles from your board, then click &ldquo;Find My
+          Puzzle&rdquo; for verified NYT Connections solver hints
         </p>
         <ConnectionsSolver today={editionDate()} puzzles={allPuzzles} />
-        <p className="mt-4 text-sm"><Link href="/connections-scratchpad" className="font-semibold text-primary underline underline-offset-4">Arrange the tiles on a Connections scratchpad</Link> to test your own groups before opening any hints.</p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Want to sort tiles manually first?{" "}
+          <Link
+            href="/connections-scratchpad"
+            className="font-semibold text-primary underline underline-offset-4"
+          >
+            Arrange the tiles on our Connections scratchpad
+          </Link>{" "}
+          before opening any Connections solver clues.
+        </p>
       </section>
 
       {/* ── SEO Content ── */}
@@ -266,10 +274,11 @@ export default async function ConnectionsSolverPage({
       {/* How It Works */}
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How the Connections Solver Works
+          How This Free NYT Connections Solver Works
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Three simple steps from stuck to solved — or at least, un-stuck.
+          Three fast steps from stalled board to verified progressive clues
+          using our NYT Connections solver.
         </p>
         <div className="mt-6 space-y-4">
           {HOW_IT_WORKS.map((item) => (
@@ -290,14 +299,64 @@ export default async function ConnectionsSolverPage({
         </div>
       </section>
 
+      {/* Tool Comparison */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          NYT Connections Solver vs. Scratchpad vs. Daily Hints
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          Pick the right helper depending on how much guidance you want on
+          today&apos;s or an archived puzzle.
+        </p>
+        <div className="mt-5 rounded-xl border border-border bg-card overflow-hidden">
+          <div className="grid grid-cols-3 bg-muted/30 p-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            <span>Tool</span>
+            <span>Best Situation</span>
+            <span>Spoiler Level</span>
+          </div>
+          {[
+            [
+              "Free NYT Connections Solver",
+              "You have 16 tiles from any date and want exact board matching",
+              "Layered (you choose per color)",
+            ],
+            [
+              "Connections Scratchpad",
+              "You want to drag words into draft rows by yourself",
+              "Zero spoilers (manual workspace)",
+            ],
+            [
+              "Today's Hint Page",
+              "You are playing today's live NYT board and want quick clues",
+              "Progressive hints + trap alert",
+            ],
+            [
+              "Connections Word Finder",
+              "You only remember 1 or 2 words from an old puzzle",
+              "Collapsed per matching puzzle",
+            ],
+          ].map(([tool, best, spoiler]) => (
+            <div
+              key={tool}
+              className="grid grid-cols-3 gap-2 border-t border-border p-3 text-sm"
+            >
+              <span className="font-semibold text-foreground">{tool}</span>
+              <span className="text-muted-foreground">{best}</span>
+              <span className="text-muted-foreground">{spoiler}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* When to Use */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          When to Use a Solver
+          When to Use a Connections Solver
         </h2>
         <p className="mt-2 text-muted-foreground">
-          A solver is a tool, not a crutch. Here are the scenarios where it
-          adds the most value to your experience.
+          A free NYT Connections solver works best as a learning companion
+          rather than an instant shortcut. These four scenarios deliver the
+          highest value.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {WHEN_TO_USE.map((item) => (
@@ -320,11 +379,11 @@ export default async function ConnectionsSolverPage({
       {/* Solving Without a Tool */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Solving Connections Without a Tool
+          Strategies to Try Before Using a Connections Solver
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Before reaching for the solver, try these strategies that
-          experienced players use to work through difficult boards.
+          Before entering your grid into our NYT Connections solver, run these
+          three checks to see if the remaining groups unlock naturally.
         </p>
         <div className="mt-6 space-y-4">
           {SOLVING_WITHOUT_TOOL.map((item) => (
@@ -346,11 +405,11 @@ export default async function ConnectionsSolverPage({
       {/* Understanding Connection Types */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Understanding Connection Types
+          Four Group Types Decoded by Our NYT Connections Solver
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Knowing the four types of connections that NYT uses helps you
-          approach each board more systematically.
+          Understanding the four logic styles that appear in our Connections
+          solver results helps you spot them faster without hints tomorrow.
         </p>
         <div className="mt-6 space-y-4">
           {CONNECTION_TYPES.map((item) => (
@@ -372,14 +431,48 @@ export default async function ConnectionsSolverPage({
         </div>
       </section>
 
+      {/* Input & Troubleshooting Tips */}
+      <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          Tips for Faster Board Matching &amp; Clean Input
+        </h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            To get an immediate match on the first click, copy or type every
+            word exactly as it appears on the 4×4 grid, including multi-word
+            phrases such as &ldquo;CALLING CARD&rdquo; or &ldquo;WATER
+            COOLER.&rdquo; Capitalization and extra spaces do not matter, and
+            you can paste a comma-separated list straight into the first tile
+            field to populate all sixteen boxes in one step.
+          </p>
+          <p>
+            If a board does not match right away, double-check three common
+            details: first, confirm you did not drop a plural &ldquo;S&rdquo; or
+            hyphen inside a compound phrase; second, verify whether you are
+            playing a custom friend-made grid or Sports Edition rather than a
+            classic daily edition; third, if it is just past midnight Eastern
+            Time, give the daily index a few minutes to publish the brand-new
+            grid.
+          </p>
+          <p>
+            Once your board appears, resist the impulse to click Show Full
+            Answer across all four rows at once. Start by opening Level 1 on the
+            single color blocking your progress—usually Blue or Purple—then
+            return to your game tab and try finishing the remaining tiles on
+            your own. Treating layered clues as a diagnostic nudge turns tough
+            boards into lasting pattern memory instead of one-off lookups.
+          </p>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white sm:p-8">
         <h2 className="font-heading text-lg font-bold">
-          Want to Solve Without Help?
+          Ready to Practice Without a Connections Solver?
         </h2>
         <p className="mt-2 text-sm text-blue-100">
-          Build your skills with practice mode or study category patterns to
-          become a more independent solver.
+          Sharpen your pattern instincts in unlimited practice mode or browse
+          common category themes across the archive.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -400,8 +493,12 @@ export default async function ConnectionsSolverPage({
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Solver FAQ
+          Free NYT Connections Solver FAQ
         </h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Common questions about matching boards, typo tolerance, and using our
+          Connections solver without spoiling the puzzle.
+        </p>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (
             <div
@@ -422,7 +519,7 @@ export default async function ConnectionsSolverPage({
       {/* Related */}
       <section className="mt-10 border-t border-border pt-8">
         <h2 className="font-heading text-xl font-bold text-foreground">
-          More Tools & Resources
+          More Tools &amp; Resources
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[

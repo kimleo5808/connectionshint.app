@@ -34,25 +34,48 @@ const STREAK_TIPS = [
     icon: Clock,
     title: "Play at the Same Time Every Day",
     description:
-      "Building a habit around a consistent time — morning coffee, lunch break, or evening wind-down — makes it much harder to forget a day. Streaks break more often from missed days than from losses.",
+      "Building a habit around a consistent time — morning coffee, lunch break, or evening wind-down — keeps your daily chain alive. A winning run breaks far more often from forgotten days than from tough purple groups.",
   },
   {
     icon: Target,
     title: "Use Hints Before Wasting Guesses",
     description:
-      "There is no shame in using progressive hints. A win with hints still counts, and it is better than a loss from blind guessing. Preserve your streak by playing smart, not fast.",
+      "There is no shame in checking progressive clues when two mistakes remain. A win with hints still protects your Connections streak, and careful deduction beats blind guessing every single time.",
   },
   {
     icon: Lightbulb,
     title: "Review Every Loss Immediately",
     description:
-      "After a loss, spend 30 seconds looking at the groups you missed. Understanding why you got a word wrong is the single fastest way to avoid repeating the same mistake tomorrow.",
+      "After a loss interrupts your daily run, spend 30 seconds studying the categories you missed. Spotting why a red herring fooled you prevents repeating the exact same error tomorrow.",
   },
   {
     icon: Zap,
     title: "Start with Your Strongest Group",
     description:
-      "Do not guess randomly. Scan all 16 words, find the group you are most confident about, and submit that first. Each correct group reduces the board and makes the remaining groups easier to see.",
+      "Scan all 16 tiles before submitting anything. Locking in your highest-confidence quartet shrinks the grid to 12 words and safeguards your daily record from early one-away slips.",
+  },
+];
+
+const STREAK_TRAPS = [
+  {
+    title: "The Five-Word Overlap Trap",
+    description:
+      "Many boards plant five valid tiles for one theme—such as five fruits or five sports terms. Submitting four too early can burn two lives and threaten your win record. Always find where the fifth tile belongs before pressing Submit.",
+  },
+  {
+    title: "Rushing the Yellow Category",
+    description:
+      "Long-streak players often lose focus on seemingly easy yellow words. Confirm that all four words share the exact same part of speech and level of specificity rather than a loose story.",
+  },
+  {
+    title: "Midnight Time-Zone Cutoffs",
+    description:
+      "Official puzzles roll over at midnight local time. Logging each finished board inside our Connections streak tracker right after you win prevents accidentally skipping a calendar day when traveling or playing late.",
+  },
+  {
+    title: "Guessing on Tilt After One Away",
+    description:
+      "Seeing One Away twice can push players into rapid trial-and-error swaps. Step away for two minutes, test an unrelated quartet first, or sketch the remaining eight words in our scratchpad to rescue your active chain.",
   },
 ];
 
@@ -60,57 +83,67 @@ const MILESTONE_LEVELS = [
   {
     days: 7,
     title: "One Week",
-    description: "You have established a daily routine. The habit is forming.",
+    description: "Seven consecutive wins prove your daily routine is sticking and your opening board scan is becoming automatic.",
     badge: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
   },
   {
     days: 30,
     title: "One Month",
     description:
-      "A full month of daily Connections. Your pattern recognition is meaningfully sharper than when you started.",
+      "A 30-day NYT Connections streak covers a full cycle of yellow, green, blue, and tricky purple wordplay twists. Your pattern recognition is noticeably sharper.",
     badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300",
   },
   {
     days: 100,
-    title: "Century Club",
+    title: "100-Day Century Club",
     description:
-      "100 consecutive days. You have seen enough boards to recognize most category types on sight. Purple groups are no longer a surprise — they are a familiar challenge.",
+      "Reaching 100 straight wins puts you among dedicated daily solvers who spot fill-in-the-blank phrases, homophones, and five-word decoys on sight.",
     badge: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300",
   },
   {
     days: 365,
     title: "Full Year",
     description:
-      "365 days of Connections. You are in the top fraction of a percent of all players. Every pattern, trap, and editorial tendency is familiar territory.",
+      "365 consecutive wins logged in your daily calendar represent elite consistency across every holiday theme, pop-culture reference, and purple trap of the year.",
     badge: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "Where is my streak data stored?",
+    question: "Where is my Connections streak tracker data stored?",
     answer:
-      "Your streak data is stored entirely in your browser's localStorage. It never leaves your device and is not sent to any server. This means your data is private, but it also means clearing your browser data or switching devices will reset your tracker.",
+      "All daily records stay strictly inside your browser's localStorage and never leave your device. Your calendar remains completely private, though clearing site storage or switching browsers will start a blank log.",
   },
   {
-    question: "How do I mark a day's result?",
+    question: "How do I log a daily result on the calendar?",
     answer:
-      "Click any day on the calendar to cycle through the result types: Perfect (0 mistakes, shown as green with a star), Win (1+ mistakes, shown as blue with a checkmark), Loss (shown as red with an X), and Clear (removes the entry). Click the same day multiple times to cycle through all options.",
+      "Click any calendar date in the Connections streak tracker above to cycle through Perfect (0 mistakes, green star), Win (1–3 mistakes, blue check), Loss (red X), or Clear. Click again anytime to adjust a day's status.",
   },
   {
-    question: "What counts as a 'perfect' game?",
+    question: "What counts as a perfect game?",
     answer:
-      "A perfect game means you solved all four groups without making any mistakes — zero wrong guesses. This is the highest achievement in Connections and is tracked separately from regular wins.",
+      "A perfect game means solving all four categories with zero mistakes—four clean submissions in a row. Our calendar logs perfect solves separately so you can watch both your overall win rate and flawless-board percentage climb.",
   },
   {
-    question: "Does my streak break if I lose?",
+    question: "Does a loss reset my active streak to zero?",
     answer:
-      "In our tracker, only wins (perfect or regular) count toward your streak. A loss breaks the streak. This is intentional — the goal is to build consistent solving ability, not just consistent playing.",
+      "Yes. In both the official NYT Games app and our Connections streak tracker, only wins (perfect or regular) extend your active run. A loss or skipped calendar day resets your current chain while preserving your all-time longest run.",
   },
   {
-    question: "Can I edit past days?",
+    question: "Can I backfill past days into the calendar?",
     answer:
-      "Yes. Navigate to any month using the arrow buttons and click on any day to add or change its result. This lets you backfill results if you started using the tracker after you had already been playing.",
+      "Yes. Use the month arrows on the calendar to jump to earlier months and click past dates to record your historical wins and losses accurately.",
+  },
+  {
+    question: "Does this tracker sync with my NYT Games account?",
+    answer:
+      "No. This Connections streak tracker runs independently in your browser with no login required, making it ideal for players without a subscription, shared family devices, or anyone who wants an extra local backup of their daily history.",
+  },
+  {
+    question: "How can I protect my NYT Connections streak on unusually hard boards?",
+    answer:
+      "Read all 16 words before guessing, separate five-word overlaps in our Board Scratchpad, and open a gentle category hint before risking your final mistake. Practicing purple groups regularly is the fastest way to safeguard a long winning run.",
   },
 ];
 
@@ -127,14 +160,14 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Streak",
-    title: "Connections Streak Tracker — Track Your Daily Solve Record",
+    title: "NYT Connections Streak Tracker — Free Connections Streak Calendar",
     description:
-      "Track your NYT Connections daily results with an interactive calendar. Monitor your win streak, perfect games, and win rate. All data stored locally in your browser.",
+      "Use our free NYT Connections streak tracker to log daily wins, perfect games, and losses. Monitor your Connections streak calendar and win rate privately in your browser.",
     keywords: [
+      "connections streak",
       "connections streak tracker",
+      "nyt connections streak",
       "connections win streak",
-      "nyt connections tracker",
-      "connections daily record",
       "connections score tracker",
       "connections game history",
     ],
@@ -161,7 +194,7 @@ export default async function ConnectionsStreakPage({
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Streak Tracker",
+            name: "NYT Connections Streak Tracker",
             url: `${BASE_URL}/connections-streak`,
           },
         ])}
@@ -172,14 +205,15 @@ export default async function ConnectionsStreakPage({
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
           <Flame className="h-4 w-4" />
-          <span>Streak Tracker</span>
+          <span>NYT Connections Streak Calendar</span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections Streak Tracker
+          NYT Connections Streak Tracker
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Track your daily Connections results, build your win streak, and
-          watch your improvement over time. Click any day to log your result.
+          Log your daily solves in our free Connections streak tracker, monitor
+          your active NYT Connections streak, and track perfect games privately
+          in your browser.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
@@ -209,40 +243,73 @@ export default async function ConnectionsStreakPage({
       {/* Tracker */}
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
         <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
-          Your Daily Record
+          Your Daily Solve Record
         </h2>
         <p className="text-center text-xs text-muted-foreground mb-6">
-          Click any day to mark your result — data stays in your browser
+          Click any date to log Perfect, Win, or Loss — your calendar stays in this browser
         </p>
         <StreakTracker />
       </section>
 
       {/* ── SEO Content ── */}
 
-      {/* Why Track */}
+      {/* How the Tracker Works */}
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Why Tracking Your Streak Matters
+          How to Use the NYT Connections Streak Tracker
         </h2>
         <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>
-            Consistency is the difference between a player who sometimes wins
-            Connections and a player who almost always wins. Tracking your
-            daily results creates accountability — when you can see your streak
-            on a calendar, you are more motivated to play carefully and less
-            likely to rush through guesses.
+            Our Connections streak tracker turns every daily board into a clear
+            visual calendar. After finishing today&apos;s puzzle, tap the
+            current date once for a Perfect solve (zero mistakes), twice for a
+            regular Win (one to three mistakes), or three times for a Loss. Your
+            current run, all-time best chain, total games played, and win
+            percentage recalculate automatically.
           </p>
           <p>
-            The streak tracker also reveals patterns in your own performance.
-            Do you tend to lose more on certain days of the week? Are your
-            losses clustered around specific months when puzzle difficulty
-            spikes? This self-awareness helps you adjust your approach and use
-            resources like hints and practice mode more strategically.
+            Because many solvers play across browsers, incognito windows, or
+            without signing into a paid account, keeping a personal daily log
+            guarantees you never lose sight of your progress. You can also arrow
+            backward to previous months to backfill earlier results, compare
+            monthly win rates, and measure how quickly your perfect-game share
+            rises as you master new category patterns.
+          </p>
+        </div>
+      </section>
+
+      {/* Why Track */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          Why Tracking Your Daily Record Matters
+        </h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            Consistency separates a casual player who occasionally clears a
+            board from a solver who wins almost every day. Watching an active
+            NYT Connections streak grow on a calendar creates natural
+            accountability—you pause before clicking a tempting red herring and
+            double-check whether a fifth word belongs elsewhere.
           </p>
           <p>
-            Most importantly, seeing improvement over time is motivating. When
-            your win rate climbs from 60% to 80%, or your perfect game
-            frequency doubles, you have proof that your practice is paying off.
+            A visual calendar also highlights blind spots across weeks and
+            months. Do losses cluster on weekends when puzzles feature trickier
+            wordplay? Does your accuracy dip when you rush late at night?
+            Reviewing your history beside our{" "}
+            <Link href="/connections-difficulty" className="text-blue-600 hover:underline dark:text-blue-400">
+              difficulty guide
+            </Link>{" "}
+            and{" "}
+            <Link href="/connections-results" className="text-blue-600 hover:underline dark:text-blue-400">
+              result grid analyzer
+            </Link>{" "}
+            shows whether you need sharper purple recognition or better endgame
+            patience.
+          </p>
+          <p>
+            Most importantly, visible momentum keeps daily word games rewarding.
+            Seeing your win rate climb from 65% to 88%—or watching a 14-day run
+            turn into a 50-day chain—proves that structured practice pays off.
           </p>
         </div>
       </section>
@@ -250,11 +317,11 @@ export default async function ConnectionsStreakPage({
       {/* Tips to Maintain */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Tips to Maintain Your Streak
+          Tips to Protect Your NYT Connections Streak
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Building a long streak requires both skill and habits. These
-          strategies help with both.
+          Building a long Connections streak combines daily routine with smart
+          mistake management.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {STREAK_TIPS.map((tip) => (
@@ -274,54 +341,83 @@ export default async function ConnectionsStreakPage({
         </div>
       </section>
 
+      {/* Common Streak Breakers */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          Four Traps That Break a Connections Streak
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          Even veteran solvers drop a long NYT Connections streak for the same
+          avoidable reasons. Spot these warning signs early.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {STREAK_TRAPS.map((trap) => (
+            <div
+              key={trap.title}
+              className="rounded-xl border border-border bg-card p-5"
+            >
+              <h3 className="font-heading text-sm font-bold text-foreground mb-2">
+                {trap.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {trap.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* What Top Players Do */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          What Consistent Winners Do Differently
+          What Long-Streak Players Do Differently
         </h2>
         <div className="mt-6 space-y-4">
           <div className="rounded-xl border-l-4 border-l-emerald-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              They Scan Before Selecting
+              They Scan All 16 Tiles Before Selecting
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Strong players read all 16 words before touching anything. This
-              initial scan takes 15-30 seconds but prevents the most common
-              mistakes — committing to a group too early based on the first
-              few words you notice.
+              Strong solvers read every tile before clicking anything. A calm
+              20-second scan uncovers overlapping themes early and prevents the
+              hasty opening guesses that derail an NYT Connections streak.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-blue-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              They Save Purple for Last
+              They Clear Safe Groups Before Tackling Purple
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Instead of trying to figure out the hardest group, experienced
-              players clear the easier groups first. This reduces the board to
-              fewer words, making the purple group&apos;s logic much easier to see
-              through elimination.
+              Unless chasing a Reverse Rainbow, streak-focused players solve
+              their cleanest categories first. Shrinking 16 tiles to 8 exposes
+              fill-in-the-blank and hidden-word purple sets through elimination.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-amber-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              They Learn from Every Loss
+              They Audit Every Broken Connections Streak
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              After a loss, top players check which words they got wrong and
-              ask why. Was it a double-meaning word they did not consider? A
-              structural pattern they missed? This post-game review is what
-              converts losses into future wins.
+              Whenever a red X lands on the Connections streak tracker, top
+              players note which category fooled them—homophone, brand reference,
+              or five-word overlap—so the same trap never catches them twice.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-purple-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              They Use Resources Strategically
+              They Use Scratchpads and Hints Strategically
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Using hints is not cheating — it is strategy. If you are down to
-              two guesses and stuck, checking a progressive hint can save your
-              streak. The goal is learning, and learning sometimes means
-              getting a nudge in the right direction.
+              Sorting tricky words inside our{" "}
+              <Link href="/connections-scratchpad" className="text-blue-600 hover:underline dark:text-blue-400">
+                Connections scratchpad
+              </Link>{" "}
+              or opening a single nudge on{" "}
+              <Link href="/connections-hint-today" className="text-blue-600 hover:underline dark:text-blue-400">
+                today&apos;s hints
+              </Link>{" "}
+              helps turn a near-loss into a win that preserves your Connections
+              streak.
             </p>
           </div>
         </div>
@@ -330,11 +426,11 @@ export default async function ConnectionsStreakPage({
       {/* Streak Milestones */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Streak Milestones
+          Connections Streak Milestones to Aim For
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Set your sights on these goals. Each one represents a meaningful
-          level of commitment and skill.
+          Track these four benchmarks inside your Connections streak tracker as
+          your daily solving skills mature.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {MILESTONE_LEVELS.map((milestone) => (
@@ -363,11 +459,11 @@ export default async function ConnectionsStreakPage({
       {/* CTA */}
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white sm:p-8">
         <h2 className="font-heading text-lg font-bold">
-          Start Building Your Streak Today
+          Start Building Your NYT Connections Streak Today
         </h2>
         <p className="mt-2 text-sm text-blue-100">
-          Play today&apos;s puzzle, log your result above, and come back
-          tomorrow to keep the chain going.
+          Solve today&apos;s puzzle, log your result in the Connections streak
+          tracker above, and return tomorrow to keep your streak alive.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -388,7 +484,7 @@ export default async function ConnectionsStreakPage({
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Streak Tracker FAQ
+          Connections Streak Tracker FAQ
         </h2>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (

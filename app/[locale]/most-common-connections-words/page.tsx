@@ -1,10 +1,11 @@
 import { LessonPage } from "@/components/connections/lessons/LessonPage";
 import { getAllPuzzles } from "@/lib/connections-data";
 import { getWordBoards, normalizeArchiveWord, rankWords } from "@/lib/connections-word-frequency";
+import { faqPageSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import { editionDate } from "@/lib/puzzle-archive.mjs";
 import { LEVEL_COLORS, type ConnectionsLevel } from "@/types/connections";
-import { FrequencyGuide } from "./FrequencyGuide";
+import { COMMON_WORDS_FAQ, FrequencyGuide } from "./FrequencyGuide";
 import styles from "./frequency.module.css";
 
 const path = "/most-common-connections-words";
@@ -20,9 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   return constructMetadata({
     locale, page: "Word frequency", path, canonicalUrl: path,
-    title: "Most Common NYT Connections Words, Ranked by Puzzle",
-    description: "Which words appear most often in NYT Connections? Filter the past puzzle rankings by year and group color, then open a word to check its puzzle dates.",
-    keywords: ["most common Connections words", "most repeated NYT Connections words", "Connections word frequency"],
+    title: "Most Common Connections Words – Ranked by NYT Puzzle",
+    description: "Explore the most common Connections words across past NYT puzzles. Filter repeated Connections words by year and group color, then open any word to inspect its dates and meanings.",
+    keywords: ["most common Connections words", "common Connections words", "most repeated NYT Connections words", "Connections word frequency"],
     images: ["/images/word-frequency-ring.webp"],
   });
 }
@@ -54,10 +55,11 @@ export default async function MostCommonWords({ searchParams }: { searchParams: 
   }
 
   return <LessonPage parent={{ label: "Puzzle statistics", path: "/connections-stats" }}
-    path={path} title="Most common Connections words" tone="archive"
-    intro="See which tiles turn up most often in past NYT puzzles. Open a word to check its dates and groups."
+    path={path} title="Most Common Connections Words" tone="archive"
+    intro="Explore the most common Connections words across past NYT puzzles. Filter repeated Connections words by year or color, then open any tile to check its dates and groups."
     guidePreview={{ file: "/images/word-frequency-ring.webp", label: "How RING changes meaning", anchor: "ring" }}>
-    <section id="rankings" aria-label="Word frequency rankings" className={styles.index}>
+    <JsonLd data={faqPageSchema(COMMON_WORDS_FAQ)} />
+    <section id="rankings" aria-label="Most common Connections words rankings" className={styles.index}>
       <form className={styles.filters} method="get" action={path + "#rankings"}>
         <label>Tile contains<input name="q" type="search" placeholder="e.g. RING" maxLength={75} defaultValue={term} /></label>
         <label><span id="rank-year-label">Year</span><select name="year" aria-labelledby="rank-year-label" defaultValue={year}><option value="">All years</option>{years.map(value => <option key={value}>{value}</option>)}</select></label>

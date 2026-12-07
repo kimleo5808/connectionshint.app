@@ -10,6 +10,7 @@ import { GUIDES } from "@/data/guides";
 import { Locale, LOCALES } from "@/i18n/routing";
 import { Link as I18nLink } from "@/i18n/routing";
 import {
+  getLatestPuzzle,
   getTodayPuzzle,
   getRecentPuzzles,
   getYesterdayPuzzle,
@@ -46,56 +47,102 @@ export const dynamic = "force-dynamic";
 
 const STRATEGY_TIPS = [
   {
-    title: "Start with Obvious Groups",
+    title: "Start with Obvious Yellow Groups",
     description:
-      "Start with the cleanest category you can defend. Yellow groups are usually the best place to begin because they clear space without forcing risky guesses.",
+      "Before opening an NYT Connections hint today, scan for the cleanest literal category you can defend. Locking in the yellow group early removes four tiles and exposes hidden overlaps across the remaining twelve words.",
     icon: Target,
   },
   {
-    title: "Look for Wordplay",
+    title: "Watch for Purple Wordplay",
     description:
-      "Save room for the purple set. Harder boards often hide a group in phrasing, word structure, or a less literal reading of familiar words.",
+      "When NYT Connections hints point toward phrasing, prefixes, homophones, or fill-in-the-blank expressions, pause before guessing. Purple categories almost always depend on word structure rather than surface meaning.",
     icon: Zap,
   },
   {
-    title: "Process of Elimination",
+    title: "Use Process of Elimination",
     description:
-      "Once two categories are confidently solved, stop and reevaluate the remaining words together. The last overlap usually becomes clearer when the board is smaller.",
+      "Once two categories are solved, re-read the remaining eight words together and use a single Connections hint only if two sets still collide. Smaller boards make red herrings much easier to isolate.",
     icon: ChevronRight,
   },
   {
-    title: "Consider Multiple Meanings",
+    title: "Check Alternate Meanings & Shuffle",
     description:
-      "Do not lock onto the first definition you see. Connections regularly uses alternate meanings, so a word that feels wrong literally may still fit the category.",
+      "Never lock onto the first definition you notice. Shuffle the grid to break visual proximity bias, then test whether a stubborn word works as a verb, proper noun, or slang term before checking Connections answers today.",
     icon: BookOpen,
+  },
+];
+
+const COLOR_TIER_GUIDE = [
+  {
+    color: "Yellow · Straightforward",
+    border: "border-yellow-300/70 dark:border-yellow-700/50",
+    badge: "bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-300",
+    summary:
+      "Direct semantic sets such as everyday objects, basic synonyms, or familiar foods. If you need an NYT Connections hint today for yellow, one light clue is usually enough to spot all four tiles.",
+  },
+  {
+    color: "Green · Moderate",
+    border: "border-emerald-300/70 dark:border-emerald-700/50",
+    badge: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-300",
+    summary:
+      "Slightly narrower themes, idioms, or specific domain terms. Green groups frequently share one or two crossover words with yellow, so double-check for a fifth decoy before submitting.",
+  },
+  {
+    color: "Blue · Tricky",
+    border: "border-blue-300/70 dark:border-blue-700/50",
+    badge: "bg-blue-100 text-blue-900 dark:bg-blue-900/40 dark:text-blue-300",
+    summary:
+      "Pop culture references, lateral associations, or multi-sense words. Progressive NYT Connections hints shine here by nudging you toward the right frame of reference without spoiling the full theme.",
+  },
+  {
+    color: "Purple · Challenging",
+    border: "border-purple-300/70 dark:border-purple-700/50",
+    badge: "bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-300",
+    summary:
+      "Fill-in-the-blank phrases, hidden words, sound-alikes, or structural wordplay. Save purple for last or open a targeted Connections hint when four unrelated-looking tiles remain.",
   },
 ];
 
 const FAQ_ITEMS = [
   {
-    question: "When does the new Connections puzzle come out?",
+    question: "When does the new NYT Connections hint today come out?",
     answer:
-      "A new NYT Connections puzzle is released every day at 12:00 AM ET. This page is updated shortly after the board goes live so the hints and answer reveal match the current puzzle.",
+      "A new NYT Connections puzzle releases every day at 12:00 AM Eastern Time (ET). Our NYT Connections hint today page updates right after the board goes live so every clue and answer matches the current edition.",
   },
   {
-    question: "Should I use hints or try without help?",
+    question: "How can I get an NYT Connections hint today without seeing full spoilers?",
     answer:
-      "Try the board on your own first, then open the first hint layer only when you need direction. The answer reveal works best as a final check after you have either solved the puzzle or reached a dead end.",
+      "Use the progressive Connections hint cards at the top of this page. Each color group stays collapsed until you click it, revealing a light clue first, one starter word second, and the category title third—keeping Connections answers today hidden until you choose to reveal them.",
   },
   {
-    question: "What's the best strategy for solving quickly?",
+    question: "Should I use a Connections hint or try solving without help?",
     answer:
-      "Start with the most literal category on the board, usually yellow. Avoid forcing a purple-style guess early; clearing the direct sets first makes the final overlap much easier to read.",
+      "Scan all 16 words and attempt at least one group on your own first. Open a single Connections hint today only when you are stuck between overlapping sets, and save the full answer block for post-game verification.",
+  },
+  {
+    question: "Where can I check Connections answers today after I finish?",
+    answer:
+      "Scroll below the playable board to open the Spoiler Warning answer reveal or expand the collapsible four-group summary. Both display all four categories and grouped words for Connections answers today so you can review missed sets.",
+  },
+  {
+    question: "What is the best strategy for solving NYT Connections quickly?",
+    answer:
+      "Start with the clearest literal category (usually yellow) and watch for five-word red herrings where five tiles appear to fit one theme. Combine the Shuffle button with light NYT Connections hints rather than burning mistakes on guesses.",
   },
   {
     question: "Why do I keep getting \"one away\" messages?",
     answer:
-      "A \"one away\" message means three words belong together and one does not. That usually points to a red herring, so reassess the whole set instead of swapping a single word at random.",
+      "A \"one away\" alert means three selected words belong together and one belongs elsewhere. Instead of swapping tiles randomly, pause to inspect whether a fifth word on the board fits better or open one Connections hint for that difficulty tier.",
   },
   {
-    question: "How are the difficulty colors determined?",
+    question: "How are the four difficulty colors determined?",
     answer:
-      "The colors move from easiest to hardest: yellow, green, blue, then purple. Yellow categories tend to be the most direct, while purple groups usually rely on less literal associations or wordplay.",
+      "Categories run from easiest to trickiest: yellow, green, blue, and purple. Yellow relies on direct definitions, green and blue mix cultural knowledge with secondary meanings, and purple favors wordplay—matching the exact order of our NYT Connections hints.",
+  },
+  {
+    question: "Why do NYT Connections hints sometimes point away from my first guess?",
+    answer:
+      "The puzzle editor intentionally plants overlapping decoys—such as four words that look like movie titles or colors—that actually split across separate categories. Checking an NYT Connections hint today helps break that anchoring bias before you lose a streak.",
   },
 ];
 
@@ -109,15 +156,15 @@ export async function generateMetadata({
     locale,
     namespace: "ConnectionsHintToday",
   });
-  const puzzle = await getTodayPuzzle();
+  const puzzle = (await getTodayPuzzle()) ?? (await getLatestPuzzle());
   const shortDate = puzzle
     ? dayjs(puzzle.date).format("MMM D, YYYY")
     : "Today";
   const pageTitle = puzzle
-    ? `NYT Connections Hints & Answers Today (#${puzzle.id} – ${shortDate})`
-    : `${t("title")} – Hints & Answers Today`;
+    ? `NYT Connections Hint Today (#${puzzle.id} – ${shortDate}) – NYT Connections Hints`
+    : `NYT Connections Hint Today – NYT Connections Hints & Answers`;
   const pageDescription = puzzle
-    ? `Spoiler-free progressive hints, category clues, and full answers for today's NYT Connections #${puzzle.id} (${dayjs(puzzle.date).format("MMMM D, YYYY")}). Play or reveal one group at a time.`
+    ? `Get a spoiler-free NYT Connections hint today for Puzzle #${puzzle.id} (${dayjs(puzzle.date).format("MMMM D, YYYY")}). Unlock progressive NYT Connections hints, play the board, or check Connections answers today one group at a time.`
     : t("description");
 
   return constructMetadata({
@@ -145,7 +192,7 @@ export default async function ConnectionsHintTodayPage({
   params: Params;
 }) {
   await params;
-  const puzzle = await getTodayPuzzle();
+  const puzzle = (await getTodayPuzzle()) ?? (await getLatestPuzzle());
   const yesterdayPuzzle = await getYesterdayPuzzle();
   const recentPuzzles = await getRecentPuzzles(7);
 
@@ -204,12 +251,12 @@ export default async function ConnectionsHintTodayPage({
           </span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          NYT Connections Hints &amp; Answers Today
+          NYT Connections Hint Today &ndash; Clues &amp; Answers
         </h1>
-        <p className="mt-2 text-muted-foreground">
-          Start with light clues, reveal more only when needed, and use the full
-          answer as a review tool after you have taken your own shot at the
-          board.
+        <p className="mx-auto mt-2 max-w-2xl text-muted-foreground">
+          Use each spoiler-free NYT Connections hint today in order&mdash;start
+          with light NYT Connections hints, test groups on the playable board,
+          and save Connections answers today for final review.
         </p>
         <div className="mt-4 flex flex-col items-center gap-2">
           <span
@@ -257,12 +304,13 @@ export default async function ConnectionsHintTodayPage({
         <div className="flex items-center gap-2 mb-5">
           <Lightbulb className="h-5 w-5 text-amber-500" />
           <h2 className="font-heading text-xl font-bold text-foreground">
-            Progressive Hints
+            Progressive NYT Connections Hint Today
           </h2>
         </div>
         <p className="mb-5 text-sm text-muted-foreground">
-          Click each group to reveal hints one at a time. Try to solve with
-          as few hints as possible!
+          Click any difficulty color below to unlock a spoiler-free Connections
+          hint one step at a time. Try solving today&apos;s puzzle with as few
+          NYT Connections hints as possible.
         </p>
         <HintCardList date={puzzle.date} groups={puzzle.answers} />
       </section>
@@ -298,10 +346,10 @@ export default async function ConnectionsHintTodayPage({
       {/* Playable Connections Game */}
       <section className="rounded-2xl border border-border bg-card p-5 sm:p-8 mb-8 shadow-sm">
         <h2 className="text-center font-heading text-lg font-bold text-foreground mb-1">
-          Play Today&apos;s Puzzle
+          Play Today&apos;s Board with a Connections Hint
         </h2>
         <p className="text-center text-xs text-muted-foreground mb-5">
-          Sort the 16 words into four groups. Return to the clues above whenever you need a nudge.
+          Sort the 16 words into four groups. Scroll back up for a gentle Connections hint today whenever you need a nudge.
         </p>
         <ConnectionsGame groups={puzzle.answers} />
       </section>
@@ -317,9 +365,9 @@ export default async function ConnectionsHintTodayPage({
           {/* Server-rendered collapsible text summary (spoiler-free for players, readable for crawlers) */}
           <SpoilerSafeSummary
             puzzle={puzzle}
-            heading={`Connections #${puzzle.id} Categories & Answers (${formattedDate})`}
-            introText="Collapsed by default so you will not spoil the board. Expand below to read all four category names, clues, and grouped words in one place."
-            summaryText={`Expand all 4 groups and answers for Puzzle #${puzzle.id}`}
+            heading={`Connections Answers Today – Puzzle #${puzzle.id} (${formattedDate})`}
+            introText="Collapsed by default so you will not spoil the board. Expand below to read every Connections hint today along with all four category names and grouped answers."
+            summaryText={`Expand Connections answers today for Puzzle #${puzzle.id}`}
           />
 
           {/* Share (no-spoiler) */}
@@ -335,7 +383,7 @@ export default async function ConnectionsHintTodayPage({
         <aside className="w-full lg:w-72 shrink-0">
           <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sticky top-24">
             <h3 className="font-heading text-sm font-bold text-foreground mb-3">
-              More Connections Hints
+              Recent Connections Hint Pages
             </h3>
             <div className="space-y-1">
               {recentPuzzles
@@ -348,7 +396,7 @@ export default async function ConnectionsHintTodayPage({
                     className="flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-blue-50 dark:hover:bg-blue-950/20"
                   >
                     <span className="font-medium text-foreground">
-                      Connections Hints #{p.id}
+                      Connections Hint #{p.id}
                     </span>
                     <ArrowRight className="h-3 w-3 text-muted-foreground" />
                   </Link>
@@ -392,11 +440,11 @@ export default async function ConnectionsHintTodayPage({
       {/* Strategy Tips */}
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Today&apos;s Strategy Tips
+          Strategy Tips for Today&apos;s Connections Hint
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Use these habits to stay in the solve longer and avoid giving away the
-          board too early.
+          Combine these four solving habits with each NYT Connections hint today
+          so you stay in control of the board without wasting mistakes on decoys.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {STRATEGY_TIPS.map((tip) => (
@@ -418,24 +466,66 @@ export default async function ConnectionsHintTodayPage({
         </div>
       </section>
 
+      {/* Four Color Tiers Explained */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          How NYT Connections Hints Map to the Four Difficulty Colors
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          Every daily board contains four color-coded difficulty tiers. Knowing
+          what each color typically hides helps you decide which Connections
+          hint today to open first.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {COLOR_TIER_GUIDE.map((tier) => (
+            <div
+              key={tier.color}
+              className={`rounded-xl border ${tier.border} bg-card p-5`}
+            >
+              <span
+                className={`inline-block rounded-md px-2.5 py-0.5 text-xs font-bold ${tier.badge}`}
+              >
+                {tier.color}
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                {tier.summary}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* How Connections Works */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How Connections Works
+          How NYT Connections Works &amp; Why Overlaps Happen
         </h2>
         <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>
-            NYT Connections presents you with 16 words that must be sorted into
-            four groups of four. Each group shares a common theme, connection, or
-            relationship. The difficulty increases from Yellow (easiest) to
-            Purple (trickiest).
+            NYT Connections presents 16 words that must be sorted into four
+            exact groups of four. Each set shares a specific theme, phrase
+            pattern, or hidden relationship, progressing in difficulty from
+            Yellow (easiest) through Green and Blue to Purple (trickiest).
           </p>
           <p>
             <strong className="font-semibold text-foreground">
-              Scoring System:
+              Four Mistakes &amp; &ldquo;One Away&rdquo; Rules:
             </strong>{" "}
-            You have four mistakes allowed before the game ends. Perfect games
-            are rare and worthy of celebration!
+            You are allowed up to four wrong guesses before the board ends and
+            reveals the remaining groups. When three of your four chosen words
+            belong together, the game flashes &ldquo;One away.&rdquo; At that
+            point, checking a single NYT Connections hint today is far more
+            effective than guessing blind and risking your win streak.
+          </p>
+          <p>
+            <strong className="font-semibold text-foreground">
+              Spotting Red Herrings:
+            </strong>{" "}
+            The biggest trap on almost every daily grid is a five-word overlap
+            or a false four-word cluster (for instance, four words that look
+            like brands or sports teams when one actually belongs to a purple
+            wordplay group). Using structured NYT Connections hints lets you
+            confirm which category is real before committing your guesses.
           </p>
         </div>
       </section>
@@ -443,39 +533,45 @@ export default async function ConnectionsHintTodayPage({
       {/* Hint usage guide */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How to Use Today&apos;s Hints
+          How to Use Your NYT Connections Hint Today Without Spoilers
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Use the sections above in order so you can stay in the solve and only
-          reveal as much help as you need.
+          Work through the tools on this page in order so every NYT Connections
+          hint today sharpens your pattern recognition instead of giving away
+          the whole grid too early.
         </p>
         <div className="mt-6 space-y-4">
           <div className="rounded-xl border-l-4 border-l-blue-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Start with progressive hints
+              1. Open one progressive Connections hint at a time
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Open the gentle clues first. They are designed to point you toward
-              a category without giving away the board too quickly.
+              Start with the Level 1 clue for a single color group. If the
+              theme still feels fuzzy, reveal one example word before unlocking
+              the full category name. Layered NYT Connections hints preserve the
+              &ldquo;aha&rdquo; moment while keeping frustration low.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-amber-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Use the full answer as a check
+              2. Save Connections answers today as a final check
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              If you have already played the puzzle, the answer reveal works
-              best as a verification step and a way to study missed groups.
+              Once you finish the board—or decide to protect your last guess—use
+              the Spoiler Warning reveal to inspect Connections answers today.
+              Comparing your tentative groups against the official solution
+              shows which decoy pulled you off course.
             </p>
           </div>
           <div className="rounded-xl border-l-4 border-l-emerald-500 border border-border bg-card p-5">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Review old boards to improve
+              3. Review past Connections hint pages to build pattern memory
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              The archive and guides are where longer-term improvement happens.
-              Looking at repeated category styles is often more useful than
-              reading a generic difficulty label.
+              Long-term improvement comes from recognizing recurring puzzle
+              structures across weeks of boards. Browse yesterday&apos;s edition
+              or the monthly archive to see how fill-in-the-blank themes,
+              homophones, and proper-noun clusters repeat in NYT Connections.
             </p>
           </div>
         </div>
@@ -565,26 +661,38 @@ export default async function ConnectionsHintTodayPage({
       {/* About Today's Puzzle */}
       <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
         <h2 className="font-heading text-2xl font-bold text-foreground mb-4">
-          About Today&apos;s Connections Puzzle
+          About Today&apos;s Connections Hint &amp; Daily Review
         </h2>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p>
-            Each daily Connections board asks for the same core skill: reading
-            16 words, spotting one reliable category, and resisting the urge to
-            force the rest too early. The boards change every day, but the
-            solving rhythm stays consistent.
+            Every daily NYT Connections grid tests the same core habit: scanning
+            all 16 words calmly, proving one reliable category first, and
+            resisting the urge to force uncertain sets too early. Although the
+            vocabulary changes every midnight ET, the solving rhythm stays
+            consistent from one puzzle to the next.
           </p>
           <p>
-            What makes the puzzle interesting is the overlap. Several words on
-            the board often look like they belong in more than one group, so the
-            challenge is not just finding a connection but proving that a set of
-            four is cleaner than the alternatives.
+            What makes each edition tricky is intentional overlap. Several tiles
+            on the grid often fit more than one plausible group, so the real
+            challenge is not just spotting a link—it is proving that your set of
+            four leaves three clean groups behind. That is where a timely NYT
+            Connections hint today makes the difference between a stalled board
+            and a clean four-for-four finish.
           </p>
           <p>
-            That is why this page is structured in layers. Try the board first,
-            use progressive hints when you need direction, and save the answer
-            reveal for verification or post-game review. Then use the archive to
-            compare today&apos;s category styles with older boards.
+            We structure this NYT Connections hint today page in clear layers for
+            every kind of player. Start by testing combinations on the built-in
+            board, open progressive NYT Connections hints only for the tier
+            giving you trouble, and keep Connections answers today tucked behind
+            a spoiler shield until you are ready to review the full solution.
+          </p>
+          <p>
+            After finishing Puzzle #{puzzle.id}, take thirty seconds to note
+            what made the blue or purple group click—whether it was a hidden
+            compound word, a homophone, or a pop culture reference. Pairing a
+            daily Connections hint with quick post-game reflection and past
+            archive practice is the fastest way to raise your win rate and spot
+            tricky purple sets without hints tomorrow.
           </p>
         </div>
       </section>

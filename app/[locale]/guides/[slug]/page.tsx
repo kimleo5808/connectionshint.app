@@ -2,7 +2,7 @@ import { BASE_URL } from "@/config/site";
 import { getGuideBySlug, GUIDE_SLUGS, GUIDES } from "@/data/guides";
 import { Locale, LOCALES } from "@/i18n/routing";
 import { Link as I18nLink } from "@/i18n/routing";
-import { breadcrumbSchema, JsonLd } from "@/lib/jsonld";
+import { breadcrumbSchema, faqPageSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import { ArrowLeft, BookOpen, Clock, GraduationCap } from "lucide-react";
 import { Metadata } from "next";
@@ -176,6 +176,9 @@ export default async function GuidePage({ params }: { params: Params }) {
           },
         }}
       />
+      {guide.faqs && guide.faqs.length > 0 && (
+        <JsonLd data={faqPageSchema(guide.faqs)} />
+      )}
 
       {/* Breadcrumb */}
       <nav className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
@@ -285,6 +288,30 @@ export default async function GuidePage({ params }: { params: Params }) {
           </section>
         ))}
       </div>
+
+      {/* FAQ */}
+      {guide.faqs && guide.faqs.length > 0 && (
+        <section id="faq" className="mt-12 scroll-mt-24">
+          <h2 className="font-heading text-2xl font-bold text-foreground">
+            {guide.faqHeading ?? "Frequently Asked Questions"}
+          </h2>
+          <div className="mt-5 space-y-4">
+            {guide.faqs.map((item) => (
+              <div
+                key={item.question}
+                className="rounded-xl border border-blue-100/80 bg-card p-5 dark:border-blue-900/30"
+              >
+                <h3 className="font-heading text-base font-semibold text-foreground">
+                  {item.question}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Related Guides */}
       <div className="mt-12 rounded-2xl border border-blue-100 bg-card p-6 dark:border-blue-900/40">

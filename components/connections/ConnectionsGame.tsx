@@ -225,7 +225,7 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
         : "text-red-500 dark:text-red-400";
 
   return (
-    <div className="w-full max-w-lg mx-auto">
+    <div className="w-full max-w-xl mx-auto">
       {renderProgress?.(guessHistory.map(guess => guess.row), handlePlayAgain)}
       {/* Solved categories */}
       {solvedGroups.length > 0 && (
@@ -258,6 +258,15 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
         >
           {unsolvedTiles.map((tile) => {
             const isSelected = selected.has(tile.word);
+            const longestSegment = Math.max(
+              ...tile.word.split(/[\s-]+/).map((part) => part.length)
+            );
+            const sizeClass =
+              longestSegment >= 13
+                ? "text-[10px] sm:text-[11px] tracking-normal"
+                : longestSegment >= 10
+                  ? "text-[11px] sm:text-xs tracking-normal"
+                  : "text-xs sm:text-sm tracking-wide";
             return (
               <button
                 key={tile.word}
@@ -265,9 +274,10 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
                 aria-pressed={isSelected}
                 disabled={status !== "playing"}
                 className={`
-                  rounded-lg px-1 py-3 text-center text-xs font-bold uppercase tracking-wide
+                  flex min-h-[3.25rem] items-center justify-center rounded-lg px-1.5 py-2.5 text-center font-bold uppercase leading-tight break-words
                   transition-all duration-150 select-none cursor-pointer
-                  sm:text-sm sm:py-4
+                  sm:min-h-[3.75rem] sm:px-2 sm:py-3
+                  ${sizeClass}
                   ${
                     isSelected
                       ? "bg-slate-700 text-white scale-[0.97] dark:bg-slate-200 dark:text-slate-900"

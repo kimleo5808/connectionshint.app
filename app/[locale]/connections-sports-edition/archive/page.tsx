@@ -1,11 +1,12 @@
 import { redirect } from "next/navigation";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd, faqPageSchema } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import { getAllSportsPuzzles } from "@/lib/sports-data";
 import { sportsDate, sportsNumber } from "@/lib/sports-archive.mjs";
 import { editionDate } from "@/lib/puzzle-archive.mjs";
 import { LessonPage } from "@/components/connections/lessons/LessonPage";
-import SportsArchiveGuide from "@/components/connections/lessons/SportsArchiveGuide";
+import SportsArchiveGuide, { SPORTS_ARCHIVE_FAQ } from "@/components/connections/lessons/SportsArchiveGuide";
 import styles from "./archive.module.css";
 
 const parent = "/connections-sports-edition";
@@ -19,9 +20,9 @@ const monthLink = (month: string) => path + "?month=" + month;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   return constructMetadata({ page: "SportsArchive", locale: (await params).locale, path, canonicalUrl: path,
-    title: "Connections Sports Edition Archive – Replay Past Puzzles",
-    description: "Pick a date or enter a Sports Edition puzzle number to replay a past board. Explore worked examples of team names, scoring terms and cross-sport wordplay.",
-    keywords: ["Connections Sports Edition archive", "past Sports Connections puzzles", "Sports Connections puzzle number"],
+    title: "Connections Sports Edition Archive – Replay Sports Edition Puzzles",
+    description: "Browse the Connections Sports Edition archive by date or puzzle number. Replay past Connections Sports Edition boards spoiler-free with worked sports examples.",
+    keywords: ["Connections Sports Edition archive", "Connections Sports Edition", "past Sports Connections puzzles", "Sports Connections puzzle number"],
     images: ["/images/sports-archive-helmet.webp"],
   });
 }
@@ -49,8 +50,9 @@ export default async function SportsArchive({ searchParams }: {
 
   return <LessonPage parent={{ label: "Sports Edition", path: parent }} title="Connections Sports Edition Archive"
     path={path} tone="archive" guidePreview={{ file: "/images/sports-archive-helmet.webp", label: "The ballpark puzzle", anchor: "ballpark" }}
-    intro="Replay a board by date or puzzle number. The calendar keeps the answers hidden.">
-    {latest && first ? <section className={styles.panel} aria-label="Find a sports puzzle">
+    intro="Replay past boards in the Connections Sports Edition archive by date or puzzle number with every answer kept spoiler-free.">
+    <JsonLd data={faqPageSchema(SPORTS_ARCHIVE_FAQ)} />
+    {latest && first ? <section className={styles.panel} aria-label="Find a Connections Sports Edition puzzle">
       <div className={styles.top}>
         <div><h2>Replay a sports puzzle</h2><p>{boards.length.toLocaleString("en-US")} boards · {formatDate(first)} – {formatDate(latest)}</p></div>
         <a className={styles.latest} href={replay(latest)} rel="nofollow">Play latest{sportsNumber(latest) ? " · #" + sportsNumber(latest) : ""} <span aria-hidden="true">→</span></a>

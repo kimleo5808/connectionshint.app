@@ -1,9 +1,10 @@
 import { LessonPage } from "@/components/connections/lessons/LessonPage";
 import Scratchpad from "@/components/connections/scratchpad/Scratchpad";
-import ScratchpadGuide from "@/components/connections/scratchpad/ScratchpadGuide";
+import ScratchpadGuide, { SCRATCHPAD_FAQ } from "@/components/connections/scratchpad/ScratchpadGuide";
 import { wordProblem } from "@/components/connections/scratchpad/board";
 import type { BoardSource } from "@/components/connections/scratchpad/board";
 import { getPuzzleByDate, getTodayPuzzle } from "@/lib/connections-data";
+import { JsonLd, faqPageSchema } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import type { ConnectionsPuzzle } from "@/types/connections";
 
@@ -16,10 +17,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     page: "Connections Scratchpad",
     path,
     canonicalUrl: path,
-    title: "Connections Scratchpad – Rearrange the 16 Tiles",
-    description: "Swap tiles, name your draft groups and undo a move. Arrange today's Connections words, try an archive example or paste your own board without revealing answers.",
+    title: "NYT Connections Scratchpad – Free Connections Scratchpad Tool",
+    description: "Use our free NYT Connections scratchpad to swap tiles, label draft groups, and undo moves. Organize today's words or paste custom boards with zero spoilers.",
     images: ["/images/scratchpad-mustard.webp"],
-    keywords: ["Connections scratchpad", "Connections board organizer", "rearrange Connections tiles"],
+    keywords: ["Connections scratchpad", "NYT Connections scratchpad", "free Connections scratchpad", "rearrange Connections tiles"],
   });
 }
 
@@ -39,10 +40,11 @@ export default async function ScratchpadPage() {
   ]);
   const boards = [...boardSource(today, true), ...boardSource(first), ...boardSource(second)];
   return (
-    <LessonPage title="Connections Scratchpad" path={path} tone="archive"
+    <LessonPage title="NYT Connections Scratchpad" path={path} tone="archive"
       parent={{ label: "Connections tools", path: "/connections-solver" }}
-      intro="Rearrange 16 words into four possible groups."
+      intro="Use this free NYT Connections scratchpad to rearrange 16 words into four draft groups without revealing answers."
       guidePreview={{ file: "/images/scratchpad-mustard.webp", label: "The mustard swap", anchor: "mustard" }}>
+      <JsonLd data={faqPageSchema(SCRATCHPAD_FAQ)} />
       <Scratchpad boards={boards}/>
       <ScratchpadGuide/>
     </LessonPage>

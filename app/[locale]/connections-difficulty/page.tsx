@@ -8,16 +8,20 @@ import {
   getPuzzleDifficultyNote,
   getPuzzleDifficultyScore,
 } from "@/lib/connections-insights";
-import { breadcrumbSchema, JsonLd } from "@/lib/jsonld";
+import { breadcrumbSchema, faqPageSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
 import dayjs from "dayjs";
 import {
+  AlertTriangle,
   ArrowRight,
   BookOpen,
   Brain,
   FolderOpen,
   Lightbulb,
+  RefreshCw,
+  ShieldCheck,
   Sparkles,
+  Target,
 } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
@@ -32,7 +36,101 @@ type RankedPuzzle = {
   patternLabel: string;
 };
 
-function buildHardestRecent(puzzles: Awaited<ReturnType<typeof getAllPuzzles>>): RankedPuzzle[] {
+const COLOR_TIERS = [
+  {
+    name: "Yellow · Straightforward",
+    border: "border-yellow-300/70 dark:border-yellow-700/50",
+    badge: "bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-300",
+    detail:
+      "Direct, literal categories such as basic synonyms, everyday objects, or familiar foods. In this NYT Connections difficulty guide, yellow sets anchor the solve and clear four tiles early so harder overlaps stand out.",
+  },
+  {
+    name: "Green · Moderate",
+    border: "border-emerald-300/70 dark:border-emerald-700/50",
+    badge: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-300",
+    detail:
+      "Narrower themes, everyday idioms, or specific domain terms. Green is where NYT Connections difficulty begins to rise because one or two tiles often double as plausible members of the yellow group.",
+  },
+  {
+    name: "Blue · Tricky",
+    border: "border-blue-300/70 dark:border-blue-700/50",
+    badge: "bg-blue-100 text-blue-900 dark:bg-blue-900/40 dark:text-blue-300",
+    detail:
+      "Pop culture trivia, lateral definitions, or secondary word senses. Blue frequently creates mid-game stalls when players lock onto a word's most common meaning instead of testing alternate roles.",
+  },
+  {
+    name: "Purple · Challenging",
+    border: "border-purple-300/70 dark:border-purple-700/50",
+    badge: "bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-300",
+    detail:
+      "Fill-in-the-blank phrases, homophones, hidden words, or spelling tricks. Purple is the largest driver of overall Connections difficulty and the tier responsible for most broken streaks.",
+  },
+];
+
+const HARD_BOARD_TACTICS = [
+  {
+    title: "Spot Five-Word Red Herrings Before Submitting",
+    body: "When five tiles seem to fit one theme, pause instead of guessing. Our NYT Connections difficulty guide highlights five-word decoys as the top cause of early lost lives—solve a cleaner group first to see which fifth word gets pulled away.",
+    icon: AlertTriangle,
+  },
+  {
+    title: "Shuffle Early to Break Spatial Anchoring",
+    body: "Editors sometimes place tempting decoy quartets along the top row. Shuffling breaks visual proximity bias and helps lower perceived Connections difficulty by letting unrelated-looking phrases pair up naturally.",
+    icon: RefreshCw,
+  },
+  {
+    title: "Treat \"One Away\" as a Structural Warning",
+    body: "A \"One away\" alert does not always mean you should swap one random tile. On high NYT Connections difficulty boards, check whether your category definition itself is slightly off before spending another guess.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Test Purple Wordplay When Eight Words Remain",
+    body: "Once two literal categories are solved, stop searching strictly by meaning. Ask what word could precede or follow each remaining tile, check letter patterns, and read unusual spellings aloud to crack the hardest Connections puzzles.",
+    icon: Target,
+  },
+];
+
+const DIFFICULTY_FAQ = [
+  {
+    question: "How does this NYT Connections difficulty guide score each board?",
+    answer:
+      "This NYT Connections difficulty guide evaluates every puzzle's four category labels for structural complexity—giving higher weight to fill-in-the-blank phrases, wordplay rules, named sets, and purple-group traps that trigger failed solves.",
+  },
+  {
+    question: "What causes the biggest spike in NYT Connections difficulty?",
+    answer:
+      "Overlapping red herrings combined with non-literal purple categories cause the sharpest jump in NYT Connections difficulty. When four tiles masquerade as a clean yellow category while actually splitting across two groups, players burn mistakes quickly.",
+  },
+  {
+    question: "Are the hardest Connections puzzles always full of obscure words?",
+    answer:
+      "Rarely. Most of the hardest Connections puzzles use short, familiar English words with multiple meanings—like RING, LEAD, or SPRING—so Connections difficulty comes from misdirection and phrasing rather than rare vocabulary.",
+  },
+  {
+    question: "Why do some players find blue harder than purple?",
+    answer:
+      "Blue often leans on specific cultural knowledge such as movies, sports, or regional slang, while purple leans on language puzzles. Depending on your background, a trivia-heavy blue set can raise personal Connections difficulty more than a logical purple group.",
+  },
+  {
+    question: "How can I use an NYT Connections difficulty guide to protect my streak?",
+    answer:
+      "Reviewing the hardest recent boards in this NYT Connections difficulty guide trains you to recognize five-word traps, homophones, and fill-in-the-blank clues before committing your four allowed mistakes on today's grid.",
+  },
+  {
+    question: "Does NYT Connections difficulty change from month to month?",
+    answer:
+      "Yes. Archive tracking shows certain months cluster more wordplay and abstract purple categories than others. You can inspect long-term shifts in Connections difficulty on our Puzzle Statistics page.",
+  },
+  {
+    question: "Should I solve yellow first or try a reverse rainbow on hard boards?",
+    answer:
+      "Unless you are deliberately chasing a reverse rainbow, clearing yellow and green first reduces the grid to eight tiles and makes high NYT Connections difficulty purple groups far easier to isolate.",
+  },
+];
+
+function buildHardestRecent(
+  puzzles: Awaited<ReturnType<typeof getAllPuzzles>>
+): RankedPuzzle[] {
   return puzzles
     .slice(0, 60)
     .map((puzzle) => ({
@@ -59,7 +157,8 @@ function buildDriverStats(puzzles: Awaited<ReturnType<typeof getAllPuzzles>>) {
   ).length;
   const purplePressure = recent.filter((puzzle) =>
     puzzle.answers.some(
-      (group) => group.level === 3 && getPrimaryPuzzlePattern(puzzle) !== "category"
+      (group) =>
+        group.level === 3 && getPrimaryPuzzlePattern(puzzle) !== "category"
     )
   ).length;
 
@@ -68,25 +167,25 @@ function buildDriverStats(puzzles: Awaited<ReturnType<typeof getAllPuzzles>>) {
       title: "Phrase or Fill-in-the-Blank Boards",
       stat: fillInBlank,
       description:
-        "These boards become harder when the real relationship stays invisible until you test the words inside a shared phrase.",
+        "These grids raise Connections difficulty when the shared link stays hidden until you test each word inside a missing phrase.",
     },
     {
       title: "Wordplay-Driven Boards",
       stat: wordplay,
       description:
-        "These boards punish players who keep grouping by topic after the solve has already shifted to spelling, phrasing, or language structure.",
+        "These boards drive NYT Connections difficulty higher for players who keep grouping by topic after the solve shifts to spelling or sound.",
     },
     {
       title: "Named Set Boards",
       stat: structuredSet,
       description:
-        "These are often manageable once the set reveals itself, but overlap can still delay the second or third submit.",
+        "Once the named set snaps into focus these become manageable, yet overlapping decoys can still delay the second or third submission.",
     },
     {
       title: "Purple Late-Game Pressure",
       stat: purplePressure,
       description:
-        "These recent boards had a hard purple finish backed by something less literal than a normal category match.",
+        "Recent boards with a demanding purple finish backed by abstract phrasing or wordplay rather than a direct category label.",
     },
   ];
 }
@@ -100,10 +199,12 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Guides",
-    title: "Connections Difficulty Guide and Hardest Recent Puzzles",
+    title: "NYT Connections Difficulty Guide – Hardest Puzzles & Tiers",
     description:
-      "Use real recent Connections boards to understand what makes a puzzle hard, from misleading overlap to purple-group wordplay.",
+      "Use this NYT Connections difficulty guide to learn what drives NYT Connections difficulty, explore the hardest Connections puzzles, and beat tricky purple-group wordplay.",
     keywords: [
+      "NYT Connections difficulty guide",
+      "NYT Connections difficulty",
       "connections difficulty",
       "hardest connections puzzles",
       "why are connections puzzles hard",
@@ -132,25 +233,26 @@ export default async function ConnectionsDifficultyPage({
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Connections Difficulty",
+            name: "NYT Connections Difficulty Guide",
             url: `${BASE_URL}/connections-difficulty`,
           },
         ])}
       />
+      <JsonLd data={faqPageSchema(DIFFICULTY_FAQ)} />
 
       <header className="mb-8 text-center">
         <div className="mb-2 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <Brain className="h-4 w-4" />
-          <span>Difficulty Guide</span>
+          <span>NYT Connections Difficulty Guide</span>
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections Difficulty Guide and Hardest Recent Puzzles
+          NYT Connections Difficulty Guide &amp; Hardest Recent Puzzles
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Difficulty in Connections is usually not about obscure vocabulary.
-          Hard boards are the ones where fake groupings feel plausible for too
-          long, or where the final confirmation depends on phrasing rather than
-          subject matching.
+          NYT Connections difficulty rarely comes from obscure vocabulary. As this
+          NYT Connections difficulty guide shows, the hardest Connections
+          puzzles rely on plausible decoys, five-word overlaps, and purple
+          categories built on phrasing rather than topic matching.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
@@ -158,6 +260,12 @@ export default async function ConnectionsDifficultyPage({
             className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
           >
             Study Patterns
+          </Link>
+          <Link
+            href="/connections-stats"
+            className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+          >
+            Puzzle Statistics
           </Link>
           <Link
             href="/connections-hint"
@@ -181,8 +289,8 @@ export default async function ConnectionsDifficultyPage({
             First Clean Category
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            We treat a board as easier when one category can be identified early
-            without needing elimination or phrasing tricks.
+            Lower Connections difficulty starts when one literal group can be
+            defended early without risking an overlap or phrase trick.
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-5">
@@ -191,8 +299,8 @@ export default async function ConnectionsDifficultyPage({
             Late-Game Pressure
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Hard boards usually save their real trap for the end, especially
-            when the purple set only resolves after two obvious groups are gone.
+            Peak NYT Connections difficulty usually arrives late, when the
+            purple group stays opaque until two simpler categories are cleared.
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-5">
@@ -201,21 +309,22 @@ export default async function ConnectionsDifficultyPage({
             Language Shift
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            The sharpest jump in difficulty comes when a board stops rewarding
-            topic matching and starts rewarding phrase logic or wordplay.
+            Connections difficulty jumps sharpest when a grid stops rewarding
+            subject matching and pivots to compound phrases or hidden wordplay.
           </p>
         </div>
       </section>
 
       <section className="mb-8 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <h2 className="font-heading text-xl font-bold text-foreground">
-          How We Judge Puzzle Difficulty
+          How This NYT Connections Difficulty Guide Judges Every Board
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Our working model looks at three things: how easy it is to spot the
-          first clean category, how much believable overlap exists between the
-          remaining words, and whether the hardest group depends on a phrase or
-          language pattern instead of a direct topic label.
+          Our NYT Connections difficulty model evaluates three measurable
+          signals across every archived puzzle: how cleanly the first category
+          separates from decoys, how much overlap pressure exists across the
+          middle eight tiles, and whether the toughest set relies on wordplay or
+          fill-in-the-blank structure instead of a direct topic label.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-border bg-muted/20 p-4">
@@ -223,7 +332,8 @@ export default async function ConnectionsDifficultyPage({
               1. Clean Start
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              If one group is obvious early, the board gets materially easier.
+              When one yellow group separates immediately, overall Connections
+              difficulty drops because four tiles leave the board right away.
             </p>
           </div>
           <div className="rounded-xl border border-border bg-muted/20 p-4">
@@ -231,7 +341,8 @@ export default async function ConnectionsDifficultyPage({
               2. Overlap Pressure
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              If multiple words can plausibly live in two groups, error risk rises fast.
+              When five or six words plausibly fit two competing themes, NYT
+              Connections difficulty climbs and one-away errors spike.
             </p>
           </div>
           <div className="rounded-xl border border-border bg-muted/20 p-4">
@@ -239,9 +350,38 @@ export default async function ConnectionsDifficultyPage({
               3. Pattern Shift
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Boards get hardest when they switch from topic matching to phrasing or wordplay.
+              The hardest Connections puzzles switch from semantic grouping to
+              hidden words, homophones, or shared blanks in the final tier.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="mb-8 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+        <h2 className="font-heading text-xl font-bold text-foreground">
+          Four Color Tiers on the NYT Connections Difficulty Scale
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Every puzzle arranges four hidden categories along a fixed Connections
+          difficulty ladder from yellow to purple. Understanding what separates
+          each tier makes daily solving far more predictable.
+        </p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          {COLOR_TIERS.map((tier) => (
+            <div
+              key={tier.name}
+              className={`rounded-xl border ${tier.border} bg-background/60 p-4`}
+            >
+              <span
+                className={`inline-block rounded-md px-2.5 py-0.5 text-xs font-bold ${tier.badge}`}
+              >
+                {tier.name}
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                {tier.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -249,60 +389,82 @@ export default async function ConnectionsDifficultyPage({
         <div className="space-y-8">
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
             <h2 className="font-heading text-xl font-bold text-foreground">
-              Hardest Recent Connections Boards
+              Hardest Recent Connections Boards Ranked by Difficulty
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              These recent boards scored highest under the current site
-              heuristics. They are the best places to study overlap, delayed
-              confirmation, and purple-group pressure.
+              These recent boards recorded the highest Connections difficulty
+              scores over the last 60 editions. Review any entry in this NYT
+              Connections difficulty guide to practice spotting overlap and
+              purple-group pressure.
             </p>
             <div className="mt-5 space-y-3">
-              {hardestRecent.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/connections-hint/${item.date}`}
-                  className="block rounded-xl border border-border p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/40 dark:hover:border-blue-700 dark:hover:bg-blue-950/10"
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-sm font-bold text-foreground">
-                        Puzzle #{item.id}
-                      </p>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {dayjs(item.date).format("MMMM D, YYYY")} &middot;{" "}
-                        {item.patternLabel}
-                      </p>
+              {hardestRecent.map((item) => {
+                const patternHref =
+                  item.patternLabel === "Fill in the Blank"
+                    ? "/connections-patterns/fill-in-the-blank"
+                    : item.patternLabel === "Wordplay"
+                      ? "/connections-patterns/wordplay"
+                      : "/connections-patterns/common-traps";
+                const patternCta =
+                  item.patternLabel === "Fill in the Blank"
+                    ? "Fill-in-the-Blank guide"
+                    : item.patternLabel === "Wordplay"
+                      ? "Wordplay guide"
+                      : "Common Traps guide";
+
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-xl border border-border p-4 transition-colors hover:border-blue-300 hover:bg-blue-50/40 dark:hover:border-blue-700 dark:hover:bg-blue-950/10"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <Link
+                          href={`/connections-hint/${item.date}`}
+                          className="text-sm font-bold text-foreground transition-colors hover:text-blue-600 dark:hover:text-blue-400"
+                        >
+                          Connections Puzzle #{item.id}
+                        </Link>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {dayjs(item.date).format("MMMM D, YYYY")} &middot;{" "}
+                          {item.patternLabel}
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                        Difficulty {item.score}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
-                      Score {item.score}
-                    </span>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {item.note}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <Link
+                        href={`/connections-hint/${item.date}`}
+                        className="rounded-full border border-blue-200 bg-blue-50/60 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-800/60 dark:bg-blue-950/30 dark:text-blue-300"
+                      >
+                        Review hints &amp; answers
+                      </Link>
+                      <Link
+                        href={patternHref}
+                        className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+                      >
+                        {patternCta}
+                      </Link>
+                    </div>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {item.note}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Link
-                      href={
-                        item.patternLabel === "Fill in the Blank"
-                          ? "/connections-patterns/fill-in-the-blank"
-                          : item.patternLabel === "Wordplay"
-                            ? "/connections-patterns/wordplay"
-                            : "/connections-patterns/common-traps"
-                      }
-                      className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
-                    >
-                      Study related pattern
-                    </Link>
-                  </div>
-                </Link>
-              ))}
+                );
+              })}
             </div>
           </section>
 
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
             <h2 className="font-heading text-xl font-bold text-foreground">
-              What Usually Makes a Puzzle Hard
+              What Drives NYT Connections Difficulty Most Often
             </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Across the last 60 editions, these four structural drivers account
+              for the majority of high Connections difficulty ratings.
+            </p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {driverStats.map((item) => (
                 <div
@@ -310,7 +472,7 @@ export default async function ConnectionsDifficultyPage({
                   className="rounded-xl border border-border bg-muted/20 p-4"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    Recent Count
+                    Last 60 Boards
                   </p>
                   <p className="mt-1 text-lg font-bold text-foreground">
                     {item.stat}
@@ -328,15 +490,52 @@ export default async function ConnectionsDifficultyPage({
 
           <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
             <h2 className="font-heading text-xl font-bold text-foreground">
-              Why Purple Groups Break Solve Streaks
+              How to Beat High NYT Connections Difficulty Boards
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Use these four practical habits from our NYT Connections
+              difficulty guide whenever a daily grid feels unusually tight.
+            </p>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {HARD_BOARD_TACTICS.map((tactic) => (
+                <div
+                  key={tactic.title}
+                  className="rounded-xl border border-border bg-muted/20 p-4"
+                >
+                  <div className="mb-2 flex items-center gap-2">
+                    <tactic.icon className="h-4 w-4 text-blue-500" />
+                    <h3 className="font-heading text-sm font-bold text-foreground">
+                      {tactic.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {tactic.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+            <h2 className="font-heading text-xl font-bold text-foreground">
+              Why Purple Groups Dominate NYT Connections Difficulty
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Most failed boards are not lost on the yellow or green groups.
-              They are lost when the final purple set asks you to stop grouping
-              by topic and start grouping by phrasing, spelling, or another
-              hidden structure.
+              Most failed grids are not lost on yellow or green. They break down
+              when the final purple category shifts the rules from meaning to
+              form—requiring you to spot words before a blank, hidden substrings,
+              homophones, or letter swaps. Pairing this NYT Connections
+              difficulty guide with dedicated purple-group practice turns the
+              hardest Connections puzzles into recognizable patterns instead of
+              coin flips.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
+              <Link
+                href="/connections-practice/purple-groups"
+                className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
+              >
+                Purple Groups Drill
+              </Link>
               <Link
                 href="/connections-patterns"
                 className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
@@ -361,12 +560,6 @@ export default async function ConnectionsDifficultyPage({
               >
                 Common Traps
               </Link>
-              <Link
-                href="/guides/common-mistakes"
-                className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-blue-300 hover:text-blue-600 dark:hover:border-blue-700 dark:hover:text-blue-400"
-              >
-                Common Mistakes Guide
-              </Link>
             </div>
           </section>
         </div>
@@ -389,11 +582,29 @@ export default async function ConnectionsDifficultyPage({
             </h2>
             <div className="mt-3 space-y-2">
               <Link
+                href="/connections-hint-today"
+                className="flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-blue-50 dark:hover:bg-blue-950/20"
+              >
+                <span className="font-medium text-foreground">
+                  Today&apos;s Difficulty &amp; Hints
+                </span>
+                <ArrowRight className="h-3 w-3 text-muted-foreground" />
+              </Link>
+              <Link
                 href="/connections-patterns"
                 className="flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-blue-50 dark:hover:bg-blue-950/20"
               >
                 <span className="font-medium text-foreground">
                   Pattern Library
+                </span>
+                <ArrowRight className="h-3 w-3 text-muted-foreground" />
+              </Link>
+              <Link
+                href="/connections-stats"
+                className="flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-blue-50 dark:hover:bg-blue-950/20"
+              >
+                <span className="font-medium text-foreground">
+                  Monthly Difficulty Stats
                 </span>
                 <ArrowRight className="h-3 w-3 text-muted-foreground" />
               </Link>
@@ -410,6 +621,32 @@ export default async function ConnectionsDifficultyPage({
           </section>
         </aside>
       </div>
+
+      {/* FAQ Section */}
+      <section className="mt-12">
+        <h2 className="text-center font-heading text-2xl font-bold text-foreground">
+          NYT Connections Difficulty Guide FAQ
+        </h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Answers to common questions about NYT Connections difficulty ratings,
+          purple-group traps, and the hardest Connections puzzles.
+        </p>
+        <div className="mx-auto mt-6 max-w-3xl space-y-4">
+          {DIFFICULTY_FAQ.map((item) => (
+            <div
+              key={item.question}
+              className="rounded-xl border border-border bg-card p-5 shadow-sm"
+            >
+              <h3 className="mb-2 font-heading text-sm font-bold text-blue-600 dark:text-blue-400">
+                {item.question}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {item.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

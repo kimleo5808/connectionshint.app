@@ -17,9 +17,6 @@ import {
 import { constructMetadata } from "@/lib/metadata";
 import dayjs from "dayjs";
 import {
-  ArrowRight,
-  BookOpen,
-  ChevronRight,
   Flame,
   Lightbulb,
   Sparkles,
@@ -34,61 +31,88 @@ export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string }>;
 
-/* ------------------------------------------------------------------ */
-/*  Static data                                                        */
-/* ------------------------------------------------------------------ */
-
 const STRATEGY_TIPS = [
   {
-    title: "Think in Sports Domains",
+    title: "Think Across Sports Domains",
     icon: Target,
     description:
-      "Sports Edition categories often span multiple sports. A group might not be 'basketball terms' specifically, but 'positions in multiple sports' — like Guard (basketball), Forward (soccer/hockey), Wing (hockey), and Striker (soccer). Train yourself to think across sports, not within one.",
+      "NYT Connections Sports Edition categories frequently bridge multiple leagues rather than staying inside one game. A row might pair Guard (basketball), Forward (soccer/hockey), Wing (hockey), and Striker (soccer). Always scan across sports first when solving Connections Sports Edition.",
   },
   {
     title: "Watch for Cross-Sport Traps",
     icon: Zap,
     description:
-      "Words like 'Eagle' could be a golf score, a NFL team, or a bird. 'Match' works in tennis, soccer, boxing, and wrestling. The most common trap in Sports Edition is assuming a word belongs to one sport when it actually belongs to a different category entirely.",
+      "Versatile tiles like Eagle (golf score or NFL team) and Match (tennis, soccer, boxing) create classic Connections Sports Edition red herrings. Never lock a word into one sport until you have checked every alternate sports reading on the board.",
   },
   {
-    title: "Team Names Are Double-Edged",
+    title: "Team Mascots Carry Double Meanings",
     icon: Flame,
     description:
-      "Team mascots are animals, colors, and occupations. 'Bears' (animal or Chicago), 'Reds' (color or Cincinnati), 'Packers' (occupation or Green Bay). The category might group them by what the mascots literally are, not which league they play in.",
+      "In NYT Connections Sports Edition, team names often hide literal categories: Bears (animals), Reds (colors), or Packers (occupations). Check whether four franchises share a non-league trait before grouping by conference or city.",
   },
   {
-    title: "Numbers and Positions Matter",
+    title: "Track Jersey Numbers, Venues & Scoring",
     icon: Trophy,
     description:
-      "Jersey numbers, field positions, and scoring terms are favorite Sports Edition categories. If you see numbers or positional words on the board, check whether four of them share a specific sports context.",
+      "Iconic jersey numbers, stadium nicknames, and scoring slang appear regularly in Connections Sports Edition. When four tiles hint at statistics or positions, test whether they share a narrow rule rather than a broad league.",
+  },
+];
+
+const SPORTS_COLOR_TIERS = [
+  {
+    tier: "Yellow · Straightforward Sports Sets",
+    border: "border-yellow-300/70 dark:border-yellow-700/50",
+    badge: "bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-300",
+    detail:
+      "Direct sports taxonomies such as MLB teams, tennis Grand Slams, or basketball positions. Clearing yellow early in NYT Connections Sports Edition removes four tiles and clarifies cross-sport overlaps.",
+  },
+  {
+    tier: "Green · Moderate League & Rule Terms",
+    border: "border-emerald-300/70 dark:border-emerald-700/50",
+    badge: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-300",
+    detail:
+      "Slightly narrower sports actions, gear, or penalty calls. Green groups in Connections Sports Edition often share one crossover word with yellow, so count all five candidates before submitting.",
+  },
+  {
+    tier: "Blue · Tricky Trivia & Cross-League Links",
+    border: "border-blue-300/70 dark:border-blue-700/50",
+    badge: "bg-blue-100 text-blue-900 dark:bg-blue-900/40 dark:text-blue-300",
+    detail:
+      "Championship venues, Hall of Fame nicknames, or multi-sport slang. Blue is where Connections Sports Edition rewards recognizing less obvious links across football, golf, baseball, and soccer.",
+  },
+  {
+    tier: "Purple · Challenging Sports Wordplay",
+    border: "border-purple-300/70 dark:border-purple-700/50",
+    badge: "bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-300",
+    detail:
+      "Fill-in-the-blank sports phrases, athlete surnames that double as common nouns, or hidden team names. Purple drives peak difficulty in NYT Connections Sports Edition—save it for last when eight words remain.",
   },
 ];
 
 const SPORTS_CATEGORIES = [
   {
-    type: "Team Name Themes",
+    type: "Team Name & Mascot Themes",
     description:
-      "Groups based on what team names represent — animals (Bears, Eagles, Dolphins), colors (Reds, Blues, Whites), or professions (Packers, Steelers, 49ers). The trick is recognizing the secondary meaning.",
-    examples: "BEARS, EAGLES, DOLPHINS, TIGERS → Animals (not NFL teams)",
+      "A staple of NYT Connections Sports Edition: grouping franchises by what their mascots literally represent—animals (Bears, Eagles, Dolphins), colors (Reds, Blues), or jobs (Packers, Steelers). Spotting the literal meaning beats the league trap.",
+    examples: "BEARS, EAGLES, DOLPHINS, TIGERS → Animals (not just pro franchises)",
   },
   {
     type: "Cross-Sport Terminology",
     description:
-      "Words used in multiple sports with different meanings. 'Set' works in tennis, volleyball, and weightlifting. 'Drive' works in golf, basketball, and football. The group connects words through shared vocabulary.",
+      "Words shared by several sports under distinct meanings drive many Connections Sports Edition boards. Set works in tennis and volleyball; Drive works in golf, basketball, and football.",
     examples: "SET, MATCH, SERVE, ACE → Tennis terms",
   },
   {
-    type: "Athlete Last Names",
+    type: "Athlete Surnames & Wordplay",
     description:
-      "Surnames of famous athletes that are also common English words. 'Rice' (Jerry), 'Green' (Draymond), 'Young' (Steve), 'Brown' (Jim). The connection might be the word meaning, not the athlete.",
-    examples: "RICE, BROWN, GREEN, YOUNG → Colors/Common words (not athletes)",
+      "Surnames of iconic players that double as everyday English words—Rice, Green, Young, Brown—appear often in NYT Connections Sports Edition purple categories.",
+    examples: "RICE, BROWN, GREEN, YOUNG → Common words / athlete surnames",
   },
   {
-    type: "Equipment and Gear",
+    type: "Equipment, Gear & Venues",
     description:
-      "Sports equipment that crosses categories. A 'club' is golf equipment and a type of team. A 'bat' is baseball equipment and an animal. These dual-meaning equipment words are favorite Sports Edition material.",
-    examples: "CLUB, IRON, WEDGE, DRIVER → Golf equipment",
+      "Dual-meaning gear like Club (golf stick or soccer team) and Bat (baseball gear or animal) gives Connections Sports Edition editors endless ways to plant believable decoys.",
+    examples: "CLUB, IRON, WEDGE, DRIVER → Golf clubs",
   },
 ];
 
@@ -96,33 +120,39 @@ const FAQ_ITEMS = [
   {
     question: "What is NYT Connections Sports Edition?",
     answer:
-      "NYT Connections Sports Edition is a daily variant of the classic Connections puzzle, focused entirely on sports-related vocabulary. Like the original, you must sort 16 words into four groups of four, but every word relates to sports — team names, athlete surnames, equipment, positions, scoring terms, and more.",
+      "NYT Connections Sports Edition is the daily sports-themed edition of Connections produced with The Athletic. Just like classic Connections, you sort 16 tiles into four color-coded groups of four, but every clue, trap, and category in Connections Sports Edition draws from the world of sports.",
   },
   {
-    question: "How is Sports Edition different from regular Connections?",
+    question: "How does Connections Sports Edition differ from classic NYT Connections?",
     answer:
-      "The format is identical — 16 words, four groups, four mistakes allowed. The difference is the vocabulary domain. Every word on the board has a sports context, which means the traps and misdirection are sports-specific. A word like 'Driver' could be a golf club or a NASCAR role, and knowing both meanings is essential.",
+      "The 4×4 grid and four-mistake rule stay identical, yet NYT Connections Sports Edition focuses exclusively on sports vocabulary—teams, players, positions, stats, venues, and sports idioms—creating tighter cross-sport overlaps.",
   },
   {
-    question: "When does the Sports Edition puzzle come out?",
+    question: "Can I play archived NYT Connections Sports Edition boards here?",
     answer:
-      "Check the date above the board for the latest available sports puzzle. An earlier board is labeled as an archive puzzle.",
+      "Yes. Alongside today's playable board, you can browse our Connections Sports Edition archive to replay over 780 past sports puzzles by date and review every category breakdown.",
   },
   {
-    question: "Do I need sports knowledge to play?",
+    question: "When does a new Connections Sports Edition puzzle release?",
     answer:
-      "Basic sports awareness helps, but deep expertise is not required. Many Sports Edition categories are about word meanings rather than sports trivia — team mascots that are animals, equipment names that are everyday objects, or scoring terms used metaphorically. General vocabulary skills still matter most.",
+      "A fresh NYT Connections Sports Edition puzzle releases daily at midnight Eastern Time (ET). Check the date banner above the board to see whether you are playing today's live edition or a selected archive board.",
   },
   {
-    question: "Where can I play Sports Edition?",
+    question: "Do I need deep sports trivia to solve NYT Connections Sports Edition?",
     answer:
-      "NYT Connections Sports Edition is available on the New York Times Games website and app. This guide explains the sports variant and its category patterns. When we have the puzzle data, you can also play it directly on this page.",
+      "General sports familiarity helps, yet wordplay still decides many Connections Sports Edition puzzles. Recognizing mascot meanings, compound sports phrases, and multi-sport terms often solves purple groups without niche stats knowledge.",
+  },
+  {
+    question: "Why do I get \"One away\" so often in Connections Sports Edition?",
+    answer:
+      "Cross-sport red herrings are built into nearly every NYT Connections Sports Edition grid—five tiles may look like NBA franchises or golf terms when one belongs to a purple wordplay set. Shuffle the grid and count every candidate before guessing.",
+  },
+  {
+    question: "Where can I play NYT Connections Sports Edition?",
+    answer:
+      "You can play today's NYT Connections Sports Edition board right on this page, explore past dates in our Connections Sports Edition archive, or visit The Athletic and NYT Games.",
   },
 ];
-
-/* ------------------------------------------------------------------ */
-/*  Metadata                                                           */
-/* ------------------------------------------------------------------ */
 
 export async function generateMetadata({
   params,
@@ -137,28 +167,24 @@ export async function generateMetadata({
   return constructMetadata({
     page: "SportsEdition",
     title: shortDate
-      ? `Connections Sports Edition (${shortDate}): Play, Hints & Archive`
-      : "Connections Sports Edition Today: Play, Hints & Archive",
+      ? `NYT Connections Sports Edition (${shortDate}): Play, Hints & Archive`
+      : "NYT Connections Sports Edition Today: Play, Hints & Archive",
     exactTitle: true,
     description:
-      "Play today's NYT Connections Sports Edition board, browse 780+ archived sports puzzles by date, and learn cross-sport category traps.",
+      "Play today's NYT Connections Sports Edition board free, explore spoiler-free Connections Sports Edition strategy tips, and replay 780+ past Sports Edition puzzles by date.",
     keywords: [
+      "NYT Connections Sports Edition",
       "connections sports edition",
-      "nyt connections sports",
       "connections sports edition answers",
-      "connections sports hints today",
-      "nyt sports connections",
       "connections sports edition hints",
+      "nyt connections sports",
+      "nyt sports connections",
     ],
     locale: locale as Locale,
     path: `/connections-sports-edition`,
     canonicalUrl: `/connections-sports-edition`,
   });
 }
-
-/* ------------------------------------------------------------------ */
-/*  Page                                                               */
-/* ------------------------------------------------------------------ */
 
 export default async function ConnectionsSportsEditionPage({
   searchParams,
@@ -180,7 +206,7 @@ export default async function ConnectionsSportsEditionPage({
         data={breadcrumbSchema([
           { name: "Home", url: BASE_URL },
           {
-            name: "Sports Edition",
+            name: "NYT Connections Sports Edition",
             url: `${BASE_URL}/connections-sports-edition`,
           },
         ])}
@@ -191,7 +217,7 @@ export default async function ConnectionsSportsEditionPage({
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-2">
           <span className="text-lg">⚽</span>
-          <span>Sports Edition</span>
+          <span>NYT Connections Sports Edition</span>
           {sportsPuzzle && (
             <>
               <span className="mx-1">&middot;</span>
@@ -203,18 +229,25 @@ export default async function ConnectionsSportsEditionPage({
           )}
         </div>
         <h1 className="font-heading text-3xl font-bold text-foreground sm:text-4xl">
-          Connections Sports Edition
+          NYT Connections Sports Edition
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          The sports variant of NYT Connections. Sort 16 sports-related words
-          into four groups. Every word has a sports context — but not always
-          the one you expect.
+          Play today&apos;s NYT Connections Sports Edition board right here.
+          Sort 16 sports-related tiles into four color-coded categories, watch
+          for cross-sport red herrings, or replay past Connections Sports
+          Edition boards by date.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
-          <Link href={date && sportsPuzzle ? `/connections-sports-edition/archive?month=${sportsPuzzle.date.slice(0, 7)}` : "/connections-sports-edition/archive"}
+          <Link
+            href={
+              date && sportsPuzzle
+                ? `/connections-sports-edition/archive?month=${sportsPuzzle.date.slice(0, 7)}`
+                : "/connections-sports-edition/archive"
+            }
             rel={date && sportsPuzzle ? "nofollow" : undefined}
-            className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">
-            Browse the sports archive
+            className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"
+          >
+            Browse Connections Sports Edition Archive
           </Link>
           <Link
             href="/connections-hint-today"
@@ -241,21 +274,28 @@ export default async function ConnectionsSportsEditionPage({
       {sportsPuzzle ? (
         <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-8 mb-8 shadow-sm">
           <h2 className="text-center font-heading text-lg font-bold text-white mb-1">
-            {isToday ? "Play today's Sports Edition" : "Play an archived Sports Edition board"}
+            {isToday
+              ? "Play Today's NYT Connections Sports Edition"
+              : "Play an Archived Connections Sports Edition Board"}
           </h2>
           <p className="text-center text-xs text-slate-400 mb-1">
             {dayjs(sportsPuzzle.date).format("MMMM D, YYYY")}
           </p>
-          <SportsConnectionsGame key={sportsPuzzle.date} groups={sportsPuzzle.answers} />
+          <SportsConnectionsGame
+            key={sportsPuzzle.date}
+            groups={sportsPuzzle.answers}
+          />
         </section>
       ) : (
         <section className="rounded-2xl border border-slate-700 bg-slate-900 p-8 mb-8 shadow-sm text-center">
           <span className="text-4xl mb-4 block">🏟️</span>
           <h2 className="font-heading text-lg font-bold text-white mb-2">
-            Sports Edition guide
+            NYT Connections Sports Edition Guide
           </h2>
           <p className="text-sm text-slate-400 max-w-md mx-auto">
-            A verified sports board is currently unavailable. Explore the sports strategy guide below or play classic Connections.
+            A verified Connections Sports Edition board is currently
+            unavailable. Explore the strategy guide below or play classic
+            Connections.
           </p>
           <Link
             href="/connections-hint-today"
@@ -266,11 +306,11 @@ export default async function ConnectionsSportsEditionPage({
         </section>
       )}
 
-      {/* Recent Sports Puzzles Sidebar */}
+      {/* Recent Sports Puzzles */}
       {recentSports.length > 0 && (
         <section className="rounded-2xl border border-border bg-card p-5 shadow-sm mb-8">
           <h2 className="font-heading text-base font-bold text-foreground mb-3">
-            Recent Sports Edition Puzzles
+            Recent Connections Sports Edition Puzzles
           </h2>
           <div className="grid gap-2 sm:grid-cols-2 md:grid-cols-4">
             {recentSports.map((p) => (
@@ -292,12 +332,12 @@ export default async function ConnectionsSportsEditionPage({
       {/* Strategy Tips */}
       <section className="mt-12">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Sports Edition Strategy Guide
+          NYT Connections Sports Edition Strategy Guide
         </h2>
         <p className="mt-2 text-muted-foreground">
-          Sports Edition requires a different mindset than classic
-          Connections. These strategies are specific to sports vocabulary
-          puzzles.
+          Winning consistently at Connections Sports Edition calls for a
+          cross-league mindset. Use these four sports-specific habits before
+          submitting your first quartet.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {STRATEGY_TIPS.map((tip) => (
@@ -319,35 +359,64 @@ export default async function ConnectionsSportsEditionPage({
         </div>
       </section>
 
+      {/* Four Color Tiers */}
+      <section className="mt-10">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          Four Difficulty Colors in Connections Sports Edition
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          Every NYT Connections Sports Edition grid follows the same
+          yellow-to-purple difficulty ladder as the classic game, adapted to
+          sports trivia and wordplay.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {SPORTS_COLOR_TIERS.map((item) => (
+            <div
+              key={item.tier}
+              className={`rounded-xl border ${item.border} bg-card p-5`}
+            >
+              <span
+                className={`inline-block rounded-md px-2.5 py-0.5 text-xs font-bold ${item.badge}`}
+              >
+                {item.tier}
+              </span>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                {item.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* What Is Sports Edition */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          What Is Connections Sports Edition?
+          What Is NYT Connections Sports Edition?
         </h2>
         <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
           <p>
-            NYT Connections Sports Edition launched as a daily variant of the
-            original Connections puzzle, designed specifically for sports
-            fans. The format is identical — 16 words, four groups, four
-            mistakes allowed — but every word on the board relates to the
-            world of sports.
+            NYT Connections Sports Edition launched as a dedicated daily spin-off
+            of Connections tailored to sports fans. The core mechanics stay
+            identical—16 tiles, four groups of four, and four allowed
+            mistakes—yet every tile on a Connections Sports Edition grid links
+            to athletics, leagues, venues, or sports slang.
           </p>
           <p>
-            What makes Sports Edition uniquely challenging is the density of
-            cross-sport vocabulary. A single word can be relevant to multiple
-            sports: &ldquo;Drive&rdquo; is a golf shot, a basketball play, and a
-            football offensive strategy. &ldquo;Match&rdquo; is a tennis contest, a
-            soccer game, and a wrestling bout. The puzzle exploits these
-            overlaps to create misdirection that catches even dedicated sports
-            fans.
+            What makes NYT Connections Sports Edition uniquely tricky is dense
+            cross-sport overlap. A single word regularly spans three or four
+            sports: &ldquo;Drive&rdquo; fits golf, basketball, and football;
+            &ldquo;Match&rdquo; fits tennis, soccer, and boxing; &ldquo;Birdie&rdquo;
+            or &ldquo;Eagle&rdquo; bridge golf scores and mascots. Connections
+            Sports Edition thrives on turning those shared terms into convincing
+            five-word traps.
           </p>
           <p>
-            The difficulty colors work the same way — yellow is easiest,
-            purple is hardest. But in Sports Edition, the purple group often
-            hides behind an unexpected connection type: athlete last names
-            that are common words, team names grouped by their literal
-            meaning rather than their league, or equipment that crosses
-            sports.
+            The four color tiers match classic NYT Connections—yellow is most
+            direct and purple is trickiest. In NYT Connections Sports Edition,
+            purple groups frequently hinge on athlete surnames that double as
+            ordinary words, franchises grouped by literal mascot meanings, or
+            fill-in-the-blank sports idioms that only click after clearing the
+            easier rows.
           </p>
         </div>
       </section>
@@ -355,21 +424,21 @@ export default async function ConnectionsSportsEditionPage({
       {/* How It Differs */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          How Sports Edition Differs from Classic Connections
+          How Connections Sports Edition Differs from Classic Connections
         </h2>
         <div className="mt-6 rounded-xl border border-border bg-card overflow-hidden">
           <div className="grid grid-cols-3 bg-muted/30 p-3 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <span>Aspect</span>
-            <span className="text-center">Classic</span>
-            <span className="text-center">Sports Edition</span>
+            <span className="text-center">Classic Connections</span>
+            <span className="text-center">Connections Sports Edition</span>
           </div>
           {[
-            ["Vocabulary", "Any English words", "Sports-related only"],
-            ["Knowledge needed", "General/pop culture", "Sports awareness"],
-            ["Common traps", "Double-meaning words", "Cross-sport terms"],
-            ["Purple group", "Wordplay/structural", "Unexpected sports connection"],
-            ["Target audience", "Word puzzle fans", "Sports + puzzle fans"],
-            ["Difficulty source", "Language complexity", "Sports domain overlap"],
+            ["Vocabulary", "Any English words", "Sports-related vocabulary only"],
+            ["Knowledge needed", "General & pop culture", "Multi-sport awareness"],
+            ["Common traps", "Double-meaning words", "Cross-sport term overlaps"],
+            ["Purple group", "Wordplay & phrasing", "Sports wordplay & hidden links"],
+            ["Target audience", "Word puzzle fans", "Sports & puzzle fans"],
+            ["Archive depth", "1,200+ classic boards", "780+ archived sports boards"],
           ].map(([aspect, classic, sports]) => (
             <div
               key={aspect}
@@ -390,12 +459,11 @@ export default async function ConnectionsSportsEditionPage({
       {/* Common Category Types */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Common Sports Edition Category Types
+          Common NYT Connections Sports Edition Category Types
         </h2>
         <p className="mt-2 text-muted-foreground">
-          These are the recurring category patterns you will encounter in
-          Sports Edition. Familiarizing yourself with these types gives you a
-          significant advantage.
+          These four recurring themes show up week after week across Connections
+          Sports Edition boards. Learning them cuts down on one-away guesses.
         </p>
         <div className="mt-6 space-y-4">
           {SPORTS_CATEGORIES.map((cat) => (
@@ -420,50 +488,92 @@ export default async function ConnectionsSportsEditionPage({
       {/* Who Should Play */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground">
-          Who Should Play Sports Edition?
+          Who Enjoys This Daily Sports Variant Most?
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border border-emerald-100 bg-card p-5 dark:border-emerald-900/30">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Sports Fans Who Love Puzzles
+              Sports Fans Who Love Word Games
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              If you follow multiple sports and enjoy word games, Sports
-              Edition is designed for you. Your sports knowledge becomes a
-              puzzle-solving superpower.
+              If you follow multiple leagues and enjoy daily word puzzles,
+              this daily sports board turns your athletic vocabulary into a
+              rewarding daily challenge.
             </p>
           </div>
           <div className="rounded-xl border border-blue-100 bg-card p-5 dark:border-blue-900/30">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Classic Connections Players
+              Classic NYT Connections Solvers
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              If you play daily Connections and want a second puzzle, Sports
-              Edition provides a fresh challenge with the same satisfying
-              format. Your categorization skills transfer directly.
+              Already finished today&apos;s classic puzzle? The athletic spin-off
+              gives you a fresh second 4×4 board where your elimination and
+              pattern habits transfer immediately.
             </p>
           </div>
           <div className="rounded-xl border border-amber-100 bg-card p-5 dark:border-amber-900/30">
             <h3 className="font-heading text-sm font-bold text-foreground mb-2">
-              Casual Sports Fans
+              Casual Viewers &amp; Trivia Learners
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              You do not need encyclopedic sports knowledge. Many categories
-              are about word meanings (team names as animals, equipment as
-              objects) rather than deep trivia. Basic awareness is enough.
+              Deep stats knowledge is optional—many groups reward spotting
+              wordplay, literal mascots, and everyday equipment names rather
+              than obscure box-score trivia.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Cross-Sport Walkthrough */}
+      <section className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+        <h2 className="font-heading text-2xl font-bold text-foreground">
+          How to Untangle Cross-Sport Overlaps Step by Step
+        </h2>
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            The biggest difference between winning on your first try and burning
+            all four mistakes on a sports grid is slowing down when familiar
+            terms cluster together. Suppose a grid shows EAGLE, BIRDIE, FALCON,
+            HAWK, IRON, DRIVER, PUTTER, and WEDGE. At a glance, four birds and
+            four golf clubs appear obvious—yet EAGLE works both as a golf score,
+            a bird of prey, and an NFL franchise from Philadelphia.
+          </p>
+          <p>
+            Before clicking Submit, scan every remaining tile for hidden links
+            such as league cities, championship trophies, Hall of Fame last
+            names, or dual-meaning verbs like &ldquo;pitch,&rdquo;
+            &ldquo;strike,&rdquo; &ldquo;serve,&rdquo; and &ldquo;check.&rdquo;
+            Checking whether five tiles share one league theme tells you
+            immediately that one word is acting as bait for a blue or purple
+            category.
+          </p>
+          <p>
+            Whenever you hit a &ldquo;One away&rdquo; alert, step back and test
+            each tile in a different sport entirely. Does &ldquo;love&rdquo;
+            mean zero in tennis or an NBA forward&apos;s surname? Does
+            &ldquo;heat&rdquo; mean a track qualifying race or Miami&apos;s
+            basketball franchise? Running that two-second cross-league check
+            before every guess protects your streak across even the trickiest
+            weekend boards.
+          </p>
+          <p>
+            Once you finish today&apos;s grid, spend thirty seconds reviewing
+            any category that surprised you, then open an archived date from
+            last month to see how recurring sports phrasing, nickname sets, and
+            equipment overlaps reappear across the calendar.
+          </p>
         </div>
       </section>
 
       {/* CTA */}
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 text-center text-white sm:p-8">
         <h2 className="font-heading text-lg font-bold">
-          Looking for More Challenges?
+          Want More After NYT Connections Sports Edition?
         </h2>
         <p className="mt-2 text-sm text-blue-100">
-          Play classic Connections, practice with historical puzzles, or
-          explore sports categories across the archive.
+          Switch to today&apos;s classic Connections puzzle, replay 780+ boards
+          in the Connections Sports Edition archive, or train in unlimited
+          practice mode.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -484,8 +594,12 @@ export default async function ConnectionsSportsEditionPage({
       {/* FAQ */}
       <section className="mt-10">
         <h2 className="font-heading text-2xl font-bold text-foreground text-center">
-          Sports Edition FAQ
+          NYT Connections Sports Edition FAQ
         </h2>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Quick answers about playing Connections Sports Edition, archive
+          replays, and daily release times.
+        </p>
         <div className="mt-6 space-y-4 max-w-3xl mx-auto">
           {FAQ_ITEMS.map((item) => (
             <div

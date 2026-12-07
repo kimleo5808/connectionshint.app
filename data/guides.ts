@@ -21,6 +21,8 @@ export type Guide = {
   level: string;
   levelLabel: string;
   sections: GuideSection[];
+  faqHeading?: string;
+  faqs?: { question: string; answer: string }[];
 };
 
 export const GUIDES: Guide[] = [
@@ -581,58 +583,95 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "category-types",
-    title: "Types of Categories in NYT Connections (Complete Guide)",
-    metaTitle: "Types of Categories in NYT Connections (With Examples)",
+    title: "NYT Connections Category Types: Complete Guide With Examples",
+    metaTitle: "NYT Connections Category Types – Complete Guide With Examples",
     description:
-      "Every NYT Connections category type explained with real examples: semantic sets, fill-in-the-blank phrases, wordplay, pop culture, and purple-group traps.",
+      "Learn every NYT Connections category types pattern with real examples: semantic sets, functional links, wordplay, pop culture, and purple Connections category types.",
     keywords: [
-      "types of categories in connections",
       "connections category types",
+      "nyt connections category types",
+      "category types",
+      "types of categories in connections",
       "NYT connections categories",
-      "connections themes",
       "connections patterns",
-      "connections examples",
     ],
     icon: "📂",
     readTime: "15 min read",
     level: "intermediate",
     levelLabel: "Comprehensive Reference",
+    faqHeading: "NYT Connections Category Types FAQ",
+    faqs: [
+      {
+        question: "What are the main NYT Connections category types?",
+        answer:
+          "Across 1,200+ puzzles, NYT Connections category types fall into five primary families: semantic sets (synonyms and taxonomies), functional links (actions, locations, and properties), cultural and trivia sets, abstract or metaphorical themes, and wordplay Connections category types such as fill-in-the-blank phrases, homophones, and hidden words.",
+      },
+      {
+        question: "Which Connections category types usually appear in Yellow and Green?",
+        answer:
+          "Yellow and Green most often feature semantic Connections category types—direct synonyms, everyday object taxonomies, and familiar topic groups. Green introduces slightly tighter domain vocabulary or two-step associations while remaining meaning-based.",
+      },
+      {
+        question: "Which NYT Connections category types are hardest to spot?",
+        answer:
+          "Wordplay Connections category types dominate the Purple tier and trip up the most solvers. Fill-in-the-blank phrases (___ BALL, FIRE ___), words hiding shorter words at their starts or ends, homophones, single-letter deletions, and anagrams require ignoring literal definitions completely.",
+      },
+      {
+        question: "How many Connections category types can appear on a single 16-word board?",
+        answer:
+          "Every puzzle contains four distinct groups that typically span three or four different NYT Connections category types—for example, one synonym group, one trivia or cultural group, one functional group, and one wordplay group.",
+      },
+      {
+        question: "How do editors mix Connections category types to create red herrings?",
+        answer:
+          "Editors deliberately plant words that fit two different Connections category types at once—such as a fruit name that also completes a tech brand or a ___ PIE phrase. Checking all four groups before submitting neutralizes these overlaps.",
+      },
+      {
+        question: "How can I train recognition across all NYT Connections category types?",
+        answer:
+          "Browse real historical themes in our Category Explorer, drill wordplay in our Purple Groups trainer, and review missed daily boards by labeling which of the five Connections category types caught you off guard.",
+      },
+    ],
     sections: [
       {
         id: "semantic-categories",
         icon: "🌍",
-        title: "Semantic Categories",
+        title: "Semantic Connections Category Types",
         content:
-          "The most common type of category based on meaning and classification:",
+          "Semantic groupings are the foundation of NYT Connections category types. They connect four words through literal definitions, shared classifications, or direct synonyms, making them the most common yellow and green sets on daily boards.",
         subsections: [
           {
-            title: "Basic Taxonomy",
-            content: "Straightforward groupings based on classification:",
+            title: "Basic Taxonomy & Direct Synonyms",
+            content:
+              "Straightforward groupings built around textbook classes or interchangeable words with the same part of speech:",
             items: [
               "Animals — farm, pets, aquatic, wild (DOG, CAT, HORSE, COW)",
               "Foods & Drinks — fruits, vegetables, beverages (APPLE, BANANA, ORANGE, CHERRY)",
               "Colors — primary, rainbow, shades (RED, BLUE, GREEN, YELLOW)",
               "Body Parts — limbs, organs, facial features (ARM, LEG, HEAD, FOOT)",
+              "Exact Synonyms — verbs or adjectives sharing one meaning (DASH, BOLT, SPRINT, DART)",
             ],
           },
           {
-            title: "Objects & Places",
-            content: "Categories based on physical objects and locations:",
+            title: "Objects, Apparel & Everyday Places",
+            content:
+              "Semantic themes centered on physical objects, clothing items, and shared venues:",
             items: [
-              "Furniture — living room, bedroom, kitchen items",
-              "Clothing — formal, casual, accessories",
-              "Transportation — land, sea, air vehicles",
-              "Tools & Equipment — construction, kitchen, garden",
+              "Furniture — living room, bedroom, kitchen pieces",
+              "Clothing — formalwear, footwear, accessories",
+              "Transportation — land, sea, and air vehicles",
+              "Tools & Equipment — workshop, kitchen, and garden gear",
             ],
           },
           {
-            title: "Professional & Academic",
-            content: "Domain-specific vocabulary categories:",
+            title: "Professional & Domain Vocabulary",
+            content:
+              "Slightly narrower semantic Connections category types that lean on specialized or academic terms:",
             items: [
-              "Occupations — medical, legal, technical professions",
-              "Academic Subjects — STEM, humanities, arts",
-              "Scientific Terms — chemistry, physics, biology",
-              "Sports & Games — equipment, positions, rules",
+              "Occupations — medical, legal, and technical professions",
+              "Academic Subjects — STEM, humanities, and fine arts",
+              "Scientific Terms — chemistry, physics, and biology units",
+              "Sports & Games — equipment, scoring terms, and field positions",
             ],
           },
         ],
@@ -640,13 +679,14 @@ export const GUIDES: Guide[] = [
       {
         id: "functional-categories",
         icon: "⚙️",
-        title: "Functional Categories",
+        title: "Functional Connections Category Types",
         content:
-          "Categories based on what things do or how they relate functionally:",
+          "Functional Connections category types group four seemingly unrelated nouns or verbs by what they do, where they appear, or which physical trait they share. These groupings frequently anchor Green and Blue rows.",
         subsections: [
           {
-            title: "Action Categories",
-            content: "Things grouped by actions they perform or receive:",
+            title: "Action & Verb-Driven Sets",
+            content:
+              "Words linked by a single verb they can perform or receive—one of the trickiest mid-tier patterns:",
             items: [
               'Things You Can "Break" — record, silence, dawn, fast',
               'Things You Can "Catch" — ball, cold, fire, breath',
@@ -655,20 +695,24 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            title: "Location Categories",
-            content: "Things grouped by where they're found:",
+            title: "Location & Container Sets",
+            content:
+              "Functional groupings united by a specific setting or physical compartment:",
             items: [
               "Things Found in a Kitchen — whisk, oven, spatula, colander",
               "Things Found in Space — asteroid, nebula, comet, quasar",
               "Things Found Underground — subway, roots, pipes, fossils",
+              "Things With a Neck — bottle, guitar, shirt, giraffe",
             ],
           },
           {
-            title: "Property Categories",
-            content: "Things grouped by shared properties:",
+            title: "Shared Property Sets",
+            content:
+              "Objects grouped by texture, shape, temperature, or distinctive mechanical parts:",
             items: [
               "Hot Things — sun, pepper, sauna, lava",
               "Round Things — ball, globe, wheel, coin",
+              "Things With Teeth — comb, gear, zipper, shark",
               "Sharp Things — knife, wit, cheddar, turn",
             ],
           },
@@ -677,13 +721,14 @@ export const GUIDES: Guide[] = [
       {
         id: "wordplay-categories",
         icon: "🎭",
-        title: "Wordplay Categories",
+        title: "Wordplay NYT Connections Category Types",
         content:
-          "These tricky categories are based on language structure rather than meaning:",
+          "Wordplay Connections category types ignore literal meaning altogether and connect tiles through phrases, spelling, letters, or pronunciation. Mastering these patterns is essential for solving Purple groups consistently.",
         subsections: [
           {
-            title: "Compound Word Categories",
-            content: "Words that combine with a common term:",
+            title: "Fill-in-the-Blank & Compound Phrases",
+            content:
+              "The single most frequent purple pattern among all NYT Connections category types—four tiles that sit on the same side of one missing word:",
             items: [
               'Words Before "BALL" — basket, foot, base, snow',
               'Words After "FIRE" — truck, place, work, fly',
@@ -692,22 +737,24 @@ export const GUIDES: Guide[] = [
             ],
           },
           {
-            title: "Letter Pattern Categories",
-            content: "Words sharing spelling or letter patterns:",
+            title: "Letter-Structure & Hidden Words",
+            content:
+              "Structural sets where spelling mechanics hide the theme inside or across letters:",
             items: [
               "Palindromes — KAYAK, LEVEL, RADAR, ROTOR",
-              "Anagrams — LISTEN/SILENT, EARTH/HEART",
-              "Words Containing a Hidden Word — carPET, diaMOND",
-              "Double Letter Words — BOOK, FEET, GOOD, KEEP",
+              "Anagrams — ABUT→TUBA, BULGE→BUGLE, VOILA→VIOLA",
+              "Hidden Starts or Endings — BELFAST (FAST), VALLEY (ALLEY)",
+              "Single-Letter Deletions — FAIR→FIR, MARPLE→MAPLE",
             ],
           },
           {
-            title: "Sound Pattern Categories",
-            content: "Words connected by pronunciation:",
+            title: "Sound-Alike & Phonetic Groups",
+            content:
+              "Auditory NYT Connections category types that only reveal themselves when you say the printed tiles aloud:",
             items: [
-              "Rhyming Words — CAKE, LAKE, MAKE, STAKE",
-              "Homophones — BARE/BEAR, FLOWER/FLOUR",
-              "Alliterative Groups — shared starting sounds",
+              "Number Homophones — WON (one), TOO (two), FOR (four), ATE (eight)",
+              "Rhyming Phrases — HURDLE (Wordle), SWELLING SEA (Spelling Bee)",
+              "Silent-Letter Groups — SALMON, WALK, YOLK, CALM",
             ],
           },
         ],
@@ -715,38 +762,41 @@ export const GUIDES: Guide[] = [
       {
         id: "cultural-categories",
         icon: "🎬",
-        title: "Cultural Categories",
+        title: "Cultural & Trivia Connections Category Types",
         content:
-          "Categories requiring pop culture and general knowledge:",
+          "Cultural Connections category types draw on movies, music, geography, sports, and well-known brands. These groupings regularly appear in Blue rows and test breadth of general knowledge alongside lateral thinking.",
         subsections: [
           {
-            title: "Entertainment",
-            content: "Movies, TV, music, and media:",
+            title: "Entertainment & Pop Culture",
+            content:
+              "Media-focused sets spanning film, television, music, and games:",
             items: [
-              "Movie Franchises — characters, titles, actors",
-              "TV Show Characters — names from popular series",
-              "Music — genres, instruments, famous songs",
-              "Video Games — characters, titles, terms",
+              "Movie Franchises — iconic characters, directors, or one-word film titles",
+              "TV Show Casts & Settings — ensembles from classic sitcoms and dramas",
+              "Music — genres, instruments, Beatles albums, or one-name artists",
+              "Board & Video Games — classic game titles, pieces, and characters",
             ],
           },
           {
-            title: "Geographic",
-            content: "Places and locations around the world:",
+            title: "Geography & World Landmarks",
+            content:
+              "Place-based themes that often double as everyday nouns or people's names:",
             items: [
               "World Capitals — Paris, Tokyo, London, Cairo",
-              "US States — Texas, Maine, Ohio, Alaska",
-              "European Countries — France, Spain, Italy, Germany",
+              "US States & Cities — Maine, Phoenix, Austin, Charlotte",
+              "French Cities Hidden as English Words — NICE, TOURS, CANNES, DIJON",
               "Rivers & Mountains — Nile, Amazon, Everest, Alps",
             ],
           },
           {
-            title: "Historical & Brand",
-            content: "History and commercial references:",
+            title: "History, Literature & Brands",
+            content:
+              "Proper-noun sets that frequently overlap with ordinary words like APPLE, SHELL, or TARGET:",
             items: [
-              "US Presidents — Lincoln, Washington, Jefferson, Roosevelt",
-              "Tech Companies — Apple, Google, Meta, Amazon",
-              "Car Brands — Ford, Tesla, BMW, Toyota",
-              "Fashion Brands — Gucci, Prada, Nike, Adidas",
+              "US Presidents & Historical Figures — Lincoln, Grant, Pierce, Ford",
+              "Tech & Consumer Brands — Apple, Amazon, Oracle, Target",
+              "Car Models — Civic, Mustang, Beetle, Golf",
+              "Fashion & Sneaker Labels — Puma, Vans, Coach, Guess",
             ],
           },
         ],
@@ -754,39 +804,41 @@ export const GUIDES: Guide[] = [
       {
         id: "abstract-categories",
         icon: "🌟",
-        title: "Abstract Categories",
+        title: "Abstract & Figurative Themes",
         content:
-          "The trickiest categories based on abstract concepts and metaphors:",
+          "Abstract Connections category types stretch beyond concrete objects into idioms, metaphors, and conceptual themes. Recognizing these patterns keeps you from overlooking figurative meanings on stubborn boards.",
         subsections: [
           {
-            title: "Conceptual Categories",
-            content: "Groups based on abstract ideas:",
+            title: "Conceptual & Measurement Groups",
+            content:
+              "Groups built on non-physical units, qualities, and stages:",
             items: [
-              "Emotions — happy, sad, angry, afraid",
-              "Time Periods — second, minute, hour, day",
-              "Abstract Qualities — strength, courage, wisdom, justice",
-              "Life Stages — baby, child, teen, adult",
+              "Emotions & Moods — blue, down, glum, low",
+              "Time Periods — second, minute, hour, week",
+              "Abstract Qualities — grit, nerve, pluck, spine",
+              "Life Stages — infant, toddler, teen, adult",
             ],
           },
           {
-            title: "Metaphorical Categories",
+            title: "Metaphorical & Idiomatic Groups",
             content:
-              "Words with both literal and figurative meanings:",
+              "Sets where one everyday word shifts meaning across four idioms:",
             items: [
               'Things That Can Be "Broken" — heart, news, record, ice',
               'Things That Can "Run" — water, nose, stockings, marathon',
               'Things With "Wings" — bird, airplane, building, angel',
-              'Things That Are "Sharp" — knife, mind, dresser, turn',
+              'Contexts for "Keys" — piano, Florida, locksmith, cryptography',
             ],
           },
           {
-            title: "Thematic Categories",
-            content: "Words united by a common theme:",
+            title: "Thematic Scene Groups",
+            content:
+              "Words anchored to one recognizable event or domain—always verify they share a tight rule rather than a vague scene:",
             items: [
-              "Wedding Related — veil, ring, cake, toast",
-              "School Related — desk, bell, chalk, grade",
-              "Weather Related — storm, cloud, thunder, lightning",
-              "Money Related — bill, check, change, quarter",
+              "Wedding Traditions — veil, ring, bouquet, toast",
+              "Classroom Supplies — pencil, crayon, eraser, ruler",
+              "Severe Weather — squall, gale, cyclone, tempest",
+              "Money Slang — dough, bread, cheddar, loot",
             ],
           },
         ],
@@ -794,29 +846,58 @@ export const GUIDES: Guide[] = [
       {
         id: "difficulty-guide",
         icon: "📊",
-        title: "Category Difficulty Guide",
+        title: "How Connections Category Types Map to Colors",
         content:
-          "Understanding which category types appear at each difficulty level:",
+          "Mapping NYT Connections category types onto the four color tiers helps you predict which group is safest to submit first—or which group to lead with during a Reverse Rainbow attempt.",
         subsections: [
           {
-            title: "Yellow (Easiest)",
+            title: "Yellow — Straightforward Semantic Sets",
             content:
-              "Clear semantic relationships, common knowledge, unambiguous meanings, traditional taxonomies. These are the groups most people can spot immediately.",
+              "Direct synonyms, familiar everyday taxonomies, and unambiguous nouns. Yellow rarely uses wordplay or obscure trivia, making it the cleanest opening target.",
           },
           {
-            title: "Green (Moderate)",
+            title: "Green — Tighter Semantic & Functional Sets",
             content:
-              "Requires specialized knowledge, professional/academic domains, cultural references, thematic groupings. You need some domain expertise to spot these.",
+              "Domain vocabulary, shared actions, or concrete sets with one mild twist. Green sits one step narrower than Yellow and often shares a decoy tile with Blue.",
           },
           {
-            title: "Blue (Tricky)",
+            title: "Blue — Cultural, Trivia & Lateral Sets",
             content:
-              "Abstract relationships, multiple word meanings, functional groupings, lateral thinking required. These often trip up intermediate players.",
+              "Pop culture, brand names, geographic references, or functional sets requiring a non-obvious perspective. Blue rewards recognizing proper nouns disguised in all caps.",
           },
           {
-            title: "Purple (Hardest)",
+            title: "Purple — Wordplay & Structural Sets",
             content:
-              "Wordplay and linguistic tricks, highly creative connections, compound word patterns, structural relationships. Often solved through elimination after finding the other groups.",
+              "Fill-in-the-blank phrases, hidden words, homophones, letter deletions, and anagrams. When literal meanings refuse to connect four remaining tiles, switch straight into wordplay mode.",
+          },
+        ],
+      },
+      {
+        id: "spot-on-board",
+        icon: "🧭",
+        title: "4-Step Checklist to Spot Category Types on Any Board",
+        content:
+          "Use this quick scan sequence whenever you open a new 16-word grid to identify which NYT Connections category types are in play before spending a single guess.",
+        subsections: [
+          {
+            title: "1. Tag Parts of Speech First",
+            content:
+              "Group obvious verbs, adjectives, and plural nouns visually. Four matching parts of speech usually point straight to a semantic Yellow or Green set.",
+          },
+          {
+            title: "2. Count Candidates Beyond Four",
+            content:
+              "Whenever five or more tiles seem to match one theme, pause. That extra tile almost always belongs to a competing functional, cultural, or wordplay category type.",
+          },
+          {
+            title: "3. Isolate the Oddest Tile for Wordplay",
+            content:
+              "Pick the strangest spelling, two-word phrase, or oddly specific noun on the grid. Test fill-in-the-blank partners, hidden starts/endings, and homophones on that outlier first.",
+          },
+          {
+            title: "4. Verify All Four Category Types Before Submitting",
+            content:
+              "On tough boards, checking that the remaining tiles form clean groups confirms you haven't stolen a tile from another category type—saving lives and streaks alike.",
           },
         ],
       },
