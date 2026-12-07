@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T14:49:20.608Z",
+  "lastUpdated": "2026-12-07T05:04:36.761Z",
   "puzzles": [
     {
       "id": 111,
@@ -36613,6 +36613,52 @@
             "SOON",
             "RAZOR",
             "WILD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1232,
+      "date": "2026-12-07",
+      "answers": [
+        {
+          "level": 0,
+          "group": "PRE-SNAP FOOTBALL ACTIONS",
+          "members": [
+            "AUDIBLE",
+            "HARD COUNT",
+            "MOTION",
+            "SHIFT"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "NASHVILLE TEAMS",
+          "members": [
+            "SOUNDS",
+            "PREDATORS",
+            "COMMODORES",
+            "TITANS"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "TENNIS _____",
+          "members": [
+            "COURT",
+            "ELBOW",
+            "SHOES",
+            "RACKET"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "NHL TEAMS, WITH THE FIRST LETTER CHANGED",
+          "members": [
+            "PETS",
+            "MILERS",
+            "PUCKS",
+            "CLUES"
           ]
         }
       ]

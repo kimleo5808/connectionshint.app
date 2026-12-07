@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T14:49:18.510Z",
+  "lastUpdated": "2026-12-07T05:04:34.601Z",
   "puzzles": [
     {
       "id": 1,
@@ -58607,6 +58607,52 @@
             "FIGHTER",
             "LEGAL",
             "SMARTS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1275,
+      "date": "2026-12-07",
+      "answers": [
+        {
+          "level": 0,
+          "group": "RIFFLE (THROUGH)",
+          "members": [
+            "FLIP",
+            "LEAF",
+            "SKIM",
+            "THUMB"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "PARTS OF A MUSHROOM",
+          "members": [
+            "CAP",
+            "GILLS",
+            "SPORES",
+            "STEM"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "___ LIGHT",
+          "members": [
+            "BUD",
+            "PILOT",
+            "TRAFFIC",
+            "UV"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "BIG CATS MINUS FIRST LETTER",
+          "members": [
+            "ANTHER",
+            "IGER",
+            "ION",
+            "UMA"
           ]
         }
       ]
