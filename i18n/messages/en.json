@@ -6,7 +6,11 @@
         "href": "/connections-hint-today"
       },
       {
-        "name": "Play Unlimited",
+        "name": "Connections Unlimited",
+        "href": "/connections-unlimited"
+      },
+      {
+        "name": "Connections Practice",
         "href": "/connections-practice"
       },
       {
@@ -37,8 +41,12 @@
           "title": "Play & Variants",
           "links": [
             {
+              "href": "/connections-unlimited",
+              "name": "Connections Unlimited"
+            },
+            {
               "href": "/connections-practice",
-              "name": "Play Unlimited"
+              "name": "Connections Practice"
             },
             {
               "href": "/connections-sports-edition",
@@ -174,6 +182,10 @@
             {
               "href": "/blog",
               "name": "Blog"
+            },
+            {
+              "href": "/wordle-unlimited",
+              "name": "Wordle Unlimited"
             },
             {
               "href": "/4-letters",

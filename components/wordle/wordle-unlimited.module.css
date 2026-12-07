@@ -1,0 +1,553 @@
+.shell {
+  --navy: #16243a;
+  --edge: hsl(var(--border));
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+  overflow: hidden;
+  background: hsl(var(--card));
+  box-shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.22);
+  scroll-margin-top: 5rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.6rem clamp(0.85rem, 2.2vw, 1.4rem);
+  background: var(--navy);
+  color: #f8fafc;
+}
+
+.lengthGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lengthLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+  margin-right: 0.25rem;
+}
+
+.lengthGroup button {
+  min-width: 1.95rem;
+  height: 1.9rem;
+  padding: 0 0.45rem;
+  border-radius: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all 0.15s ease;
+}
+
+.lengthGroup button[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #ffffff;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.toggleBtn {
+  height: 1.95rem;
+  padding: 0 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: all 0.15s ease;
+}
+
+.toggleBtn[aria-pressed="true"] {
+  background: #10b981;
+  border-color: #10b981;
+  color: #052e16;
+}
+
+.gridLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(17.5rem, 0.92fr);
+  align-items: stretch;
+}
+
+.boardPane {
+  padding: clamp(0.85rem, 2vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.challengeBanner {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+:global(.dark) .challengeBanner {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93c5fd;
+}
+
+.toastSlot {
+  min-height: 1.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast {
+  padding: 0.22rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+:global(.dark) .toast {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.boardRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.boardRow {
+  display: flex;
+  justify-content: center;
+  gap: 0.36rem;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 0.45rem;
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  user-select: none;
+  transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cellTbd {
+  border-color: #64748b;
+  transform: scale(1.03);
+}
+
+.cellCorrect {
+  background: #538d4e;
+  border-color: #538d4e;
+  color: #ffffff;
+}
+
+.cellPresent {
+  background: #b59f3b;
+  border-color: #b59f3b;
+  color: #ffffff;
+}
+
+.cellAbsent {
+  background: #64748b;
+  border-color: #64748b;
+  color: #ffffff;
+}
+
+.highContrast .cellCorrect {
+  background: #f5793a;
+  border-color: #f5793a;
+}
+
+.highContrast .cellPresent {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.keyboard {
+  width: 100%;
+  max-width: 31rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  margin-top: 0.25rem;
+}
+
+.keyRow {
+  display: flex;
+  justify-content: center;
+  gap: 0.26rem;
+}
+
+.key {
+  flex: 1;
+  min-width: 0;
+  height: 2.55rem;
+  border-radius: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 750;
+  background: #e2e8f0;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.12s ease, background-color 0.18s ease;
+}
+
+:global(.dark) .key {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.key:hover {
+  filter: brightness(0.94);
+}
+
+.keyWide {
+  flex: 1.55;
+  font-size: 0.72rem;
+}
+
+.keyCorrect {
+  background: #538d4e !important;
+  color: #ffffff !important;
+}
+
+.keyPresent {
+  background: #b59f3b !important;
+  color: #ffffff !important;
+}
+
+.keyAbsent {
+  background: #64748b !important;
+  color: #ffffff !important;
+  opacity: 0.72;
+}
+
+.highContrast .keyCorrect {
+  background: #f5793a !important;
+}
+
+.highContrast .keyPresent {
+  background: #3b82f6 !important;
+}
+
+.roundActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.primaryBtn {
+  min-height: 2.45rem;
+  padding: 0 1.15rem;
+  border-radius: 9999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.primaryBtn:hover {
+  filter: brightness(0.95);
+}
+
+.secondaryBtn {
+  min-height: 2.45rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  border: 1px solid var(--edge);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+.secondaryBtn:hover {
+  background: hsl(var(--muted));
+}
+
+.sidePane {
+  padding: clamp(0.9rem, 2vw, 1.35rem);
+  background: hsl(var(--muted) / 0.38);
+  border-left: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.statCard {
+  border-radius: 0.6rem;
+  border: 1px solid var(--edge);
+  background: hsl(var(--card));
+  padding: 0.48rem 0.25rem;
+  text-align: center;
+}
+
+.statCard strong {
+  display: block;
+  font: 750 1.1rem / 1.1 var(--font-heading), sans-serif;
+  color: hsl(var(--foreground));
+}
+
+.statCard span {
+  display: block;
+  margin-top: 0.16rem;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.distCard {
+  border-radius: 0.65rem;
+  border: 1px solid var(--edge);
+  background: hsl(var(--card));
+  padding: 0.65rem 0.75rem;
+}
+
+.distTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: hsl(var(--muted-foreground));
+  margin-bottom: 0.45rem;
+}
+
+.distList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.distRow {
+  display: grid;
+  grid-template-columns: 0.9rem 1fr;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.distTrack {
+  background: hsl(var(--muted));
+  border-radius: 0.25rem;
+  overflow: hidden;
+  height: 1.15rem;
+}
+
+.distBar {
+  height: 100%;
+  min-width: 1.35rem;
+  background: #538d4e;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.35rem;
+  border-radius: 0.25rem;
+  transition: width 0.25s ease;
+}
+
+.highContrast .distBar {
+  background: #f5793a;
+}
+
+.nextFullBtn {
+  width: 100%;
+  min-height: 2.6rem;
+  border-radius: 0.65rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.nextFullBtn:hover {
+  filter: brightness(0.95);
+}
+
+.drawer {
+  border-radius: 0.65rem;
+  border: 1px dashed var(--edge);
+  background: hsl(var(--card));
+  padding: 0.55rem 0.75rem;
+}
+
+.drawer summary {
+  cursor: pointer;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.challengeForm {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.challengeRow {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.challengeRow input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.2rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--edge);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  padding: 0.25rem 0.6rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.challengeRow button {
+  min-height: 2.2rem;
+  border-radius: 0.45rem;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+:global(.dark) .challengeRow button {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.footerLinks {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--edge);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+}
+
+.footerLinks a {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tldrBox {
+  margin-bottom: 1.5rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--rule);
+  background: var(--wash);
+  padding: 1.1rem 1.3rem;
+}
+
+.tldrBox > strong {
+  display: block;
+  font: 700 0.92rem / 1.3 var(--font-heading), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.tldrBox p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: none;
+}
+
+.verdictGrid {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 1.4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.verdictCard {
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+  padding: 0.95rem 1rem;
+}
+
+.verdictCard h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.verdictCard p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .gridLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidePane {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .verdictGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

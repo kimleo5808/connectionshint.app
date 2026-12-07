@@ -32,10 +32,16 @@ const FEATURE_ICONS = [Lightbulb, Grid3X3, Clock, Puzzle, Shield, Sparkles];
 
 const PLAY_MODES_AND_TOOLS = [
   {
-    href: "/connections-practice",
+    href: "/connections-unlimited",
     badge: "Unlimited",
-    title: "Play Unlimited Archive",
-    description: "Solve 1,200+ past NYT Connections puzzles sorted by Easy, Medium, and Hard difficulty.",
+    title: "Connections Unlimited",
+    description: "Play 1,268 real past NYT Connections puzzles back-to-back with unplayed filtering and optional relaxed lives.",
+  },
+  {
+    href: "/connections-practice",
+    badge: "Guided",
+    title: "Connections Practice",
+    description: "Train by Easy, Medium, or Hard difficulty with a side-by-side progressive hint panel and session win rate.",
   },
   {
     href: "/connections-maker",
@@ -102,6 +108,12 @@ const PLAY_MODES_AND_TOOLS = [
     badge: "Spoiler-Free",
     title: "Connections Scratchpad",
     description: "Type today's 16 tiles, drag words into test rows, and untangle overlaps without spoilers.",
+  },
+  {
+    href: "/wordle-unlimited",
+    badge: "Endless Wordle",
+    title: "Wordle Unlimited Free",
+    description: "Play endless 4 to 11-letter Wordle with Hard Mode, high-contrast tiles, live guess stats, and friend challenge links.",
   },
 ];
 

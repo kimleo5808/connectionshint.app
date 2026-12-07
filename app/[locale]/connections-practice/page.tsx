@@ -104,9 +104,9 @@ const FAQ_ITEMS = [
       "Our NYT Connections practice mode draws directly from the full archive of 1,200+ historical NYT Connections boards. Filtering by Easy, Medium, Hard, or Random deals a real playable 4×4 grid immediately—so you can play Connections unlimited without waiting for midnight ET.",
   },
   {
-    question: "Can I play Connections unlimited for free without an account?",
+    question: "How does this NYT Connections practice mode differ from Connections Unlimited?",
     answer:
-      "Yes. You can play Connections unlimited right on this Connections practice page with no login, no daily cap, and instant board switching across every archived puzzle.",
+      "NYT Connections practice mode pairs every board with an always-open progressive hints panel so you can learn category logic step by step. If you want a full-screen endless streak mode with unplayed-only filtering and optional relaxed lives, try our dedicated Connections Unlimited page.",
   },
   {
     question: "Does NYT Connections practice mode include spoiler-free hints?",
@@ -129,7 +129,7 @@ const FAQ_ITEMS = [
       "Each puzzle's four category labels are scored for structural complexity. Boards with fill-in-the-blank phrases, wordplay indicators, or abstract purple categories are placed in Hard, while direct thematic boards land in Easy.",
   },
   {
-    question: "What is the best routine when you play Connections unlimited?",
+    question: "What is the best daily routine for NYT Connections practice?",
     answer:
       "Start with one or two Easy warm-up boards in NYT Connections practice mode, move to Medium until you clear grids with one or zero mistakes, and finish with Hard boards to strengthen purple-group pattern recognition.",
   },
@@ -145,16 +145,15 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Practice",
-    title: `NYT Connections Practice Mode – Play Connections Unlimited (${count}+ Boards)`,
+    title: `NYT Connections Practice Mode – Train by Difficulty (${count}+ Boards)`,
     exactTitle: true,
-    description: `Start free NYT Connections practice mode and play Connections unlimited across ${count}+ past boards. Filter Easy, Medium, or Hard in our Connections practice archive.`,
+    description: `Start free NYT Connections practice mode across ${count}+ archived boards. Filter Easy, Medium, or Hard in Connections practice with built-in progressive hints.`,
     keywords: [
       "NYT Connections practice mode",
       "NYT Connections practice",
       "connections practice",
-      "play connections unlimited",
-      "connections unlimited",
       "practice connections game",
+      "connections difficulty practice",
       "play connections online",
     ],
     locale: locale as Locale,
@@ -196,10 +195,10 @@ export default async function ConnectionsPracticePage({
           </span>
         </div>
         <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-[2rem] lg:leading-tight lg:whitespace-nowrap">
-          NYT Connections Practice Mode &ndash; Play Connections Unlimited
+          NYT Connections Practice Mode
         </h1>
         <p className="mx-auto mt-2 max-w-3xl text-xs text-muted-foreground sm:text-sm">
-          Play Connections unlimited right below across {totalCount.toLocaleString()}+ archived NYT boards—switch Easy, Medium, Hard, or Random anytime with built-in spoiler-free hints.
+          Train across {totalCount.toLocaleString()}+ archived NYT Connections boards—switch Easy, Medium, Hard, or Random anytime with built-in spoiler-free hints.
         </p>
       </header>
 
@@ -217,6 +216,12 @@ export default async function ConnectionsPracticePage({
           More Connections Practice Variants &amp; Study Tools
         </p>
         <div className="flex flex-wrap justify-center gap-2">
+          <Link
+            href="/connections-unlimited"
+            className="rounded-full border border-blue-300 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300 sm:text-sm"
+          >
+            Play Connections Unlimited
+          </Link>
           <Link
             href="/timed-connections"
             className="rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-blue-400 sm:text-sm"

@@ -26,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/how-to-play-connections',
     '/connections-hint-faq',
     '/connections-hint',
+    '/connections-unlimited',
+    '/wordle-unlimited',
     '/connections-practice',
     '/timed-connections',
     '/mini-connections',
@@ -73,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: (dailyPages.has(page) ? 'daily' : 'weekly') as ChangeFrequency,
     priority:
       page === '' ? 1.0
-      : page === '/connections-hint-today' ? 0.95
+      : page === '/connections-hint-today' || page === '/connections-unlimited' || page === '/wordle-unlimited' ? 0.95
       : ['/connections-practice', '/connections-maker', '/connections-for-kids', '/connections-printable', '/connections-sports-edition', '/connections-word-finder', '/most-common-connections-words'].includes(page) ? 0.9
       : 0.8,
   }))

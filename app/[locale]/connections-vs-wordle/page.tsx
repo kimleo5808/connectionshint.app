@@ -583,10 +583,10 @@ export default async function ConnectionsVsWordlePage({
             Play Connections
           </Link>
           <Link
-            href="/5-letters"
+            href="/wordle-unlimited"
             className="rounded-lg border-2 border-white px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-blue-700"
           >
-            Play Wordle
+            Play Wordle Unlimited
           </Link>
         </div>
       </section>
@@ -598,8 +598,8 @@ export default async function ConnectionsVsWordlePage({
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: "/connections-practice", title: "Practice Connections", desc: "Unlimited puzzles", icon: Sparkles },
-            { href: "/5-letters", title: "5-Letter Wordle", desc: "Classic word game", icon: Zap },
+            { href: "/connections-unlimited", title: "Connections Unlimited", desc: "Endless archived boards", icon: Sparkles },
+            { href: "/wordle-unlimited", title: "Wordle Unlimited Free", desc: "4–11 letter endless mode", icon: Zap },
             { href: "/connections-stats", title: "Puzzle Stats", desc: "Data & trends", icon: Target },
             { href: "/guides/beginner-guide", title: "Beginner Guide", desc: "Learn the basics", icon: BookOpen },
           ].map((link) => (

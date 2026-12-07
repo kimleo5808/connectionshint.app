@@ -51,6 +51,7 @@ function shuffleArray<T>(arr: T[]): T[] {
 interface ConnectionsGameProps {
   groups: (ConnectionsGroup & { hint?: string; explanation?: string })[];
   learningMode?: boolean;
+  unlimitedLives?: boolean;
   customPuzzle?: boolean;
   mini?: boolean;
   completionNote?: string;
@@ -58,9 +59,10 @@ interface ConnectionsGameProps {
   renderProgress?: (rows: string[], restart: () => void) => ReactNode;
   onGuess?: (group: ConnectionsGroup | null, status: GameStatus) => void;
   onReplay?: () => void;
+  nextBoardAction?: { label: string; onClick: () => void };
 }
 
-export default function ConnectionsGame({ groups, customPuzzle = false, mini = false, learningMode = false, completionNote, renderTile, renderProgress, onGuess, onReplay }: ConnectionsGameProps) {
+export default function ConnectionsGame({ groups, customPuzzle = false, mini = false, learningMode = false, unlimitedLives = false, completionNote, renderTile, renderProgress, onGuess, onReplay, nextBoardAction }: ConnectionsGameProps) {
   const groupSize = mini ? 3 : 4;
   const mistakeLimit = mini ? 3 : 4;
   // Build flat tile list once
@@ -76,6 +78,7 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [solvedLevels, setSolvedLevels] = useState<ConnectionsLevel[]>([]);
   const [mistakes, setMistakes] = useState(mistakeLimit);
+  const [wrongCount, setWrongCount] = useState(0);
   const [status, setStatus] = useState<GameStatus>("playing");
   const [message, setMessage] = useState<{
     text: string;
@@ -191,6 +194,12 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
         onGuess?.(null, "playing");
         return;
       }
+      setWrongCount((prev) => prev + 1);
+      if (unlimitedLives) {
+        setSelected(new Set());
+        onGuess?.(null, "playing");
+        return;
+      }
       const newMistakes = mistakes - 1;
       setMistakes(newMistakes);
       setSelected(new Set());
@@ -201,13 +210,14 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
       }
       onGuess?.(null, newMistakes <= 0 ? "lost" : "playing");
     }
-  }, [selected, status, groups, solvedLevels, mistakes, guessHistory, groupSize, learningMode, hintGroup, onGuess]);
+  }, [selected, status, groups, solvedLevels, mistakes, guessHistory, groupSize, learningMode, unlimitedLives, hintGroup, onGuess]);
 
   const handlePlayAgain = useCallback(() => {
     setTiles(shuffleArray(allTiles));
     setSelected(new Set());
     setSolvedLevels([]);
     setMistakes(mistakeLimit);
+    setWrongCount(0);
     setStatus("playing");
     setMessage(null);
     setGuessHistory([]);
@@ -294,22 +304,35 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
       )}
 
       {/* Mistakes remaining */}
-      {!learningMode && <div className="mt-4 flex items-center justify-center gap-1.5">
-        <span className="text-xs text-muted-foreground mr-1">
-          Mistakes remaining:
-          <span className="sr-only"> {mistakes}</span>
-        </span>
-        {Array.from({ length: mistakeLimit }).map((_, i) => (
-          <span
-            key={i}
-            className={`h-2.5 w-2.5 rounded-full transition-colors ${
-              i < mistakes
-                ? "bg-slate-700 dark:bg-slate-200"
-                : "bg-slate-300 dark:bg-slate-700"
-            }`}
-          />
-        ))}
-      </div>}
+      {!learningMode && (
+        unlimitedLives ? (
+          <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
+              ∞ Relaxed Lives
+            </span>
+            <span>
+              Mistakes made: <strong className="text-foreground">{wrongCount}</strong>
+            </span>
+          </div>
+        ) : (
+          <div className="mt-4 flex items-center justify-center gap-1.5">
+            <span className="text-xs text-muted-foreground mr-1">
+              Mistakes remaining:
+              <span className="sr-only"> {mistakes}</span>
+            </span>
+            {Array.from({ length: mistakeLimit }).map((_, i) => (
+              <span
+                key={i}
+                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                  i < mistakes
+                    ? "bg-slate-700 dark:bg-slate-200"
+                    : "bg-slate-300 dark:bg-slate-700"
+                }`}
+              />
+            ))}
+          </div>
+        )
+      )}
 
       {/* Status message */}
       {message && (
@@ -362,8 +385,9 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
           </h3>
           {status === "won" && !learningMode && (
             <p className="mt-1 text-sm text-muted-foreground">
-              You solved it with {mistakes} mistake
-              {mistakes !== 1 ? "s" : ""} remaining!
+              {unlimitedLives
+                ? `You solved all 4 groups with ${wrongCount} mistake${wrongCount !== 1 ? "s" : ""}!`
+                : `You solved it with ${mistakes} mistake${mistakes !== 1 ? "s" : ""} remaining!`}
             </p>
           )}
           {status === "lost" && !completionNote && (
@@ -372,13 +396,27 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
             </p>
           )}
           {completionNote && <p className="mx-auto mt-2 max-w-prose text-sm leading-relaxed">{completionNote}</p>}
-          <button
-            onClick={onReplay ?? handlePlayAgain}
-            className="mt-4 rounded-full bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-700"
-          >
-            Play Again
-          </button>
-          {!mini && !learningMode && <Link className="ml-3 inline-block py-2 text-sm text-primary underline underline-offset-4"
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            {nextBoardAction && (
+              <button
+                onClick={nextBoardAction.onClick}
+                className="rounded-full bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-700"
+              >
+                {nextBoardAction.label}
+              </button>
+            )}
+            <button
+              onClick={onReplay ?? handlePlayAgain}
+              className={
+                nextBoardAction
+                  ? "rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                  : "rounded-full bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-700"
+              }
+            >
+              Play Again
+            </button>
+          </div>
+          {!mini && !learningMode && <Link className="mt-2 inline-block py-1.5 text-sm text-primary underline underline-offset-4"
             href={"/connections-results#grid=" + guessHistory.map(guess => guess.row).join(".")}>
             Read my result grid
           </Link>}
