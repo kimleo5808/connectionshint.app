@@ -20,7 +20,7 @@ export const siteConfig: SiteConfig = {
     { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
     { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
   ],
-  defaultNextTheme: "system",
+  defaultNextTheme: "light",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/logo.png",
