@@ -51,12 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function OneAwayPage() {
   const board = await getPuzzleByDate("2026-11-18");
   if (!board) notFound();
-  return <LessonPage parent={{ label: "Puzzle guides", path: "/guides" }} path={path} tone="swap"
-    guidePreview={{ file: "/images/one-away-sub.webp", label: "The submarine trap", anchor: "other-board" }}
-    title="What Does NYT Connections One Away Mean?"
-    intro="Connections One Away means three of your four selected words belong to the same group, leaving you to pinpoint which tile to swap.">
-    <JsonLd data={faqPageSchema(ONE_AWAY_FAQ)} />
-    <OneAwayDemo groups={board.answers} />
+  const guide = (
     <article className={styles.article}>
       <LessonContents links={[["bee-guess", "Read the first guess"], ["count", "When the banner triggers"], ["twice", "Connections One Away twice"], ["other-board", "Three archive traps"], ["last-life", "Survive with one mistake left"], ["quiz", "Test your logic"], ["faq", "Connections One Away FAQ"]]}
         illustration={<LessonFigure file={image} alt="A bee hovering over honeycomb beside a yellow lemon" caption="Honeycomb and a lemon both suggest yellow, triggering a classic near-miss trap." />} />
@@ -140,5 +135,13 @@ export default async function OneAwayPage() {
         </div>
       ))}
     </article>
+  );
+  return <LessonPage parent={{ label: "Puzzle guides", path: "/guides" }} path={path} tone="swap"
+    guidePreview={{ file: "/images/one-away-sub.webp", label: "The submarine trap", anchor: "other-board" }}
+    title="What Does NYT Connections One Away Mean?"
+    intro="Connections One Away means three of your four selected words belong to the same group, leaving you to pinpoint which tile to swap."
+    guide={guide}>
+    <JsonLd data={faqPageSchema(ONE_AWAY_FAQ)} />
+    <OneAwayDemo groups={board.answers} />
   </LessonPage>;
 }

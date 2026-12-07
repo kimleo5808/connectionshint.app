@@ -55,12 +55,7 @@ export default async function PurplePracticePage() {
     return board ? [{ ...lesson, board }] : [];
   });
   if (!drills.length) notFound();
-  return <LessonPage parent={{ label: "Practice mode", path: "/connections-practice" }} path={path} tone="purple"
-    guidePreview={{ file: "/images/purple-anagram-instruments.webp", label: "Anagrams into instruments", anchor: "instrument-anagrams" }}
-    title="NYT Connections Purple Groups"
-    intro="Practice NYT Connections purple groups by picking four tiles to find the trickiest category first.">
-    <JsonLd data={faqPageSchema(PURPLE_FAQ)} />
-    <PurpleDrill drills={drills} />
+  const guide = (
     <article className={styles.article}>
       <LessonContents links={[["spot", "Spot Connections purple groups"], ["endings", "Hidden endings in purple groups"], ["phrases", "Shared phrases"], ["sound", "Sound-alike purple groups"], ["letters", "Letter changes & anagrams"], ["choice", "Choose between purple groups"], ["faq", "Purple groups FAQ"]]}
         illustration={<LessonFigure file="/images/purple-meaning-of-keys.webp" alt="Piano keys, a brass key and a pair of islands connected by a bridge" caption="In NYT Connections purple groups like puzzle #8, the word “keys” connects a piano, a locksmith and Florida." />} />
@@ -158,5 +153,13 @@ export default async function PurplePracticePage() {
         </div>
       ))}
     </article>
+  );
+  return <LessonPage parent={{ label: "Practice mode", path: "/connections-practice" }} path={path} tone="purple"
+    guidePreview={{ file: "/images/purple-anagram-instruments.webp", label: "Anagrams into instruments", anchor: "instrument-anagrams" }}
+    title="NYT Connections Purple Groups"
+    intro="Practice NYT Connections purple groups by picking four tiles to find the trickiest category first."
+    guide={guide}>
+    <JsonLd data={faqPageSchema(PURPLE_FAQ)} />
+    <PurpleDrill drills={drills} />
   </LessonPage>;
 }

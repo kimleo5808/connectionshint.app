@@ -57,7 +57,8 @@ export default async function MostCommonWords({ searchParams }: { searchParams: 
   return <LessonPage parent={{ label: "Puzzle statistics", path: "/connections-stats" }}
     path={path} title="Most Common Connections Words" tone="archive"
     intro="Explore the most common Connections words across past NYT puzzles. Filter repeated Connections words by year or color, then open any tile to check its dates and groups."
-    guidePreview={{ file: "/images/word-frequency-ring.webp", label: "How RING changes meaning", anchor: "ring" }}>
+    guidePreview={{ file: "/images/word-frequency-ring.webp", label: "How RING changes meaning", anchor: "ring" }}
+    guide={<FrequencyGuide chart={chart} />}>
     <JsonLd data={faqPageSchema(COMMON_WORDS_FAQ)} />
     <section id="rankings" aria-label="Most common Connections words rankings" className={styles.index}>
       <form className={styles.filters} method="get" action={path + "#rankings"}>
@@ -98,6 +99,5 @@ export default async function MostCommonWords({ searchParams }: { searchParams: 
         <a href={path + "#rankings"}>Reset filters</a>
       </div>}
     </section>
-    <FrequencyGuide chart={chart} />
   </LessonPage>;
 }

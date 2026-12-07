@@ -73,36 +73,7 @@ export default async function WordFinder({ searchParams }: {
     .filter(group => group.members.some(member => normalizeArchiveWord(member) === term))
     .map(group => ({ date: board.date, id: board.id, group })));
 
-  return <LessonPage parent={{ label: "Puzzle archive", path: "/connections-hint" }}
-    title="NYT Connections Word Finder" path={path} tone="archive"
-    guidePreview={{ file: "/images/word-history-spring.webp", label: "The meanings of SPRING", anchor: "spring" }}
-    intro="Remember a word but forgot the puzzle? Use this NYT Connections word finder to search exact tiles across past boards and uncover every group connection.">
-    <JsonLd data={faqPageSchema(WORD_FINDER_FAQ)} />
-    <section className={styles.panel} aria-label="NYT Connections word finder search">
-      <form action={path} method="get">
-        <label htmlFor="word" className="font-semibold">Search the Connections word finder by exact tile or phrase</label>
-        <div className={styles.search}>
-          <input key={term} id="word" name="word" type="search" defaultValue={word ? term : ""} placeholder="Try BASS or MASKED BALL" required />
-          <button className={styles.primary}>Find word</button>
-        </div>
-      </form>
-      <div className={styles.examples}>Try a word in the Connections word finder:
-        {examples.map(example => <Link key={example} prefetch={false} scroll={false} rel="nofollow" href={path + "?word=" + example}>{example}</Link>)}
-      </div>
-      <div className={styles.results}>
-        <h2 className="break-words">{term} · {matches.length} {matches.length === 1 ? "appearance" : "appearances"}</h2>
-        {matches.length ? <ul>{matches.map(({ date, id, group }) => <li key={date + group.level}>
-          <div className={styles.resultRow}>
-            <WordResultLink date={date} id={id} />
-            <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
-          </div>
-          <details key={term}><summary>Reveal group for #{id}</summary>
-            <p><strong className="capitalize">{LEVEL_COLORS[group.level]} group</strong> · {group.group}</p>
-            <p>{group.members.join(" · ")}</p>
-          </details>
-        </li>)}</ul> : <p className="mt-2">No exact tile matched in {boards.length.toLocaleString("en-US")} boards in this NYT Connections word finder. Check the spelling or try the full phrase printed on the tile.</p>}
-      </div>
-    </section>
+  const guide = (
     <article className={styles.article}>
       <LessonContents links={[
         ["bass", "The five BASS boards"],
@@ -202,5 +173,37 @@ export default async function WordFinder({ searchParams }: {
         </div>
       ))}
     </article>
+  );
+  return <LessonPage parent={{ label: "Puzzle archive", path: "/connections-hint" }}
+    title="NYT Connections Word Finder" path={path} tone="archive"
+    guidePreview={{ file: "/images/word-history-spring.webp", label: "The meanings of SPRING", anchor: "spring" }}
+    intro="Remember a word but forgot the puzzle? Use this NYT Connections word finder to search exact tiles across past boards and uncover every group connection."
+    guide={guide}>
+    <JsonLd data={faqPageSchema(WORD_FINDER_FAQ)} />
+    <section className={styles.panel} aria-label="NYT Connections word finder search">
+      <form action={path} method="get">
+        <label htmlFor="word" className="font-semibold">Search the Connections word finder by exact tile or phrase</label>
+        <div className={styles.search}>
+          <input key={term} id="word" name="word" type="search" defaultValue={word ? term : ""} placeholder="Try BASS or MASKED BALL" required />
+          <button className={styles.primary}>Find word</button>
+        </div>
+      </form>
+      <div className={styles.examples}>Try a word in the Connections word finder:
+        {examples.map(example => <Link key={example} prefetch={false} scroll={false} rel="nofollow" href={path + "?word=" + example}>{example}</Link>)}
+      </div>
+      <div className={styles.results}>
+        <h2 className="break-words">{term} · {matches.length} {matches.length === 1 ? "appearance" : "appearances"}</h2>
+        {matches.length ? <ul>{matches.map(({ date, id, group }) => <li key={date + group.level}>
+          <div className={styles.resultRow}>
+            <WordResultLink date={date} id={id} />
+            <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+          </div>
+          <details key={term}><summary>Reveal group for #{id}</summary>
+            <p><strong className="capitalize">{LEVEL_COLORS[group.level]} group</strong> · {group.group}</p>
+            <p>{group.members.join(" · ")}</p>
+          </details>
+        </li>)}</ul> : <p className="mt-2">No exact tile matched in {boards.length.toLocaleString("en-US")} boards in this NYT Connections word finder. Check the spelling or try the full phrase printed on the tile.</p>}
+      </div>
+    </section>
   </LessonPage>;
 }

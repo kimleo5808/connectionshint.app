@@ -24,10 +24,10 @@ export default async function KidsPage({ searchParams }: { searchParams: Promise
   return <LessonPage path={path} title="Connections for Kids Puzzles" tone="archive"
     parent={{ label: "Puzzle practice", path: "/connections-practice" }}
     intro="Play ad-free Connections for Kids puzzles: pick four words that belong together, take a gentle hint anytime, and try as often as you like."
-    guidePreview={{ file: "/images/kids-connections-bat.webp", label: "Two ways to read BAT", anchor: "bat" }}>
+    guidePreview={{ file: "/images/kids-connections-bat.webp", label: "Two ways to read BAT", anchor: "bat" }}
+    guide={<KidsGuide />}>
     <JsonLd data={faqPageSchema(KIDS_FAQ)} />
     <KidsGame key={index} board={kidsBoards[index]} index={index}
       choices={kidsBoards.map(({ title, difficulty }) => ({ title, difficulty }))} />
-    <KidsGuide />
   </LessonPage>;
 }

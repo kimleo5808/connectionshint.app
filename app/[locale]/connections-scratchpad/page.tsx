@@ -43,10 +43,10 @@ export default async function ScratchpadPage() {
     <LessonPage title="NYT Connections Scratchpad" path={path} tone="archive"
       parent={{ label: "Connections tools", path: "/connections-solver" }}
       intro="Use this free NYT Connections scratchpad to rearrange 16 words into four draft groups without revealing answers."
-      guidePreview={{ file: "/images/scratchpad-mustard.webp", label: "The mustard swap", anchor: "mustard" }}>
+      guidePreview={{ file: "/images/scratchpad-mustard.webp", label: "The mustard swap", anchor: "mustard" }}
+      guide={<ScratchpadGuide/>}>
       <JsonLd data={faqPageSchema(SCRATCHPAD_FAQ)} />
       <Scratchpad boards={boards}/>
-      <ScratchpadGuide/>
     </LessonPage>
   );
 }

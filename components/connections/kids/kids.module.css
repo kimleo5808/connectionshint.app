@@ -2,9 +2,9 @@
 .banner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; align-items: baseline; color: #fffbea; background: var(--pencil); padding: .65rem clamp(.75rem, 2.5vw, 1.5rem); border-bottom: 4px solid #e9b462; }
 .banner h2 { font: 700 clamp(1.15rem, 2vw, 1.5rem)/1.2 var(--font-heading), sans-serif; }
 .banner span { font-size: .85rem; color: #e6f4ee; }
-.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(12rem, .85fr); align-items: start; gap: 1.5rem; padding: clamp(.65rem, 2vw, 1.25rem); }
+.layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(13rem, .85fr); align-items: start; gap: 1.75rem; padding: clamp(.9rem, 2.4vw, 1.75rem); }
 .play fieldset { min-width: 0; }
-.play button[aria-pressed] { background: var(--paper); color: var(--pencil); border: 1px solid var(--edge); border-bottom: 3px solid var(--edge); min-width: 0; min-height: 3.1rem; padding: .38rem .15rem; border-radius: .45rem; font: 650 clamp(.95rem, 4vw, 1.15rem)/1.1 var(--font-heading), sans-serif; text-transform: lowercase; letter-spacing: normal; overflow-wrap: anywhere; }
+.play button[aria-pressed] { background: var(--paper); color: var(--pencil); border: 1px solid var(--edge); border-bottom: 3px solid var(--edge); min-width: 0; min-height: 4.15rem; padding: .45rem .2rem; border-radius: .5rem; font: 650 clamp(.98rem, 3.6vw, 1.18rem)/1.1 var(--font-heading), sans-serif; text-transform: lowercase; letter-spacing: normal; overflow-wrap: anywhere; }
 .longWord { font-size: clamp(.78rem, 3.2vw, 1rem); }
 .play button[aria-pressed="true"] { background: var(--pencil); color: white; border-color: var(--pencil); }
 .play button:not([aria-pressed]) { min-height: 2.75rem; padding-inline: .85rem; }

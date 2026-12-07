@@ -5,13 +5,14 @@ import { BASE_URL } from "@/config/site";
 import { breadcrumbSchema, JsonLd } from "@/lib/jsonld";
 import styles from "./lessons.module.css";
 
-export function LessonPage({ parent, title, path, tone, guidePreview, intro, children }: {
+export function LessonPage({ parent, title, path, tone, guidePreview, intro, guide, children }: {
   parent: { label: string; path: string };
   title: string;
   path: string;
   tone: "archive" | "swap" | "purple";
   guidePreview: { file: string; label: string; anchor: string };
   intro: string;
+  guide?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -21,18 +22,31 @@ export function LessonPage({ parent, title, path, tone, guidePreview, intro, chi
         { name: parent.label, url: BASE_URL + parent.path },
         { name: title, url: BASE_URL + path },
       ])} />
-      <header className={styles.intro}>
-        <div>
-          <Link href={parent.path}>‹ {parent.label}</Link>
+      <section className={guide ? styles.stage : styles.stageCompact} aria-label={title}>
+        <header className={styles.intro}>
+          <Link href={parent.path} className={styles.backLink}>‹ {parent.label}</Link>
           <h1>{title}</h1>
           <p>{intro}</p>
+        </header>
+        <div className={styles.stageBody}>
+          {children}
         </div>
-        <a className={styles.preview} href={"#" + guidePreview.anchor}>
-          <Image src={guidePreview.file} alt="" width={960} height={640} unoptimized />
-          <span>{guidePreview.label} <span aria-hidden="true">↓</span></span>
-        </a>
-      </header>
-      {children}
+        {guide && (
+          <div className={styles.stageCue}>
+            <a href="#guide-section">
+              <span>How to play, strategy guide &amp; FAQ</span>
+              <span className={styles.cueDot} aria-hidden="true">·</span>
+              <span className={styles.cueLabel}>{guidePreview.label}</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        )}
+      </section>
+      {guide && (
+        <div id="guide-section" className={styles.belowFold}>
+          {guide}
+        </div>
+      )}
     </div>
   );
 }

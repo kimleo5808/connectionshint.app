@@ -50,7 +50,8 @@ export default async function SportsArchive({ searchParams }: {
 
   return <LessonPage parent={{ label: "Sports Edition", path: parent }} title="Connections Sports Edition Archive"
     path={path} tone="archive" guidePreview={{ file: "/images/sports-archive-helmet.webp", label: "The ballpark puzzle", anchor: "ballpark" }}
-    intro="Replay past boards in the Connections Sports Edition archive by date or puzzle number with every answer kept spoiler-free.">
+    intro="Replay past boards in the Connections Sports Edition archive by date or puzzle number with every answer kept spoiler-free."
+    guide={<SportsArchiveGuide />}>
     <JsonLd data={faqPageSchema(SPORTS_ARCHIVE_FAQ)} />
     {latest && first ? <section className={styles.panel} aria-label="Find a Connections Sports Edition puzzle">
       <div className={styles.top}>
@@ -96,6 +97,5 @@ export default async function SportsArchive({ searchParams }: {
         </div>
       </div>
     </section> : <p>No verified sports boards are available yet.</p>}
-    <SportsArchiveGuide />
   </LessonPage>;
 }

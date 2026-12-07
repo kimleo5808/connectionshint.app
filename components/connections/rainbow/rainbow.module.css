@@ -10,11 +10,11 @@
   overflow: hidden;
   background: hsl(var(--card));
 }
-.board { padding: clamp(.65rem,2vw,1.35rem); min-width: 0; }
+.board { padding: clamp(.9rem,2.4vw,1.75rem); min-width: 0; }
 .board fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 .board button[aria-pressed] {
-  min-height: 2.85rem; min-width: 0; padding: .4rem .18rem; overflow-wrap: anywhere;
-  font-size: clamp(.71rem,2vw,.94rem); line-height: 1.11;
+  min-height: 3.85rem; min-width: 0; padding: .45rem .2rem; overflow-wrap: anywhere;
+  font-size: clamp(.74rem,1.9vw,.96rem); line-height: 1.12;
 }
 .board button[aria-pressed="false"] { background: var(--sheet); color: var(--plum); border: 1px solid var(--line); }
 .board button[aria-pressed="true"] { background: var(--plum); color: #fff; border: 1px solid #5b4475; }

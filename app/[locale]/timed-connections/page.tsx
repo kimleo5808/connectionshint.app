@@ -25,9 +25,9 @@ export default async function TimedPage({ searchParams }: { searchParams: Promis
   return <LessonPage title="Timed Connections Puzzles" path={path} tone="swap"
     parent={{ label: "Puzzle practice", path: "/connections-practice" }}
     intro="Play Timed Connections puzzles with a stopwatch: find all four groups and see your split time for every solve."
-    guidePreview={{ file: "/images/timed-connections-stopwatch.webp", label: "Read the split sheet", anchor: "splits" }}>
+    guidePreview={{ file: "/images/timed-connections-stopwatch.webp", label: "Read the split sheet", anchor: "splits" }}
+    guide={<TimedGuide />}>
     <JsonLd data={faqPageSchema(TIMED_FAQ)} />
     <TimedRound key={id} puzzle={puzzle} boardIds={boardIds} />
-    <TimedGuide />
   </LessonPage>;
 }

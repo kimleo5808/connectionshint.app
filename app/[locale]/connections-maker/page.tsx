@@ -38,10 +38,10 @@ export default function MakerPage() {
         label: "The BASS example",
         anchor: "red-herring",
       }}
+      guide={<MakerGuide />}
     >
       <JsonLd data={faqPageSchema(MAKER_FAQ)} />
       <PuzzleMaker />
-      <MakerGuide />
     </LessonPage>
   );
 }

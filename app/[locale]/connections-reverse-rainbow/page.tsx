@@ -30,9 +30,9 @@ export default async function RainbowPage({ searchParams }: { searchParams: Prom
   if (!puzzle) notFound();
   return <LessonPage parent={{ label: "Puzzle practice", path: "/connections-practice" }}
     path={path} tone="purple" title="Connections Reverse Rainbow" intro="Play the NYT Connections reverse rainbow challenge: solve purple, blue, green and yellow in four clean guesses."
-    guidePreview={{ file: "/images/reverse-rainbow-cricket.webp", label: "The cricket puzzle", anchor: "cricket" }}>
+    guidePreview={{ file: "/images/reverse-rainbow-cricket.webp", label: "The cricket puzzle", anchor: "cricket" }}
+    guide={<RainbowGuide/>}>
     <JsonLd data={faqPageSchema(RAINBOW_FAQ)} />
     <RainbowRound key={id} puzzle={puzzle} boardIds={boardIds}/>
-    <RainbowGuide/>
   </LessonPage>;
 }

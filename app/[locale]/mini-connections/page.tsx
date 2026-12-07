@@ -21,9 +21,9 @@ export default async function MiniPage({ searchParams }: { searchParams: Promise
   if (number < 1 || number > miniBoards.length) redirect(path);
   return <LessonPage path={path} tone="purple" parent={{label:"Puzzle practice",path:"/connections-practice"}}
     title="Play Mini Connections Puzzles" intro="Play free Mini Connections puzzles: group nine words into three trios across twelve original 3×3 boards."
-    guidePreview={{file:"/images/mini-connections-apple.webp",label:"The APPLE puzzle",anchor:"apple"}}>
+    guidePreview={{file:"/images/mini-connections-apple.webp",label:"The APPLE puzzle",anchor:"apple"}}
+    guide={<MiniGuide/>}>
     <JsonLd data={faqPageSchema(MINI_FAQ)} />
     <MiniRound key={number} board={miniBoards[number-1]} number={number} total={miniBoards.length}/>
-    <MiniGuide/>
   </LessonPage>;
 }

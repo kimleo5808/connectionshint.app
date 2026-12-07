@@ -25,9 +25,9 @@ export default async function EmojiPage({ searchParams }: { searchParams: Promis
   return <LessonPage title="Play Emoji Connections Puzzles" path={path} tone="swap"
     parent={{ label: "Puzzle practice", path: "/connections-practice" }}
     intro="Play free Emoji Connections puzzles: find four groups of four pictures across six original boards."
-    guidePreview={{ file: "/images/emoji-connections-necks.webp", label: "Four kinds of neck", anchor: "necks" }}>
+    guidePreview={{ file: "/images/emoji-connections-necks.webp", label: "Four kinds of neck", anchor: "necks" }}
+    guide={<EmojiGuide/>}>
     <JsonLd data={faqPageSchema(EMOJI_FAQ)} />
     <EmojiRound key={number} board={emojiBoards[number - 1]} number={number} total={emojiBoards.length}/>
-    <EmojiGuide/>
   </LessonPage>;
 }
