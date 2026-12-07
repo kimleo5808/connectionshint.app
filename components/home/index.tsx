@@ -115,6 +115,12 @@ const PLAY_MODES_AND_TOOLS = [
     title: "Wordle Unlimited Free",
     description: "Play endless 4 to 11-letter Wordle with Hard Mode, high-contrast tiles, live guess stats, and friend challenge links.",
   },
+  {
+    href: "/strands-unlimited",
+    badge: "6×8 Word Grid",
+    title: "Strands Unlimited Free",
+    description: "Trace 8-way words across 36 handcrafted 6×8 themed boards with golden Spangrams and 3-word hint charging.",
+  },
 ];
 
 function FaqAccordionItem({

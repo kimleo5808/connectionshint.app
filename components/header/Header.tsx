@@ -4,19 +4,19 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { siteConfig } from "@/config/site";
 import { Link as I18nLink } from "@/i18n/routing";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
 
 const Header = () => {
-  const t = useTranslations("Home");
-
   return (
-    <header className="py-3 px-6 bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
-      <nav className="flex justify-between items-center w-full max-w-6xl mx-auto">
-        <div className="flex items-center space-x-6 md:space-x-10">
+    <header className="py-3 px-4 sm:px-6 bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
+      <nav
+        aria-label="Primary navigation"
+        className="flex justify-between items-center w-full max-w-6xl mx-auto gap-4"
+      >
+        <div className="flex items-center gap-6 lg:gap-8 min-w-0">
           <I18nLink
             href="/"
             prefetch={false}
-            className="flex items-center space-x-2 font-bold"
+            className="flex items-center space-x-2 font-bold shrink-0 whitespace-nowrap"
           >
             <Image
               src="/logo.svg"
@@ -32,13 +32,13 @@ const Header = () => {
           <HeaderLinks />
         </div>
 
-        <div className="flex items-center gap-x-2 md:gap-x-4 lg:gap-x-6 flex-1 justify-end">
-          {/* PC */}
-          <div className="hidden md:flex items-center gap-x-4">
+        <div className="flex items-center gap-x-2 lg:gap-x-4 shrink-0">
+          {/* Desktop */}
+          <div className="hidden lg:flex items-center gap-x-3">
             <ThemeToggle />
           </div>
 
-          {/* Mobile */}
+          {/* Tablet & Mobile */}
           <MobileMenu />
         </div>
       </nav>
