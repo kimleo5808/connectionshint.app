@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T05:04:36.761Z",
+  "lastUpdated": "2026-12-08T17:22:12.105Z",
   "puzzles": [
     {
       "id": 111,
@@ -36659,6 +36659,52 @@
             "MILERS",
             "PUCKS",
             "CLUES"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1233,
+      "date": "2026-12-08",
+      "answers": [
+        {
+          "level": 0,
+          "group": "CLOSE MARGIN",
+          "members": [
+            "HAIR",
+            "NOSE",
+            "SPLIT SECOND",
+            "WHISKER"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "FAN ACCESSORIES",
+          "members": [
+            "FOAM FINGER",
+            "VUVUZELA",
+            "THUNDERSTICKS",
+            "RALLY TOWEL"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "NBA ROOKIES OF THE YEAR",
+          "members": [
+            "BRAND",
+            "CASTLE",
+            "BALL",
+            "RICHMOND"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "_____STAND",
+          "members": [
+            "CONCESSION",
+            "GOAL-LINE",
+            "HAND",
+            "GRAND"
           ]
         }
       ]
