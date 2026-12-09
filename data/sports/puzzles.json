@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T17:22:12.105Z",
+  "lastUpdated": "2026-12-09T19:34:17.894Z",
   "puzzles": [
     {
       "id": 111,
@@ -36705,6 +36705,52 @@
             "GOAL-LINE",
             "HAND",
             "GRAND"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1234,
+      "date": "2026-12-09",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BEYOND THE OUTFIELD WALL",
+          "members": [
+            "BATTER'S EYE",
+            "BLEACHERS",
+            "SCOREBOARD",
+            "BULLPENS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "NBA ARENAS",
+          "members": [
+            "SPECTRUM",
+            "LITTLE CAESARS",
+            "ROCKET",
+            "UNITED"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "UNRIVALED TEAMS",
+          "members": [
+            "PHANTOM",
+            "LACES",
+            "MIST",
+            "LUNAR OWLS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "FORMER ST. LOUIS PRO TEAMS",
+          "members": [
+            "HAWKS",
+            "BROWNS",
+            "SPIRITS",
+            "RAMS"
           ]
         }
       ]
