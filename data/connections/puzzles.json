@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T19:34:15.534Z",
+  "lastUpdated": "2026-12-10T21:32:52.019Z",
   "puzzles": [
     {
       "id": 1,
@@ -58745,6 +58745,52 @@
             "GOOSE",
             "PUTTY",
             "STRING"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1278,
+      "date": "2026-12-10",
+      "answers": [
+        {
+          "level": 0,
+          "group": "EXPRESSIONS OF AGREEMENT",
+          "members": [
+            "INDEED",
+            "NO DOUBT",
+            "SURE",
+            "TOTALLY"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "RECTANGULAR BLOCKS",
+          "members": [
+            "BRICK",
+            "MEATLOAF",
+            "SHOEBOX",
+            "TOASTER"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "BANDS WITH UNHEALTHY-SOUNDING NAMES",
+          "members": [
+            "GARBAGE",
+            "GERMS",
+            "POISON",
+            "RANCID"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ENDING IN FRUITS",
+          "members": [
+            "DISAPPEAR",
+            "MINIFIG",
+            "PEPLUM",
+            "SUBLIME"
           ]
         }
       ]

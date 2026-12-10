@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-09T19:34:17.894Z",
+  "lastUpdated": "2026-12-10T21:32:54.609Z",
   "puzzles": [
     {
       "id": 111,
@@ -36751,6 +36751,52 @@
             "BROWNS",
             "SPIRITS",
             "RAMS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1236,
+      "date": "2026-12-10",
+      "answers": [
+        {
+          "level": 0,
+          "group": "SCORING IN TENNIS",
+          "members": [
+            "POINT",
+            "GAME",
+            "SET",
+            "MATCH"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "BOXING MOVIES",
+          "members": [
+            "ALI",
+            "CREED",
+            "SOUTHPAW",
+            "ROCKY"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "_____ CARTER",
+          "members": [
+            "COACH",
+            "JOE",
+            "VINCE",
+            "CRIS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "PWHL EXPANSION TEAMS",
+          "members": [
+            "HAVOC",
+            "CLUTCH",
+            "SEA LIONS",
+            "VANGUARDS"
           ]
         }
       ]
