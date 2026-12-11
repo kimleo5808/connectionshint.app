@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T21:32:54.609Z",
+  "lastUpdated": "2026-12-11T22:35:05.638Z",
   "puzzles": [
     {
       "id": 111,
@@ -36797,6 +36797,52 @@
             "CLUTCH",
             "SEA LIONS",
             "VANGUARDS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1238,
+      "date": "2026-12-11",
+      "answers": [
+        {
+          "level": 0,
+          "group": "WAYS A SOCCER GAME RESTARTS AFTER A STOPPAGE",
+          "members": [
+            "THROW-IN",
+            "CORNER",
+            "KICKOFF",
+            "DROPPED BALL"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "SOCCER REF'S ACCESSORIES",
+          "members": [
+            "CARDS",
+            "WHISTLE",
+            "WATCH",
+            "VANISHING SPRAY"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "SOCCER SLANG",
+          "members": [
+            "SCREAMER",
+            "SITTER",
+            "WORLDIE",
+            "HOWLER"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "HOMOPHONES OF USWNT GREATS",
+          "members": [
+            "HAM",
+            "LILY",
+            "ACRES",
+            "BOX"
           ]
         }
       ]

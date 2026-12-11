@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T21:32:52.019Z",
+  "lastUpdated": "2026-12-11T22:35:00.709Z",
   "puzzles": [
     {
       "id": 1,
@@ -58791,6 +58791,52 @@
             "MINIFIG",
             "PEPLUM",
             "SUBLIME"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1279,
+      "date": "2026-12-11",
+      "answers": [
+        {
+          "level": 0,
+          "group": "NOBLE TITLES",
+          "members": [
+            "COUNT",
+            "DUKE",
+            "EARL",
+            "LORD"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WORDS USED TO DESCRIBE MUSICAL NOTE LENGTHS",
+          "members": [
+            "DOTTED",
+            "EIGHTH",
+            "HALF",
+            "WHOLE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "CONSPICUOUS",
+          "members": [
+            "GROSS",
+            "MARKED",
+            "OBVIOUS",
+            "PATENT"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "SYNONYMS FOR \"CAREFULLY,\" MINUS \"LY\"",
+          "members": [
+            "CAUTIOUS",
+            "DELICATE",
+            "GENT",
+            "GINGER"
           ]
         }
       ]
