@@ -20,7 +20,8 @@ const monthLink = (month: string) => path + "?month=" + month;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   return constructMetadata({ page: "SportsArchive", locale: (await params).locale, path, canonicalUrl: path,
-    title: "Connections Sports Edition Archive – Replay Sports Edition Puzzles",
+    title: "Connections Sports Edition Archive – Replay Past Boards",
+    exactTitle: true,
     description: "Browse the Connections Sports Edition archive by date or puzzle number. Replay past Connections Sports Edition boards spoiler-free with worked sports examples.",
     keywords: ["Connections Sports Edition archive", "Connections Sports Edition", "past Sports Connections puzzles", "Sports Connections puzzle number"],
     images: ["/images/sports-archive-helmet.webp"],

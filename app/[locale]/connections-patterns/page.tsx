@@ -146,7 +146,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Guides",
-    title: "Common NYT Connections Patterns & Category Types",
+    title: "NYT Connections Patterns – Common Category & Trap Types",
+    exactTitle: true,
     description:
       "Learn the most common NYT Connections patterns and category types, from fill-in-the-blank phrases and wordplay to structured sets, with real archive examples.",
     keywords: [

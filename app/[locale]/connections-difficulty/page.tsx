@@ -199,7 +199,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Guides",
-    title: "NYT Connections Difficulty Guide – Hardest Puzzles & Tiers",
+    title: "NYT Connections Difficulty Guide – Hardest Puzzles",
+    exactTitle: true,
     description:
       "Use this NYT Connections difficulty guide to learn what drives NYT Connections difficulty, explore the hardest Connections puzzles, and beat tricky purple-group wordplay.",
     keywords: [

@@ -27,6 +27,7 @@ export async function generateMetadata({
   return constructMetadata({
     page: "Share",
     title: "Share Connections Hint",
+    noIndex: true,
     description:
       "Share Connections Hint with friends and family. Spread the love of word puzzles and brain challenges!",
     keywords: [

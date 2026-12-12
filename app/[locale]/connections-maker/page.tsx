@@ -12,7 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     page: "Puzzle Maker",
     path,
     canonicalUrl: path,
-    title: "NYT Connections Puzzle Maker – Create & Share Custom Games",
+    title: "NYT Connections Puzzle Maker – Create & Share Games",
+    exactTitle: true,
     description:
       "Use our free NYT Connections puzzle maker to build a custom Connections puzzle with four groups of four words. Playtest a shuffled grid and share a playable link with this Connections puzzle maker.",
     images: ["/images/connections-maker-bass.webp"],

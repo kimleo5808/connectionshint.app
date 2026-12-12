@@ -10,6 +10,7 @@ type MetadataProps = {
   images?: string[]
   keywords?: string[]
   noIndex?: boolean
+  noFollow?: boolean
   locale: Locale
   path?: string
   canonicalUrl?: string
@@ -23,6 +24,7 @@ export async function constructMetadata({
   images = [],
   keywords = [],
   noIndex = false,
+  noFollow = false,
   locale,
   path,
   canonicalUrl,
@@ -95,11 +97,11 @@ export async function constructMetadata({
     },
     robots: {
       index: !noIndex,
-      follow: !noIndex,
+      follow: !noFollow,
       nocache: noIndex,
       googleBot: {
         index: !noIndex,
-        follow: !noIndex,
+        follow: !noFollow,
         'max-snippet': -1,
         'max-image-preview': 'large',
         'max-video-preview': -1,

@@ -3,7 +3,9 @@ import { AnswerReveal } from "@/components/connections/AnswerReveal";
 import { HintCardList } from "@/components/connections/HintCard";
 import { BASE_URL } from "@/config/site";
 import { Locale, LOCALES } from "@/i18n/routing";
+import { isIndexablePuzzleDate } from "@/lib/archive-index-policy";
 import {
+  getLatestPuzzle,
   getNextPuzzleByDate,
   getPreviousPuzzleByDate,
   getPuzzleByDate,
@@ -207,25 +209,17 @@ function generateFAQ(
   ];
 }
 
-/* 鈹€鈹€ metadata 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€ */
+/* ── metadata ────────────────────────────────────────────── */
 function generateMetadataTitle(
   id: number,
-  date: string,
-  groups: ConnectionsGroup[]
+  date: string
 ) {
-  const formattedDate = dayjs(date).format("MMMM D, YYYY");
-  const patternLabels = new Set(groups.map(getGroupPattern));
-  const suffix = patternLabels.has("fill-in-the-blank")
-    ? "Hints, Answers, and Phrase Clues"
-    : patternLabels.has("wordplay")
-      ? "Hints, Answers, and Wordplay Notes"
-      : "Hints, Answers, and Group Notes";
-
-  return `Connections #${id} for ${formattedDate}: ${suffix}`;
+  const shortDate = dayjs(date).format("MMM D, YYYY");
+  return `Connections #${id} (${shortDate}) – Hints & Answers`;
 }
 
 function generateMetadataDescription(id: number, date: string) {
-  return `Find a gentle clue for each color in Connections #${id} for ${dayjs(date).format("MMMM D, YYYY")}. Reveal one word, a category, or the full solution when you choose.`;
+  return `Spoiler-free hints and full answers for NYT Connections #${id} (${dayjs(date).format("MMMM D, YYYY")}). Reveal one clue, a starter word, or all four groups anytime.`;
 }
 
 export async function generateMetadata({
@@ -234,18 +228,20 @@ export async function generateMetadata({
   params: Params;
 }): Promise<Metadata> {
   const { locale, date } = await params;
-  const puzzle = await getPuzzleByDate(date);
+  const [puzzle, latestPuzzle] = await Promise.all([
+    getPuzzleByDate(date),
+    getLatestPuzzle(),
+  ]);
   if (!puzzle) return {};
   const formattedDate = dayjs(date).format("MMMM D, YYYY");
-  const metadataTitle = generateMetadataTitle(
-    puzzle.id,
-    puzzle.date,
-    puzzle.answers
-  );
+  const metadataTitle = generateMetadataTitle(puzzle.id, puzzle.date);
   const metadataDescription = generateMetadataDescription(puzzle.id, puzzle.date);
+  const shouldIndex = isIndexablePuzzleDate(puzzle.date, latestPuzzle?.date);
   return constructMetadata({
     page: "Daily",
     title: metadataTitle,
+    exactTitle: true,
+    noIndex: !shouldIndex,
     description: metadataDescription,
     keywords: [
       `connections hint ${date}`,
@@ -301,11 +297,7 @@ export default async function DailyPuzzlePage({
     puzzle.date,
     puzzle.answers
   );
-  const articleTitle = generateMetadataTitle(
-    puzzle.id,
-    puzzle.date,
-    puzzle.answers
-  );
+  const articleTitle = generateMetadataTitle(puzzle.id, puzzle.date);
   const articleDescription = generateMetadataDescription(puzzle.id, puzzle.date);
 
   // Related puzzles (3 closest, excluding current)

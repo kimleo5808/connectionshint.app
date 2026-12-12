@@ -158,13 +158,13 @@ export async function generateMetadata({
   });
   const puzzle = (await getTodayPuzzle()) ?? (await getLatestPuzzle());
   const shortDate = puzzle
-    ? dayjs(puzzle.date).format("MMM D, YYYY")
+    ? dayjs(puzzle.date).format("MMM D")
     : "Today";
   const pageTitle = puzzle
-    ? `NYT Connections Hint Today (#${puzzle.id} – ${shortDate}) – NYT Connections Hints`
-    : `NYT Connections Hint Today – NYT Connections Hints & Answers`;
+    ? `Connections Hints Today (${shortDate}) – #${puzzle.id} Clues & Answers`
+    : `NYT Connections Hints Today – Spoiler-Free Clues & Answers`;
   const pageDescription = puzzle
-    ? `Get a spoiler-free NYT Connections hint today for Puzzle #${puzzle.id} (${dayjs(puzzle.date).format("MMMM D, YYYY")}). Unlock progressive NYT Connections hints, play the board, or check Connections answers today one group at a time.`
+    ? `Spoiler-free NYT Connections hints today for Puzzle #${puzzle.id} (${dayjs(puzzle.date).format("MMMM D, YYYY")}). Reveal progressive clues by color, play the board, or check full answers.`
     : t("description");
 
   return constructMetadata({
@@ -619,18 +619,25 @@ export default async function ConnectionsHintTodayPage({
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <I18nLink
-              href="/guides/beginner-guide"
+              href="/connections-practice"
               prefetch={false}
               className="rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
             >
-              Start Learning
+              Play Practice Mode
             </I18nLink>
             <I18nLink
-              href="/guides/advanced-techniques"
+              href="/guides/category-types"
               prefetch={false}
               className="rounded-lg border-2 border-white px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-blue-700"
             >
-              Expert Techniques
+              Category Types Guide
+            </I18nLink>
+            <I18nLink
+              href="/connections-printable"
+              prefetch={false}
+              className="rounded-lg border border-blue-200/80 px-5 py-2.5 text-sm font-semibold text-blue-50 transition-colors hover:bg-white/15"
+            >
+              Printable Puzzles
             </I18nLink>
           </div>
         </div>

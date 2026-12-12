@@ -9,15 +9,15 @@ export const dynamic = "force-dynamic";
 type Params = Promise<{ locale: string }>;
 
 function generateHomeTitle() {
-  return "Connections Hint Today – NYT Connections Hints & Archive";
+  return "Connections Hint – Daily NYT Hints, Practice & Archive";
 }
 
 function generateHomeDescription(latestDate?: string) {
   const dateNote = latestDate
-    ? ` Updated through ${latestDate}.`
+    ? ` Updated ${latestDate}.`
     : "";
 
-  return `Get a spoiler-free Connections hint today and daily NYT Connections hints, play 1,200+ past boards free, build custom games, or try kids and sports variants.${dateNote}`;
+  return `Spoiler-free NYT Connections hints, free practice mode, and 1,200+ playable archive boards. Reveal clues one color at a time or train unlimited puzzles.${dateNote}`;
 }
 
 export async function generateMetadata({

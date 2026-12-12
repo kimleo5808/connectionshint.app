@@ -1,5 +1,6 @@
 "use client";
 
+import { event } from "@/gtag";
 import type { ConnectionsPuzzle } from "@/types/connections";
 import { Printer } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -15,6 +16,19 @@ export default function PrintablePuzzle({ puzzles }: PrintablePuzzleProps) {
   const [printMode, setPrintMode] = useState<PrintMode>("puzzle-only");
 
   const puzzle = puzzles[selectedIndex];
+
+  const handlePrint = useCallback(() => {
+    if (puzzle) {
+      event({
+        action: "printable_print",
+        category: "connections",
+        label: `${puzzle.id}:${printMode}`,
+        value: 1,
+      });
+    }
+    window.print();
+  }, [puzzle, printMode]);
+
   if (!puzzle) return null;
 
   const allWords = puzzle.answers.flatMap((g) => g.members).sort();
@@ -22,10 +36,6 @@ export default function PrintablePuzzle({ puzzles }: PrintablePuzzleProps) {
   const shuffled = [...allWords].sort(
     (a, b) => ((a.charCodeAt(0) * puzzle.id) % 17) - ((b.charCodeAt(0) * puzzle.id) % 17)
   );
-
-  const handlePrint = useCallback(() => {
-    window.print();
-  }, []);
 
   return (
     <div className="w-full space-y-6">

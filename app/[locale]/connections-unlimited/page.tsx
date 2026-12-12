@@ -2,7 +2,7 @@ import { BASE_URL } from "@/config/site";
 import { LessonPage } from "@/components/connections/lessons/LessonPage";
 import UnlimitedGame from "@/components/connections/UnlimitedGame";
 import UnlimitedGuide, { UNLIMITED_FAQ } from "@/components/connections/unlimited/UnlimitedGuide";
-import { getAllPuzzles } from "@/lib/connections-data";
+import { getAllPuzzles, getPuzzleCount } from "@/lib/connections-data";
 import { getPuzzleDifficultyTier } from "@/lib/connections-insights";
 import { faqPageSchema, JsonLd } from "@/lib/jsonld";
 import { constructMetadata } from "@/lib/metadata";
@@ -12,19 +12,27 @@ const heroImage = "/images/connections-unlimited-hero-board.webp";
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ puzzle?: string | string[] }>;
 }) {
-  const { locale } = await params;
+  const [{ locale }, query, count] = await Promise.all([
+    params,
+    searchParams,
+    getPuzzleCount(),
+  ]);
+  const rawPuzzle = Array.isArray(query.puzzle) ? query.puzzle[0] : query.puzzle;
+  const formattedCount = count.toLocaleString("en-US");
   return constructMetadata({
     locale,
     page: "Connections Unlimited",
     path,
     canonicalUrl: path,
-    title: "NYT Connections Unlimited – Play 1,268 Free Past Puzzles",
+    title: `NYT Connections Unlimited – Play ${formattedCount}+ Free Boards`,
     exactTitle: true,
-    description:
-      "Play NYT Connections Unlimited free with 1,268 real past puzzles, unplayed-only tracking, and standard or unlimited lives. Start your endless board instantly.",
+    noIndex: Boolean(rawPuzzle),
+    description: `Play NYT Connections Unlimited free across ${formattedCount}+ real past puzzles with unplayed-only tracking and standard or unlimited lives. Start playing instantly.`,
     keywords: [
       "connections unlimited",
       "nyt connections unlimited",

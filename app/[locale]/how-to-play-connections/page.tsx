@@ -200,10 +200,10 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "HowToPlay",
-    title: "How to Play Connections – NYT Rules, Colors & Winning Tips",
+    title: "How to Play NYT Connections – Rules, Colors & Pro Tips",
     exactTitle: true,
     description:
-      "Learn how to play Connections step by step. Master NYT Connections rules, yellow-to-purple difficulty colors, One Away alerts, and red herring tips in this how to play Connections guide.",
+      "Learn how to play NYT Connections in 2 minutes: official 16-word rules, yellow-to-purple color difficulty, One Away alerts, and proven tips to dodge red herrings.",
     keywords: [
       "how to play connections",
       "how to play nyt connections",

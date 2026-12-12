@@ -43,7 +43,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return constructMetadata({ locale, page: "One Away", path, canonicalUrl: path,
-    title: "Connections One Away – What Does NYT Connections One Away Mean?",
+    title: "Connections One Away – What It Means & How to Solve It",
+    exactTitle: true,
     description: "Learn what NYT Connections One Away means with an interactive demo. Test tile swaps, decode getting Connections One Away twice, and protect your final mistake.",
     keywords: ["Connections one away", "NYT Connections one away", "what does one away mean in NYT Connections", "Connections one away twice"], images: [image] });
 }

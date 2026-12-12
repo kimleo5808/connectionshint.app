@@ -43,14 +43,24 @@ const WORD_FINDER_FAQ = [
   },
 ];
 
-export async function generateMetadata({ params }: { params: Params }) {
-  const { locale } = await params;
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<{ word?: string | string[] }>;
+}) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
+  const rawWord = Array.isArray(query.word) ? query.word[0] : query.word;
+  const hasWordParam = Boolean(rawWord && rawWord.trim());
   return constructMetadata({
     locale,
     page: "Word finder",
     path,
     canonicalUrl: path,
-    title: "NYT Connections Word Finder – Search Past Puzzles by Word",
+    title: "NYT Connections Word Finder – Search Past Puzzles",
+    exactTitle: true,
+    noIndex: hasWordParam,
     description:
       "Use our free NYT Connections word finder to look up any word or phrase across past boards. Find puzzle dates, reveal groups, and compare meanings with this Connections word finder.",
     keywords: [

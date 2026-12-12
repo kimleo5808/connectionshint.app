@@ -36,7 +36,17 @@ function getStudySurfaces(slug: string) {
       {
         href: "/connections-practice",
         title: "Play Unlimited Practice",
-        description: "Test these category types on 1,200+ free past Connections boards.",
+        description: "Test these category types on 1,275+ free past Connections boards.",
+      },
+      {
+        href: "/connections-categories/sports",
+        title: "Sports Category Archive",
+        description: "Study real sports-themed groups and cross-league decoys.",
+      },
+      {
+        href: "/connections-printable",
+        title: "Printable Connections Sheets",
+        description: "Print clean 4x4 word boards for offline practice or classrooms.",
       },
       {
         href: "/connections-maker",
@@ -117,7 +127,7 @@ export async function generateMetadata({
   return constructMetadata({
     page: "Guide",
     title: guide.metaTitle,
-    exactTitle: slug === "category-types",
+    exactTitle: true,
     description: guide.description,
     keywords: guide.keywords,
     locale: locale as Locale,
@@ -161,7 +171,7 @@ export default async function GuidePage({ params }: { params: Params }) {
             logo: { "@type": "ImageObject", url: `${BASE_URL}/logo.png` },
           },
           datePublished: "2025-01-10",
-          dateModified: "2026-12-06",
+          dateModified: "2026-12-12",
           learningResourceType: "Tutorial",
           educationalLevel:
             guide.level === "beginner"
@@ -242,6 +252,82 @@ export default async function GuidePage({ params }: { params: Params }) {
           ))}
         </ul>
       </nav>
+
+      {/* Quick-reference matrix for our top-performing Category Types guide */}
+      {slug === "category-types" && (
+        <section
+          aria-label="Connections category types quick reference"
+          className="mt-8 rounded-2xl border border-blue-200/70 bg-card p-5 shadow-sm dark:border-blue-900/40 sm:p-6"
+        >
+          <h2 className="font-heading text-xl font-bold text-foreground">
+            Quick Reference: NYT Connections Category Types by Color Tier
+          </h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Use this cheat sheet to match what you see on the 4&times;4 grid against the five recurring NYT Connections category families.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border text-xs uppercase tracking-wide text-muted-foreground">
+                  <th className="py-2.5 pr-4 font-semibold">Color Tier</th>
+                  <th className="py-2.5 pr-4 font-semibold">Most Common Category Types</th>
+                  <th className="py-2.5 pr-4 font-semibold">Typical NYT Examples</th>
+                  <th className="py-2.5 font-semibold">Fastest Way to Spot</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-amber-600 dark:text-amber-400">Yellow</td>
+                  <td className="py-3 pr-4 text-foreground">Direct Synonyms &amp; Basic Taxonomies</td>
+                  <td className="py-3 pr-4 text-muted-foreground">WET WEATHER (Hail, Rain, Sleet, Snow)</td>
+                  <td className="py-3 text-muted-foreground">Group identical parts of speech first</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-emerald-600 dark:text-emerald-400">Green</td>
+                  <td className="py-3 pr-4 text-foreground">Functional Sets &amp; Narrower Topics</td>
+                  <td className="py-3 pr-4 text-muted-foreground">THINGS WITH TEETH (Comb, Gear, Saw, Zipper)</td>
+                  <td className="py-3 text-muted-foreground">Check shared action, location, or trait</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-blue-600 dark:text-blue-400">Blue</td>
+                  <td className="py-3 pr-4 text-foreground">Pop Culture, Trivia &amp; Lateral Links</td>
+                  <td className="py-3 pr-4 text-muted-foreground">NBA TEAMS / CLUE CHARACTERS / MAGAZINES</td>
+                  <td className="py-3 text-muted-foreground">Test proper nouns &amp; secondary meanings</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-purple-600 dark:text-purple-400">Purple</td>
+                  <td className="py-3 pr-4 text-foreground">Fill-in-the-Blank, Homophones &amp; Wordplay</td>
+                  <td className="py-3 pr-4 text-muted-foreground">___ LIGHT / BIG CATS MINUS FIRST LETTER</td>
+                  <td className="py-3 text-muted-foreground">Ignore meaning; test phrases, spelling &amp; sounds</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium">
+            <I18nLink
+              href="/connections-practice"
+              prefetch={false}
+              className="rounded-full bg-blue-600 px-3.5 py-1.5 text-white transition-colors hover:bg-blue-700"
+            >
+              Drill These Types in Practice Mode &rarr;
+            </I18nLink>
+            <I18nLink
+              href="/connections-categories"
+              prefetch={false}
+              className="rounded-full border border-border bg-background px-3.5 py-1.5 text-foreground transition-colors hover:border-blue-400"
+            >
+              Browse All Historical Categories
+            </I18nLink>
+            <I18nLink
+              href="/connections-practice/purple-groups"
+              prefetch={false}
+              className="rounded-full border border-border bg-background px-3.5 py-1.5 text-foreground transition-colors hover:border-purple-400"
+            >
+              Purple Wordplay Drill
+            </I18nLink>
+          </div>
+        </section>
+      )}
 
       {/* Content Sections */}
       <div className="mt-8 space-y-10">

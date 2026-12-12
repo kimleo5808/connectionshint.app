@@ -17,11 +17,25 @@ const number = (count: number) => count.toLocaleString("en-US");
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const formatDate = (date: string) => dateFormat.format(new Date(date));
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Query>;
+}) {
+  const [{ locale }, query] = await Promise.all([params, searchParams]);
+  const hasFilterParams = Boolean(
+    first(query.q) || first(query.year) || first(query.color) || first(query.page)
+  );
   return constructMetadata({
-    locale, page: "Word frequency", path, canonicalUrl: path,
+    locale,
+    page: "Word frequency",
+    path,
+    canonicalUrl: path,
     title: "Most Common Connections Words – Ranked by NYT Puzzle",
+    exactTitle: true,
+    noIndex: hasFilterParams,
     description: "Explore the most common Connections words across past NYT puzzles. Filter repeated Connections words by year and group color, then open any word to inspect its dates and meanings.",
     keywords: ["most common Connections words", "common Connections words", "most repeated NYT Connections words", "Connections word frequency"],
     images: ["/images/word-frequency-ring.webp"],
@@ -87,12 +101,12 @@ export default async function MostCommonWords({ searchParams }: { searchParams: 
                 <a href={"/connections-hint/" + appearance.date}>#{appearance.id} · {formatDate(appearance.date)}</a>
                 <span>{LEVEL_COLORS[appearance.level]} · {appearance.group}</span>
               </li>)}</ul>
-              <a href={"/connections-word-finder?word=" + encodeURIComponent(row.word)}>Full history for {row.word}</a>
+              <a rel="nofollow" href={"/connections-word-finder?word=" + encodeURIComponent(row.word)}>Full history for {row.word}</a>
             </div>
           </details></li>)}</ol>
         <nav aria-label="Ranking pages" className={styles.pager}>
           <span>{number(matches.length)} repeated {matches.length === 1 ? "tile" : "tiles"} · Page {page} of {pages}</span>
-          <div>{page > 1 && <a href={pageHref(page - 1)}>Previous</a>}{page < pages && <a href={pageHref(page + 1)}>Next</a>}</div>
+          <div>{page > 1 && <a rel="nofollow" href={pageHref(page - 1)}>Previous</a>}{page < pages && <a rel="nofollow" href={pageHref(page + 1)}>Next</a>}</div>
         </nav>
       </> : <div className={styles.empty}><h2>No repeated tiles match these filters</h2>
         <p>A tile needs two puzzle dates in the selected year and color. Try fewer letters or a wider date range.</p>

@@ -244,7 +244,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Stats",
-    title: "Daily NYT Connections Stats – Difficulty Trends & Word Data",
+    title: "NYT Connections Stats – Difficulty Trends & Word Data",
+    exactTitle: true,
     description:
       "Explore daily NYT Connections stats across every puzzle since launch. Track Connections stats, difficulty trends, pattern shares, hardest boards, and word reuse data.",
     keywords: [

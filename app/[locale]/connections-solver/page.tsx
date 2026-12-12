@@ -166,7 +166,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Solver",
-    title: "Free NYT Connections Solver – 16-Word Puzzle Helper & Hints",
+    title: "Free NYT Connections Solver – 16-Word Helper & Hints",
+    exactTitle: true,
     description:
       "Use our free NYT Connections solver to match your 16 words against 1,200+ boards. Get spoiler-free progressive hints with this Connections solver before revealing full answers.",
     keywords: [

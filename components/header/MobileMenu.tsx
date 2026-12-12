@@ -66,6 +66,17 @@ export default function MobileMenu() {
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <I18nLink
+                href="/connections-practice"
+                className={cn(
+                  "w-full font-semibold",
+                  pathname === "/connections-practice" && "font-bold text-primary"
+                )}
+              >
+                Practice Mode
+              </I18nLink>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <I18nLink
                 href="/connections-hint"
                 className={cn(
                   "w-full",

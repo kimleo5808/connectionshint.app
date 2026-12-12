@@ -43,7 +43,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return constructMetadata({ locale, page: "Purple groups", path, canonicalUrl: path,
-    title: "NYT Connections Purple Groups – Practice Connections Purple Groups",
+    title: "NYT Connections Purple Groups – Free Wordplay Practice",
+    exactTitle: true,
     description: "Practice NYT Connections purple groups on real 16-word boards. Spot hidden words, sound-alikes, shared phrases, and letter changes in Connections purple groups.",
     keywords: ["NYT Connections purple groups", "Connections purple groups", "purple groups", "purple Connections practice"], images: [image] });
 }

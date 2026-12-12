@@ -10,7 +10,8 @@ const path = "/mini-connections";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return constructMetadata({ locale:(await params).locale, page:"Mini Connections", path, canonicalUrl:path,
-    title:"Play Mini Connections – 12 Free Mini Connections Puzzles (3×3)",
+    title: "Mini Connections – Play 12 Free 3×3 Word Puzzles",
+    exactTitle: true,
     description:"Play Mini Connections puzzles with nine words and three groups of three. Try 12 free Mini Connections puzzles, take a hint, and master 3×3 word grouping.",
     images:["/images/mini-connections-apple.webp"], keywords:["Mini Connections", "Mini Connections puzzles", "play Mini Connections", "3x3 Connections game"] });
 }

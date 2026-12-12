@@ -11,7 +11,8 @@ const path = "/emoji-connections";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return constructMetadata({
     page: "Emoji Connections", locale: (await params).locale, path, canonicalUrl: path,
-    title: "Play Emoji Connections – 6 Free Emoji Connections Puzzles",
+    title: "Emoji Connections – Play 6 Free Emoji Word Puzzles",
+    exactTitle: true,
     description: "Play Emoji Connections puzzles by sorting 16 emoji into four groups. Try six free Emoji Connections puzzles, switch on picture names, and spot every visual overlap.",
     keywords: ["Emoji Connections", "Emoji Connections puzzles", "play Emoji Connections", "emoji grouping game"],
     images: ["/images/emoji-connections-necks.webp"],

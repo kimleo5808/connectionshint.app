@@ -160,7 +160,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Streak",
-    title: "NYT Connections Streak Tracker — Free Connections Streak Calendar",
+    title: "NYT Connections Streak Tracker – Free Daily Calendar",
+    exactTitle: true,
     description:
       "Use our free NYT Connections streak tracker to log daily wins, perfect games, and losses. Monitor your Connections streak calendar and win rate privately in your browser.",
     keywords: [

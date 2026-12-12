@@ -2,6 +2,7 @@ import { siteConfig } from '@/config/site'
 import { CATEGORY_THEMES } from '@/data/categories'
 import { GUIDES } from '@/data/guides'
 import { PATTERN_PAGE_CONFIGS } from '@/data/pattern-pages'
+import { isIndexablePuzzleDate } from '@/lib/archive-index-policy'
 import { getAllPuzzles, getAvailableMonths } from '@/lib/connections-data'
 import { getPosts } from '@/lib/getBlogs'
 import { MetadataRoute } from 'next'
@@ -52,14 +53,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/connections-sports-edition/archive',
     '/about',
     '/contact',
-    '/share',
     '/privacy-policy',
     '/terms-of-service',
   ]
 
   const allPuzzles = await getAllPuzzles()
-  const latestPuzzleDate = allPuzzles[0]?.date ? new Date(allPuzzles[0].date) : new Date('2026-11-21')
-  const staticSiteLastMod = new Date('2026-12-06')
+  const latestPuzzleDateStr = allPuzzles[0]?.date ?? '2026-12-12'
+  const latestPuzzleDate = new Date(latestPuzzleDateStr)
+  const staticSiteLastMod = new Date('2026-12-12')
 
   const dailyPages = new Set([
     '',
@@ -81,14 +82,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : 0.8,
   }))
 
-  // Letter pages (4-11 letters)
-  const letterPages = [4, 5, 6, 7, 8, 9, 10, 11].map(n => ({
-    url: `${siteUrl}/${n}-letters`,
-    lastModified: staticSiteLastMod,
-    changeFrequency: 'monthly' as ChangeFrequency,
-    priority: 0.5,
-  }))
-
   // Guide pages
   const guidesIndex = {
     url: `${siteUrl}/guides`,
@@ -104,13 +97,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }))
 
-  // Dated puzzle pages (numbered URLs 301-redirect here to avoid duplicate index bloat)
-  const puzzlePages = allPuzzles.map(puzzle => ({
-    url: `${siteUrl}/connections-hint/${puzzle.date}`,
-    lastModified: new Date(puzzle.date),
-    changeFrequency: 'monthly' as ChangeFrequency,
-    priority: 0.6,
-  }))
+  // Keep only recent 90-day dated puzzles (plus linked allowlist) in sitemap
+  // to prevent 1,200+ older templated pages from diluting crawl budget.
+  // Older boards remain reachable through monthly archive pages.
+  const puzzlePages = allPuzzles
+    .filter(puzzle => isIndexablePuzzleDate(puzzle.date, latestPuzzleDateStr))
+    .map(puzzle => ({
+      url: `${siteUrl}/connections-hint/${puzzle.date}`,
+      lastModified: new Date(puzzle.date),
+      changeFrequency: 'monthly' as ChangeFrequency,
+      priority: 0.6,
+    }))
 
   const months = await getAvailableMonths()
   const monthPages = months.map(yearMonth => ({
@@ -163,7 +160,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...pages,
-    ...letterPages,
     guidesIndex,
     ...guidePages,
     ...puzzlePages,

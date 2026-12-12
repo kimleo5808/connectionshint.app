@@ -1,4 +1,5 @@
 import { fetchSportsBoard } from "../../lib/sports-archive.mjs";
+import { INDEXNOW_HOST, submitIndexNow } from "../../lib/indexnow.mjs";
 import { editionDate, mergePuzzles, readOfficialPuzzle } from "../../lib/puzzle-archive.mjs";
 
 /**
@@ -110,12 +111,34 @@ export default {
       const official = readOfficialPuzzle(await fetchJSON(`${NYT_API_BASE}/${today}.json`, 2), today);
       if (official) boards.push(official);
     }
+    let classicUpdated = false;
     const sorted = boards.sort((a, b) => a.date.localeCompare(b.date));
     if (JSON.stringify(sorted) !== JSON.stringify(recent ?? [])) {
       await kv.put("classic:recent", JSON.stringify(sorted));
+      classicUpdated = true;
     }
 
-    await updateSportsEdition(kv, today);
+    const sportsUpdated = await updateSportsEdition(kv, today);
+
+    if (classicUpdated || sportsUpdated) {
+      const urlsToPing = [
+        `https://${INDEXNOW_HOST}/`,
+        `https://${INDEXNOW_HOST}/connections-hint-today`,
+        `https://${INDEXNOW_HOST}/connections-hint-yesterday`,
+        `https://${INDEXNOW_HOST}/connections-hint/${today}`,
+        `https://${INDEXNOW_HOST}/connections-hint`,
+      ];
+      if (sportsUpdated) {
+        urlsToPing.push(
+          `https://${INDEXNOW_HOST}/connections-sports-edition`,
+          `https://${INDEXNOW_HOST}/connections-sports-edition/archive`
+        );
+      }
+      const ping = await submitIndexNow(urlsToPing);
+      if (!ping.ok) {
+        console.warn("IndexNow submission failed:", ping);
+      }
+    }
   },
 };
 
@@ -123,14 +146,49 @@ export default {
 /*  Sports Edition fetcher                                             */
 /* ------------------------------------------------------------------ */
 
-async function updateSportsEdition(kv: KVNamespace, today: string): Promise<void> {
-  const board = await fetchSportsBoard(today);
-  if (!board) return;
-  const previous = await kv.get<ConnectionsPuzzle[]>("sports:recent", "json") ?? [];
-  const recent = previous.filter(p => p.date !== today && p.date < today);
-  recent.sort((a, b) => a.date.localeCompare(b.date));
-  const updated = [...recent.slice(-30), board];
-  if (JSON.stringify(previous) !== JSON.stringify(updated)) {
-    await kv.put("sports:recent", JSON.stringify(updated));
+function shiftIsoDate(dateStr: string, offsetDays: number): string {
+  const ts = Date.parse(`${dateStr}T00:00:00Z`);
+  return new Date(ts + offsetDays * 86_400_000).toISOString().slice(0, 10);
+}
+
+async function updateSportsEdition(kv: KVNamespace, today: string): Promise<boolean> {
+  try {
+    const previous = (await kv.get<ConnectionsPuzzle[]>("sports:recent", "json")) ?? [];
+    const byDate = new Map<string, ConnectionsPuzzle>(
+      previous.filter((p) => p.date <= today).map((p) => [p.date, p])
+    );
+
+    // Backfill up to 3 recent days so a single transient API miss never leaves
+    // Sports Edition stuck on a stale date.
+    const candidateDates = [
+      shiftIsoDate(today, -2),
+      shiftIsoDate(today, -1),
+      today,
+    ];
+
+    for (const date of candidateDates) {
+      if (byDate.has(date) && date !== today) continue;
+      try {
+        const board = await fetchSportsBoard(date);
+        if (board) {
+          byDate.set(board.date, board);
+        }
+      } catch (err) {
+        console.error(`Failed to fetch Sports Edition for ${date}:`, err);
+      }
+    }
+
+    const updated = [...byDate.values()]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(-31);
+
+    if (JSON.stringify(previous) !== JSON.stringify(updated)) {
+      await kv.put("sports:recent", JSON.stringify(updated));
+      return true;
+    }
+    return false;
+  } catch (err) {
+    console.error("updateSportsEdition failed:", err);
+    return false;
   }
 }

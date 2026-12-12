@@ -167,8 +167,8 @@ export async function generateMetadata({
   return constructMetadata({
     page: "SportsEdition",
     title: shortDate
-      ? `NYT Connections Sports Edition (${shortDate}): Play, Hints & Archive`
-      : "NYT Connections Sports Edition Today: Play, Hints & Archive",
+      ? `Connections Sports Edition (${shortDate}) – Hints & Play`
+      : "Connections Sports Edition Today – Play, Hints & Archive",
     exactTitle: true,
     description:
       "Play today's NYT Connections Sports Edition board free, explore spoiler-free Connections Sports Edition strategy tips, and replay 780+ past Sports Edition puzzles by date.",

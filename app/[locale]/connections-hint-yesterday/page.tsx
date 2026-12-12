@@ -155,7 +155,8 @@ export async function generateMetadata({
   if (!puzzle) {
     return constructMetadata({
       page: "Daily",
-      title: "NYT Connections Hint Yesterday – NYT Connections Hints & Answers",
+      title: "Connections Hint Yesterday – Clues, Board & Answers",
+      exactTitle: true,
       description:
         "Catch up with a spoiler-free NYT Connections hint yesterday, play the previous board, and check Connections answers yesterday.",
       locale: locale as Locale,
@@ -165,11 +166,11 @@ export async function generateMetadata({
   }
 
   const formattedDate = dayjs(puzzle.date).format("MMMM D, YYYY");
-  const shortDate = dayjs(puzzle.date).format("MMM D, YYYY");
+  const shortDate = dayjs(puzzle.date).format("MMM D");
 
   return constructMetadata({
     page: "Daily",
-    title: `NYT Connections Hint Yesterday (#${puzzle.id} – ${shortDate}) – NYT Connections Hints`,
+    title: `Connections Hints Yesterday (${shortDate}) – #${puzzle.id} Answers`,
     exactTitle: true,
     description: `Catch up with a spoiler-free NYT Connections hint yesterday for Puzzle #${puzzle.id} (${formattedDate}). Play yesterday's board, unlock progressive NYT Connections hints, or check Connections answers yesterday.`,
     keywords: [

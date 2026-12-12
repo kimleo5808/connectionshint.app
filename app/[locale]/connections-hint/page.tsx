@@ -44,7 +44,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Archive",
-    title: `Connections Hint Archive and Daily Puzzle Reviews`,
+    title: "Connections Hint Archive – Past NYT Boards & Reviews",
+    exactTitle: true,
     description: `Browse all ${count} Connections boards by date, review category breakdowns, and use the archive to study recurring puzzle patterns instead of jumping straight to answers.`,
     keywords: [
       "connections hint",

@@ -94,7 +94,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Comparison",
-    title: "NYT Connections vs Wordle — Full Side-by-Side Comparison",
+    title: "NYT Connections vs Wordle – Full Comparison & Guide",
+    exactTitle: true,
     description:
       "Compare NYT Connections vs Wordle side by side: difficulty, rules, strategy depth, time investment, and daily routines. See how Connections vs Wordle compare.",
     keywords: [

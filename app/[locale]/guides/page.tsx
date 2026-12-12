@@ -18,7 +18,8 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Guides",
-    title: "Connections Guides - Master NYT Connections Puzzles",
+    title: "NYT Connections Guides – Strategy, Rules & Pro Tips",
+    exactTitle: true,
     description:
       "Comprehensive guides for NYT Connections puzzle. From beginner basics to advanced expert techniques, learn strategies, avoid common mistakes, and master every category type.",
     keywords: [

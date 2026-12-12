@@ -1,6 +1,7 @@
 "use client";
 
 import type { ConnectionsGroup, ConnectionsLevel } from "@/types/connections";
+import { event } from "@/gtag";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { colorCodes } from "@/lib/result-grid.mjs";
@@ -152,6 +153,14 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
       return;
     }
     const row = selectedWords.map(word => colorCodes[groups.find(g => g.members.includes(word))!.level]).join("");
+    if (guessHistory.length === 0) {
+      event({
+        action: "game_start",
+        category: "connections",
+        label: typeof window !== "undefined" ? window.location.pathname : "board",
+        value: 1,
+      });
+    }
     setGuessHistory((prev) => [...prev, { key: sortedGuess, row }]);
 
     // Check the submitted set against the board's groups.
@@ -169,6 +178,12 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
 
       if (newSolved.length === groups.length) {
         setStatus("won");
+        event({
+          action: "puzzle_complete",
+          category: "connections",
+          label: `${typeof window !== "undefined" ? window.location.pathname : "board"}:won`,
+          value: wrongCount,
+        });
       }
       onGuess?.(matchedGroup, newSolved.length === groups.length ? "won" : "playing");
     } else {
@@ -207,10 +222,16 @@ export default function ConnectionsGame({ groups, customPuzzle = false, mini = f
         // Reveal all remaining
         setSolvedLevels(groups.map(group => group.level));
         setStatus("lost");
+        event({
+          action: "puzzle_complete",
+          category: "connections",
+          label: `${typeof window !== "undefined" ? window.location.pathname : "board"}:lost`,
+          value: mistakeLimit,
+        });
       }
       onGuess?.(null, newMistakes <= 0 ? "lost" : "playing");
     }
-  }, [selected, status, groups, solvedLevels, mistakes, guessHistory, groupSize, learningMode, unlimitedLives, hintGroup, onGuess]);
+  }, [selected, status, groups, solvedLevels, mistakes, wrongCount, mistakeLimit, guessHistory, groupSize, learningMode, unlimitedLives, hintGroup, onGuess]);
 
   const handlePlayAgain = useCallback(() => {
     setTiles(shuffleArray(allTiles));

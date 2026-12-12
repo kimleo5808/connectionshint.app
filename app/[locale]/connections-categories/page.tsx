@@ -100,9 +100,9 @@ export async function generateMetadata({
 
   return constructMetadata({
     page: "Categories",
-    title: "NYT Connections Categories Explorer – Every Theme Analyzed",
+    title: "NYT Connections Categories – All Group Types & Examples",
     exactTitle: true,
-    description: `Explore NYT Connections categories across ${count}+ archived puzzles. Use this NYT Connections categories explorer to study Connections categories by theme, trap density, and color.`,
+    description: `Browse every NYT Connections category across ${count}+ past puzzles. Filter recurring themes by yellow, green, blue, and purple tiers with real board examples.`,
     keywords: [
       "NYT Connections categories explorer",
       "NYT Connections categories",

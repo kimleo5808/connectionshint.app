@@ -1,5 +1,6 @@
 "use client";
 
+import { event } from "@/gtag";
 import type { ConnectionsPuzzle } from "@/types/connections";
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
@@ -23,7 +24,15 @@ export function AnswerReveal({ puzzle }: AnswerRevealProps) {
           The complete answers for today&apos;s Connections puzzle are hidden below.
         </p>
         <button
-          onClick={() => setRevealed(true)}
+          onClick={() => {
+            setRevealed(true);
+            event({
+              action: "answer_reveal",
+              category: "connections",
+              label: puzzle.date,
+              value: 1,
+            });
+          }}
           className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition-all hover:bg-blue-700"
         >
           <Eye className="h-4 w-4" />

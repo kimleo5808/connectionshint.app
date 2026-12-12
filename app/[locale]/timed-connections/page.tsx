@@ -11,7 +11,8 @@ const boardIds = [44, 68, 143, 224, 327, 545, 625, 826];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return constructMetadata({ locale: (await params).locale, page: "Timed Connections", path, canonicalUrl: path,
-    title: "Timed Connections Puzzles – Play Timed Connections With a Timer",
+    title: "Timed Connections – Free Speedrun Mode With Stopwatch",
+    exactTitle: true,
     description: "Play Timed Connections puzzles with a live stopwatch and group splits. Start the clock on eight archive Timed Connections boards and track your personal best.",
     images: ["/images/timed-connections-stopwatch.webp"], keywords: ["Timed Connections", "Timed Connections puzzles", "Connections speedrun", "Connections game with timer"] });
 }

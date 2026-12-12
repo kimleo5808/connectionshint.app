@@ -7,7 +7,8 @@ import { constructMetadata } from "@/lib/metadata";
 const path = "/connections-results";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   return constructMetadata({ locale:(await params).locale, page:"Result grid", path, canonicalUrl:path,
-    title:"Connections Results Explained – NYT Connections Results Analyzer",
+    title: "NYT Connections Results Analyzer – Emoji Grid Decoder",
+    exactTitle: true,
     description:"Paste your NYT Connections results to see solved groups, mistakes, and one-away guesses. Read Connections results emoji grids clearly without puzzle spoilers.",
     images:["/images/result-grid-loupe.webp"], keywords:["Connections results", "NYT Connections results", "Connections results explained", "Connections emoji grid meaning"] });
 }

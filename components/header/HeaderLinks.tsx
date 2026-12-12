@@ -70,6 +70,18 @@ const HeaderLinks = () => {
         Today&rsquo;s Hints
       </I18nLink>
 
+      {/* 1b. Practice Mode (Top-level link for our highest-engagement hub) */}
+      <I18nLink
+        href="/connections-practice"
+        className={cn(
+          "whitespace-nowrap rounded-lg px-3 py-2 flex items-center gap-1.5 text-slate-200 transition-colors hover:bg-slate-800 hover:text-white",
+          pathname === "/connections-practice" &&
+            "font-semibold bg-slate-800 text-white"
+        )}
+      >
+        Practice Mode
+      </I18nLink>
+
       {/* 2. Unlimited Games (Dual-Column SSR Dropdown) */}
       <div
         className="relative"

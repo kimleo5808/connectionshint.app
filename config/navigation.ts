@@ -9,7 +9,7 @@ export const FEATURED_UNLIMITED_LINKS: NavLinkItem[] = [
   {
     name: "Connections Unlimited",
     href: "/connections-unlimited",
-    description: "1,268+ real archived 4×4 boards & relaxed lives",
+    description: "1,275+ real archived 4×4 boards & relaxed lives",
     accent: "purple",
   },
   {
@@ -35,8 +35,8 @@ export const PRACTICE_VARIANT_LINKS: NavLinkItem[] = [
   { name: "Connections for Kids", href: "/connections-for-kids" },
   { name: "Reverse Rainbow", href: "/connections-reverse-rainbow" },
   { name: "Purple Groups Drill", href: "/connections-practice/purple-groups" },
-  { name: "5-Letter Wordle", href: "/5-letters" },
-  { name: "6-Letter Wordle", href: "/6-letters" },
+  { name: "Printable Puzzles", href: "/connections-printable" },
+  { name: "Sports Archive", href: "/connections-sports-edition/archive" },
 ];
 
 export const TOOL_LINKS: NavLinkItem[] = [
@@ -74,10 +74,12 @@ export const TOOL_LINKS: NavLinkItem[] = [
 
 export const GUIDE_LINKS: NavLinkItem[] = [
   { name: "All Strategy Guides", href: "/guides" },
+  { name: "Category Types Guide", href: "/guides/category-types" },
   { name: "How to Play Connections", href: "/how-to-play-connections" },
-  { name: "Connections vs Wordle", href: "/connections-vs-wordle" },
-  { name: "Most Common Words", href: "/most-common-connections-words" },
+  { name: "Connections Categories", href: "/connections-categories" },
   { name: "Category Patterns", href: "/connections-patterns" },
+  { name: "Most Common Words", href: "/most-common-connections-words" },
   { name: "Difficulty & Stats", href: "/connections-difficulty" },
+  { name: "Connections vs Wordle", href: "/connections-vs-wordle" },
   { name: "Connections FAQ", href: "/connections-hint-faq" },
 ];

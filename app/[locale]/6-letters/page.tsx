@@ -25,6 +25,7 @@ export async function generateMetadata({
   return constructMetadata({
     page: "LetterGame",
     title: game.title,
+    noIndex: true,
     description: game.description,
     keywords: game.keywords,
     locale: locale as Locale,
