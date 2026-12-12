@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T22:35:00.709Z",
+  "lastUpdated": "2026-12-12T13:08:26.504Z",
   "puzzles": [
     {
       "id": 1,
@@ -58837,6 +58837,52 @@
             "DELICATE",
             "GENT",
             "GINGER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1280,
+      "date": "2026-12-12",
+      "answers": [
+        {
+          "level": 0,
+          "group": "PERSONAL WELL-BEING",
+          "members": [
+            "BENEFIT",
+            "GOOD",
+            "INTEREST",
+            "SAKE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "VIDEO GAME PROTAGONISTS, DESCRIPTIVELY",
+          "members": [
+            "GORILLA",
+            "HEDGEHOG",
+            "PLUMBER",
+            "TOMB RAIDER"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "LEFT, IN DIFFERENT CONTEXTS",
+          "members": [
+            "LEFT",
+            "PORT",
+            "SINISTER",
+            "WEST"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ENDING IN PARTS OF THE FACE",
+          "members": [
+            "DIAGNOSE",
+            "HIGHBROW",
+            "URCHIN",
+            "VERMOUTH"
           ]
         }
       ]

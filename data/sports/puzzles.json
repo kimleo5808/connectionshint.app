@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T22:35:05.638Z",
+  "lastUpdated": "2026-12-12T13:08:28.572Z",
   "puzzles": [
     {
       "id": 111,
@@ -36843,6 +36843,52 @@
             "LILY",
             "ACRES",
             "BOX"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1244,
+      "date": "2026-12-12",
+      "answers": [
+        {
+          "level": 0,
+          "group": "CANADIAN NHL TEAMS, MINUS THE S",
+          "members": [
+            "OILER",
+            "MAPLE LEAF",
+            "FLAME",
+            "SENATOR"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "ASSOCIATED WITH THE COLTS",
+          "members": [
+            "MANNING",
+            "UNITAS",
+            "HORSESHOE",
+            "LUCAS OIL"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "2026 HEISMAN TROPHY FINALISTS",
+          "members": [
+            "SMITH",
+            "DAMPIER",
+            "LOPEZ",
+            "MENSAH"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "CAR MODELS THAT ARE ALSO A PRO TEAM NICKNAME",
+          "members": [
+            "BRONCO",
+            "CHARGER",
+            "RANGER",
+            "MAVERICK"
           ]
         }
       ]
