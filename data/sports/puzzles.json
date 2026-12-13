@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T13:08:28.572Z",
+  "lastUpdated": "2026-12-13T20:32:28.774Z",
   "puzzles": [
     {
       "id": 111,
@@ -36889,6 +36889,52 @@
             "CHARGER",
             "RANGER",
             "MAVERICK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1245,
+      "date": "2026-12-13",
+      "answers": [
+        {
+          "level": 0,
+          "group": "A SKIER'S NEEDS",
+          "members": [
+            "POLES",
+            "SKIS",
+            "BOOTS",
+            "SNOW"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "FIRST NAMES OF HALL OF FAME WRS",
+          "members": [
+            "CALVIN",
+            "JERRY",
+            "STERLING",
+            "ANDRE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "BUFFALO BILLS",
+          "members": [
+            "COOK",
+            "SHAKIR",
+            "BERNARD",
+            "BASS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "WORDS IN ACC SCHOOL NAMES",
+          "members": [
+            "NORTH",
+            "WAKE",
+            "BOSTON",
+            "GEORGIA"
           ]
         }
       ]
