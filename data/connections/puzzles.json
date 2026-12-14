@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T20:32:25.265Z",
+  "lastUpdated": "2026-12-14T23:45:36.847Z",
   "puzzles": [
     {
       "id": 1,
@@ -58929,6 +58929,52 @@
             "SAFETY",
             "SKI",
             "SWIMMING"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1282,
+      "date": "2026-12-14",
+      "answers": [
+        {
+          "level": 0,
+          "group": "KITCHEN GADGETS",
+          "members": [
+            "MANDOLINE",
+            "PARER",
+            "PESTLE",
+            "SIEVE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "OLD-TIMEY EXPRESSIONS OF DISMISSAL",
+          "members": [
+            "BAH",
+            "HARRUMPH",
+            "POOH",
+            "PSHAW"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "THINGS BURNED FOR SCENT",
+          "members": [
+            "MYRRH",
+            "PALO SANTO",
+            "SAGE",
+            "SANDALWOOD"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTING WITH SYNONYMS FOR FORTHRIGHT",
+          "members": [
+            "CANDIDE",
+            "DIRECTORY",
+            "FRANKINCENSE",
+            "PLAINTIFF"
           ]
         }
       ]

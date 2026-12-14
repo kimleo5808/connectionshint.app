@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T20:32:28.774Z",
+  "lastUpdated": "2026-12-14T23:45:39.591Z",
   "puzzles": [
     {
       "id": 111,
@@ -36935,6 +36935,52 @@
             "WAKE",
             "BOSTON",
             "GEORGIA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1246,
+      "date": "2026-12-14",
+      "answers": [
+        {
+          "level": 0,
+          "group": "MOVING ON FOOT, AT VARIOUS SPEEDS",
+          "members": [
+            "RUN",
+            "JOG",
+            "WALK",
+            "SPRINT"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WRESTLING TERMS",
+          "members": [
+            "TAKEDOWN",
+            "SINGLET",
+            "REVERSAL",
+            "FALL"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "WINNINGEST NBA COACHES",
+          "members": [
+            "POPOVICH",
+            "NELSON",
+            "WILKENS",
+            "SLOAN"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ANAGRAMS OF MLB TEAMS",
+          "members": [
+            "ANGLES",
+            "GARNERS",
+            "AT SIGN",
+            "SPARED"
           ]
         }
       ]
