@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T23:45:39.591Z",
+  "lastUpdated": "2026-12-16T01:42:01.170Z",
   "puzzles": [
     {
       "id": 111,
@@ -36981,6 +36981,52 @@
             "GARNERS",
             "AT SIGN",
             "SPARED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1247,
+      "date": "2026-12-15",
+      "answers": [
+        {
+          "level": 0,
+          "group": "PHILADELPHIA SCHOOLS",
+          "members": [
+            "SAINT JOSEPH'S",
+            "TEMPLE",
+            "DREXEL",
+            "LA SALLE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WORDS THAT CAN COME BEFORE \"COACH\"",
+          "members": [
+            "HEAD",
+            "ASSISTANT",
+            "HITTING",
+            "BENCH"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "USC ALUMNI IN NFL",
+          "members": [
+            "ST. BROWN",
+            "DARNOLD",
+            "LONDON",
+            "WILLIAMS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "LOCATIONS OF NHL ARENAS",
+          "members": [
+            "ST. PAUL",
+            "NEWARK",
+            "SUNRISE",
+            "ELMONT"
           ]
         }
       ]
