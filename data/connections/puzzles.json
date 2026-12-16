@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T01:41:58.882Z",
+  "lastUpdated": "2026-12-16T16:26:20.932Z",
   "puzzles": [
     {
       "id": 1,
@@ -59021,6 +59021,52 @@
             "HITTER",
             "METAL",
             "WATER"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1284,
+      "date": "2026-12-16",
+      "answers": [
+        {
+          "level": 0,
+          "group": "GROUP",
+          "members": [
+            "BAND",
+            "PARTY",
+            "SQUAD",
+            "TEAM"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "MAGAZINES",
+          "members": [
+            "ESQUIRE",
+            "TIME",
+            "VARIETY",
+            "WIRED"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "SUPER MARIO ___ GAMES",
+          "members": [
+            "BROS.",
+            "GALAXY",
+            "KART",
+            "WORLD"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "HOMOPHONES OF WORDS MEANING \"DIMINISHES\"",
+          "members": [
+            "LESSONS",
+            "RESEEDS",
+            "TAPIRS",
+            "WAYNE'S"
           ]
         }
       ]

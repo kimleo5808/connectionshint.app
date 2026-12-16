@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T01:42:01.170Z",
+  "lastUpdated": "2026-12-16T16:26:24.275Z",
   "puzzles": [
     {
       "id": 111,
@@ -37027,6 +37027,52 @@
             "NEWARK",
             "SUNRISE",
             "ELMONT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1248,
+      "date": "2026-12-16",
+      "answers": [
+        {
+          "level": 0,
+          "group": "PARTS OF A BASKETBALL HOOP",
+          "members": [
+            "GLASS",
+            "RIM",
+            "NET",
+            "BASE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "AREAS AT A HORSE TRACK",
+          "members": [
+            "PADDOCK",
+            "STABLES",
+            "STARTING GATE",
+            "HOMESTRETCH"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "TORONTO RAPTORS",
+          "members": [
+            "SHEAD",
+            "QUICKLEY",
+            "BARNES",
+            "BATTLE"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "THINGS ONE BREAKS",
+          "members": [
+            "PLANE",
+            "SERVE",
+            "PAR",
+            "RECORD"
           ]
         }
       ]
