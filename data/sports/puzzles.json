@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T16:26:24.275Z",
+  "lastUpdated": "2026-12-17T12:00:41.307Z",
   "puzzles": [
     {
       "id": 111,
@@ -37073,6 +37073,52 @@
             "SERVE",
             "PAR",
             "RECORD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1250,
+      "date": "2026-12-17",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BASKETBALL DEFENSIVE VERBS",
+          "members": [
+            "BLOCK",
+            "STEAL",
+            "GUARD",
+            "CONTEST"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "CHARACTERS IN THE \"ROCKY\" FRANCHISE",
+          "members": [
+            "ROCKY",
+            "ADRIAN",
+            "APOLLO",
+            "CLUBBER"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "\"NEW YORK\" TEAMS IN NEW JERSEY",
+          "members": [
+            "GIANTS",
+            "SIRENS",
+            "RED BULLS",
+            "JETS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "SUPER BOWL-WINNING QBS, WITH THE FIRST LETTER CHANGED",
+          "members": [
+            "DODGERS",
+            "GRADY",
+            "PILFER",
+            "EARNER"
           ]
         }
       ]

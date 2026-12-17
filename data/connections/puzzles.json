@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T16:26:20.932Z",
+  "lastUpdated": "2026-12-17T12:00:38.342Z",
   "puzzles": [
     {
       "id": 1,
@@ -59067,6 +59067,52 @@
             "RESEEDS",
             "TAPIRS",
             "WAYNE'S"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1285,
+      "date": "2026-12-17",
+      "answers": [
+        {
+          "level": 0,
+          "group": "FAIL TO INCLUDE",
+          "members": [
+            "MISS",
+            "OMIT",
+            "OVERLOOK",
+            "SKIP"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "THINGS THAT MAKE A CLACKING SOUND",
+          "members": [
+            "KNITTING NEEDLES",
+            "MAHJONG TILES",
+            "TAP SHOES",
+            "TYPEWRITER"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "THINGS YOU SAY WHEN YOU DO THE SAME THING AS SOMEONE ELSE",
+          "members": [
+            "GREAT MINDS",
+            "JINX",
+            "SAME",
+            "TWINS"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ENDING IN LIQUORS",
+          "members": [
+            "FRYE",
+            "HOPSCOTCH",
+            "REDRUM",
+            "VIRGIN"
           ]
         }
       ]
