@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T11:43:25.371Z",
+  "lastUpdated": "2026-12-19T11:10:54.894Z",
   "puzzles": [
     {
       "id": 111,
@@ -37165,6 +37165,52 @@
             "RIVER PLATE",
             "FLAMENGO",
             "VASCO DA GAMA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1258,
+      "date": "2026-12-19",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BASEBALL EQUIPMENT",
+          "members": [
+            "GLOVE",
+            "BAT",
+            "HELMET",
+            "CLEATS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WINTER OLYMPICS HOSTS",
+          "members": [
+            "SALT LAKE CITY",
+            "CALGARY",
+            "LILLEHAMMER",
+            "NAGANO"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "NFL WRS, FAMILIARLY",
+          "members": [
+            "ROME",
+            "CEEDEE",
+            "TEE",
+            "DK"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "LOCATIONS OF SCHOOLS IN THE CFP",
+          "members": [
+            "BOISE",
+            "WINSTON-SALEM",
+            "PROVO",
+            "SOUTH BEND"
           ]
         }
       ]
