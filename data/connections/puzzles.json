@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T11:10:52.088Z",
+  "lastUpdated": "2026-12-20T11:19:03.826Z",
   "puzzles": [
     {
       "id": 1,
@@ -59205,6 +59205,52 @@
             "ARIEL",
             "CANCEL",
             "LEG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1288,
+      "date": "2026-12-20",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BALLPARK AREAS",
+          "members": [
+            "BLEACHERS",
+            "BULLPEN",
+            "DUGOUT",
+            "MOUND"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "LIP MAKEUP FORMATS",
+          "members": [
+            "CRAYON",
+            "GLOSS",
+            "LINER",
+            "STAIN"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "MEMBER OF A LOS ANGELES PRO SPORTS TEAM",
+          "members": [
+            "ANGEL",
+            "CLIPPER",
+            "KING",
+            "RAM"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTING WITH MINOR IMPERFECTIONS",
+          "members": [
+            "CHIPMUNK",
+            "DENTIST",
+            "DINGHY",
+            "NICKEL"
           ]
         }
       ]

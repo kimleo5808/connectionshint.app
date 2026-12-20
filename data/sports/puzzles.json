@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T11:10:54.894Z",
+  "lastUpdated": "2026-12-20T11:19:06.750Z",
   "puzzles": [
     {
       "id": 111,
@@ -37211,6 +37211,52 @@
             "WINSTON-SALEM",
             "PROVO",
             "SOUTH BEND"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1259,
+      "date": "2026-12-20",
+      "answers": [
+        {
+          "level": 0,
+          "group": "ROLES ON A PUNT PLAY",
+          "members": [
+            "PUNTER",
+            "GUNNER",
+            "LONG SNAPPER",
+            "RETURNER"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "BEGINNINGS OF SWIM STROKES",
+          "members": [
+            "BACK",
+            "BREAST",
+            "BUTTER",
+            "FREE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "LEBRON JAMES TEAMS",
+          "members": [
+            "CLEVELAND",
+            "MIAMI",
+            "LOS ANGELES",
+            "PHILADELPHIA"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "_____ DERBY",
+          "members": [
+            "ROLLER",
+            "MANCHESTER",
+            "HOME RUN",
+            "KENTUCKY"
           ]
         }
       ]
