@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T11:19:06.750Z",
+  "lastUpdated": "2026-12-21T13:43:26.319Z",
   "puzzles": [
     {
       "id": 111,
@@ -37257,6 +37257,52 @@
             "MANCHESTER",
             "HOME RUN",
             "KENTUCKY"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1260,
+      "date": "2026-12-21",
+      "answers": [
+        {
+          "level": 0,
+          "group": "FISHING TERMS",
+          "members": [
+            "ROD",
+            "BOBBER",
+            "LURE",
+            "REEL"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "PLAYERS TO HIT 60-PLUS HRS, FAMILIARLY",
+          "members": [
+            "ROGER",
+            "AARON",
+            "BARRY",
+            "MARK"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "ROBERTO _____",
+          "members": [
+            "CLEMENTE",
+            "LUONGO",
+            "CARLOS",
+            "DURÁN"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTS WITH A MONTH ABBREVIATION",
+          "members": [
+            "AUGUSTA",
+            "DECATHLON",
+            "OCTAGON",
+            "NOVAK"
           ]
         }
       ]

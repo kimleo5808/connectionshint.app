@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T11:19:03.826Z",
+  "lastUpdated": "2026-12-21T13:43:23.572Z",
   "puzzles": [
     {
       "id": 1,
@@ -59251,6 +59251,52 @@
             "DENTIST",
             "DINGHY",
             "NICKEL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1289,
+      "date": "2026-12-21",
+      "answers": [
+        {
+          "level": 0,
+          "group": "INFORMAL WORDS FOR FOOD",
+          "members": [
+            "CHOW",
+            "EATS",
+            "GRUB",
+            "NOSH"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "PARTS OF A VIOLIN",
+          "members": [
+            "BRIDGE",
+            "NECK",
+            "PEGS",
+            "STRINGS"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "GYMNASTICS JUMPS",
+          "members": [
+            "PIKE",
+            "SPLIT",
+            "STRADDLE",
+            "TUCK"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ANIMALS THAT CAN PRECEDE THE WORD \"HOLE\"",
+          "members": [
+            "FOX",
+            "PIGEON",
+            "RABBIT",
+            "WORM"
           ]
         }
       ]
