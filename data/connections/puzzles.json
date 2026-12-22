@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T13:43:23.572Z",
+  "lastUpdated": "2026-12-22T13:06:09.147Z",
   "puzzles": [
     {
       "id": 1,
@@ -59297,6 +59297,52 @@
             "PIGEON",
             "RABBIT",
             "WORM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1290,
+      "date": "2026-12-22",
+      "answers": [
+        {
+          "level": 0,
+          "group": "DEAL WITH",
+          "members": [
+            "ADDRESS",
+            "FIELD",
+            "HANDLE",
+            "TACKLE"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "BOXING PUNCHES",
+          "members": [
+            "CROSS",
+            "HOOK",
+            "JAB",
+            "UPPERCUT"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "INTERFACE CONTROLS",
+          "members": [
+            "BUTTON",
+            "KNOB",
+            "SLIDER",
+            "SWITCH"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "___SHOT",
+          "members": [
+            "HOT",
+            "MOON",
+            "RIM",
+            "SNAP"
           ]
         }
       ]
