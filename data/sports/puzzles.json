@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T13:06:11.791Z",
+  "lastUpdated": "2026-12-23T12:49:50.746Z",
   "puzzles": [
     {
       "id": 111,
@@ -37349,6 +37349,52 @@
             "TALKIN'",
             "BACKYARD",
             "MAJOR LEAGUE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1269,
+      "date": "2026-12-23",
+      "answers": [
+        {
+          "level": 0,
+          "group": "MICHIGAN TEAMS",
+          "members": [
+            "LIONS",
+            "RED WINGS",
+            "WOLVERINES",
+            "PISTONS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "COACHES IN THE COLLEGE FOOTBALL PLAYOFF",
+          "members": [
+            "SMART",
+            "FREEMAN",
+            "FERENTZ",
+            "CRISTOBAL"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "NHL ARENAS",
+          "members": [
+            "ENTERPRISE",
+            "SAP",
+            "NATIONWIDE",
+            "BELL"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "HOMOPHONES OF NFL QBS",
+          "members": [
+            "HERTZ",
+            "KNICKS",
+            "SHUCK",
+            "WARRED"
           ]
         }
       ]
