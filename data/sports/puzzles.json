@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T12:49:50.746Z",
+  "lastUpdated": "2026-12-24T12:54:37.136Z",
   "puzzles": [
     {
       "id": 111,
@@ -37395,6 +37395,52 @@
             "KNICKS",
             "SHUCK",
             "WARRED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1273,
+      "date": "2026-12-24",
+      "answers": [
+        {
+          "level": 0,
+          "group": "BASEBALL STATS, ABBREVIATED",
+          "members": [
+            "RBI",
+            "BB",
+            "PA",
+            "H"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "NICKNAMES OF HOF RBS",
+          "members": [
+            "LT",
+            "ZONK",
+            "EDGE",
+            "SWEETNESS"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "FAMOUS GOLF TROPHIES",
+          "members": [
+            "RYDER",
+            "WANAMAKER",
+            "SOLHEIM",
+            "WALKER"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "_____ BULLS",
+          "members": [
+            "RED",
+            "CHICAGO",
+            "USF",
+            "BUFFALO"
           ]
         }
       ]
