@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T12:54:34.833Z",
+  "lastUpdated": "2026-12-25T12:46:24.434Z",
   "puzzles": [
     {
       "id": 1,
@@ -59435,6 +59435,52 @@
             "INSPIRATIONAL",
             "MASSAGE",
             "ULTRASOUND"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1293,
+      "date": "2026-12-25",
+      "answers": [
+        {
+          "level": 0,
+          "group": "FAMOUSLY UNIQUE THINGS",
+          "members": [
+            "DNA",
+            "FINGERPRINT",
+            "ZEBRA STRIPES",
+            "❄️"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "FEEL A STRONG DESIRE (FOR)",
+          "members": [
+            "ACHE",
+            "LONG",
+            "YEARN",
+            "🌲"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "WORDS IN VERB TENSE NAMES",
+          "members": [
+            "FUTURE",
+            "PAST",
+            "PERFECT",
+            "🎁"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "FIRST WORDS IN U.S. STATE CAPITAL NAMES",
+          "members": [
+            "BATON",
+            "LITTLE",
+            "SAINT",
+            "🎅🏻"
           ]
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T12:54:37.136Z",
+  "lastUpdated": "2026-12-25T12:46:26.871Z",
   "puzzles": [
     {
       "id": 111,
@@ -37441,6 +37441,52 @@
             "CHICAGO",
             "USF",
             "BUFFALO"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1274,
+      "date": "2026-12-25",
+      "answers": [
+        {
+          "level": 0,
+          "group": "AL WEST TEAMS",
+          "members": [
+            "ANGELS",
+            "ATHLETICS",
+            "ASTROS",
+            "MARINERS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "2026 CHAMPIONS",
+          "members": [
+            "BREWERS",
+            "SEAHAWKS",
+            "SPAIN",
+            "HURRICANES"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "LOS ANGELES CLIPPERS",
+          "members": [
+            "GARLAND",
+            "STRUS",
+            "INGRAM",
+            "LOPEZ"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "SUPER_____",
+          "members": [
+            "STAR",
+            "DOME",
+            "SPEEDWAY",
+            "SONICS"
           ]
         }
       ]
