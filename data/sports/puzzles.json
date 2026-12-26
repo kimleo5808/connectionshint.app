@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T12:46:26.871Z",
+  "lastUpdated": "2026-12-26T12:03:08.426Z",
   "puzzles": [
     {
       "id": 111,
@@ -37487,6 +37487,52 @@
             "DOME",
             "SPEEDWAY",
             "SONICS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1275,
+      "date": "2026-12-26",
+      "answers": [
+        {
+          "level": 0,
+          "group": "IN THE LOWEST POSITION",
+          "members": [
+            "CELLAR",
+            "BOTTOM",
+            "LAST",
+            "WORST"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "HALL OF FAME TIGHT ENDS",
+          "members": [
+            "GATES",
+            "CASPER",
+            "MACKEY",
+            "GONZALEZ"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "ROLLER DERBY TERMINOLOGY",
+          "members": [
+            "BLOCKER",
+            "BRIDGING",
+            "JAMMER",
+            "PIVOT"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "A SUN BELT ATHLETE",
+          "members": [
+            "DUKE",
+            "CHANTICLEER",
+            "MOUNTAINEER",
+            "MONARCH"
           ]
         }
       ]
