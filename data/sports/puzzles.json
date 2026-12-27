@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T12:03:08.426Z",
+  "lastUpdated": "2026-12-27T12:16:41.333Z",
   "puzzles": [
     {
       "id": 111,
@@ -37533,6 +37533,52 @@
             "CHANTICLEER",
             "MOUNTAINEER",
             "MONARCH"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1276,
+      "date": "2026-12-27",
+      "answers": [
+        {
+          "level": 0,
+          "group": "DOWNTURN",
+          "members": [
+            "DECLINE",
+            "PLUNGE",
+            "SKID",
+            "SLUMP"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "WORDS FOR MISHITTING A GOLF SHOT",
+          "members": [
+            "CHUNK",
+            "DUFF",
+            "SHANK",
+            "SLICE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "MLB NL ROOKIE OF THE YEAR WINNERS",
+          "members": [
+            "STEWART",
+            "INDIA",
+            "WOOD",
+            "JUSTICE"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ENDS IN A SYNONYM FOR THROW",
+          "members": [
+            "GLOB",
+            "WOODCHUCK",
+            "BAFFLING",
+            "BONFIRE"
           ]
         }
       ]
