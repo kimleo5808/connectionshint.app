@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T12:16:41.333Z",
+  "lastUpdated": "2026-12-28T15:00:06.216Z",
   "puzzles": [
     {
       "id": 111,
@@ -37579,6 +37579,52 @@
             "WOODCHUCK",
             "BAFFLING",
             "BONFIRE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1277,
+      "date": "2026-12-28",
+      "answers": [
+        {
+          "level": 0,
+          "group": "PARTS OF A POOL TABLE",
+          "members": [
+            "POCKET",
+            "CUSHION",
+            "FELT",
+            "BALL RETURN"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "BIG 12 SCHOOL LOCATIONS",
+          "members": [
+            "STILLWATER",
+            "AMES",
+            "TEMPE",
+            "LAWRENCE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "ALAN _____",
+          "members": [
+            "TRAMMELL",
+            "PAGE",
+            "KULWICKI",
+            "SHEARER"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "_____BOOK",
+          "members": [
+            "PLAY",
+            "SCORE",
+            "RULE",
+            "RECORD"
           ]
         }
       ]
