@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T15:00:06.216Z",
+  "lastUpdated": "2026-12-29T14:08:10.284Z",
   "puzzles": [
     {
       "id": 111,
@@ -37625,6 +37625,52 @@
             "SCORE",
             "RULE",
             "RECORD"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1278,
+      "date": "2026-12-29",
+      "answers": [
+        {
+          "level": 0,
+          "group": "OHIO TEAMS",
+          "members": [
+            "BOWLING GREEN",
+            "GUARDIANS",
+            "BENGALS",
+            "REDS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "MASSACHUSETTS TEAMS",
+          "members": [
+            "REVOLUTION",
+            "FLEET",
+            "BRUINS",
+            "PATRIOTS"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "THINGS WITH HOLES",
+          "members": [
+            "BAD DEFENSE",
+            "BOWLING BALL",
+            "GOLF COURSE",
+            "WIFFLE BALL"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "THINGS WITH LANES",
+          "members": [
+            "BOWLING ALLEY",
+            "LSU FOOTBALL",
+            "SWIMMING POOL",
+            "TRACK"
           ]
         }
       ]
