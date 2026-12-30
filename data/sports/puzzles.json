@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T14:08:10.284Z",
+  "lastUpdated": "2026-12-30T13:18:55.058Z",
   "puzzles": [
     {
       "id": 111,
@@ -37671,6 +37671,52 @@
             "LSU FOOTBALL",
             "SWIMMING POOL",
             "TRACK"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1279,
+      "date": "2026-12-30",
+      "answers": [
+        {
+          "level": 0,
+          "group": "WINTER SPORTS EQUIPMENT",
+          "members": [
+            "CURLING STONE",
+            "FIGURE SKATE",
+            "BOBSLED",
+            "PUCK"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "BASKETBALL OFFENSES",
+          "members": [
+            "TRIANGLE",
+            "PRINCETON",
+            "FLEX",
+            "PICK AND ROLL"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "NICKNAMES OF ATLANTA GREATS",
+          "members": [
+            "HUMAN HIGHLIGHT FILM",
+            "PRIME TIME",
+            "HAMMERIN' HANK",
+            "CRIME DOG"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "STARTS WITH A MAJOR BOWL GAME",
+          "members": [
+            "ROSETTA STONE",
+            "ORANGE CRUSH",
+            "PEACH JAM",
+            "SUGAR RAY ROBINSON"
           ]
         }
       ]
