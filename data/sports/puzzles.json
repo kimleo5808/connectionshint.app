@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T13:18:55.058Z",
+  "lastUpdated": "2026-12-31T13:37:21.550Z",
   "puzzles": [
     {
       "id": 111,
@@ -37717,6 +37717,52 @@
             "ORANGE CRUSH",
             "PEACH JAM",
             "SUGAR RAY ROBINSON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1280,
+      "date": "2026-12-31",
+      "answers": [
+        {
+          "level": 0,
+          "group": "TEAMS IN MISSOURI, MINUS THE S",
+          "members": [
+            "CHIEF",
+            "BLUE",
+            "CARDINAL",
+            "ROYAL"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "ASSOCIATED WITH JOSH ALLEN",
+          "members": [
+            "BILLS",
+            "17",
+            "QUARTERBACK",
+            "WYOMING"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "NFL BROADCASTERS",
+          "members": [
+            "EAGLE",
+            "BUCK",
+            "MICHAELS",
+            "ALBERT"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "HIGH _____",
+          "members": [
+            "KNEES",
+            "JUMP",
+            "FIVE",
+            "HEAT"
           ]
         }
       ]
