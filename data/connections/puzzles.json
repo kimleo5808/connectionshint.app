@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T13:37:19.419Z",
+  "lastUpdated": "2027-01-01T14:05:05.426Z",
   "puzzles": [
     {
       "id": 1,
@@ -59757,6 +59757,52 @@
             "DISCO FRIES",
             "HOP TO IT",
             "RAVE REVIEW"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1300,
+      "date": "2027-01-01",
+      "answers": [
+        {
+          "level": 0,
+          "group": "INVIGORATING ADJECTIVES",
+          "members": [
+            "BRIGHT",
+            "CLEAN",
+            "CRISP",
+            "FRESH"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "PARTS OF A MAP",
+          "members": [
+            "COMPASS",
+            "INSET",
+            "LEGEND",
+            "SCALE"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "BUTTONS ON A STOPWATCH",
+          "members": [
+            "LAP",
+            "RESET",
+            "START",
+            "STOP"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "ANAGRAMS",
+          "members": [
+            "LEAST",
+            "SLATE",
+            "STEAL",
+            "TALES"
           ]
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T13:37:21.550Z",
+  "lastUpdated": "2027-01-01T14:05:10.018Z",
   "puzzles": [
     {
       "id": 111,
@@ -37763,6 +37763,52 @@
             "JUMP",
             "FIVE",
             "HEAT"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1281,
+      "date": "2027-01-01",
+      "answers": [
+        {
+          "level": 0,
+          "group": "HOCKEY STATISTICS",
+          "members": [
+            "ASSISTS",
+            "GOALS",
+            "SAVES",
+            "PLUS/MINUS"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "MLB TEAMS, INFORMALLY",
+          "members": [
+            "YANKS",
+            "JAYS",
+            "BUCCOS",
+            "HALOS"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "NYCFC",
+          "members": [
+            "NEW",
+            "YORK",
+            "CITY",
+            "FOOTBALL CLUB"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "CHICAGO TEAMS, WITH THE FIRST LETTER CHANGED",
+          "members": [
+            "YEARS",
+            "PULLS",
+            "HIRE",
+            "DUBS"
           ]
         }
       ]
