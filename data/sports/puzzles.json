@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T14:05:10.018Z",
+  "lastUpdated": "2027-01-02T12:45:05.977Z",
   "puzzles": [
     {
       "id": 111,
@@ -37809,6 +37809,52 @@
             "PULLS",
             "HIRE",
             "DUBS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1282,
+      "date": "2027-01-02",
+      "answers": [
+        {
+          "level": 0,
+          "group": "NFC EAST TEAMS",
+          "members": [
+            "COMMANDERS",
+            "GIANTS",
+            "COWBOYS",
+            "EAGLES"
+          ]
+        },
+        {
+          "level": 1,
+          "group": "TEAMS IN WASHINGTON, D.C.",
+          "members": [
+            "NATIONALS",
+            "GEORGETOWN",
+            "MYSTICS",
+            "WIZARDS"
+          ]
+        },
+        {
+          "level": 2,
+          "group": "TEAMS IN WASHINGTON STATE",
+          "members": [
+            "GONZAGA",
+            "WASHINGTON STATE",
+            "KRAKEN",
+            "STORM"
+          ]
+        },
+        {
+          "level": 3,
+          "group": "TEAMS WITH BLUE NICKNAMES",
+          "members": [
+            "DELAWARE",
+            "DUKE",
+            "BLUE JACKETS",
+            "BLUE JAYS"
           ]
         }
       ]
